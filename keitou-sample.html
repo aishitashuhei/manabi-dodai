@@ -26,6 +26,9 @@ svg text{font-family:inherit}
 .node .labbg{fill:#fff;opacity:.9}
 .dim .node:not(.on){opacity:.25}
 .dim .edge:not(.on){opacity:.12}
+.all .edge{opacity:.22}
+.all.dim .edge:not(.on){opacity:.05}
+.all .edge.on{opacity:1}
 .edge{fill:none;stroke:#7cc576;stroke-width:4;stroke-linecap:round}
 .edge.bad{stroke:#f0a43a;stroke-dasharray:2 7}
 .edge.on{stroke:#ffb300;stroke-width:6}
@@ -39,10 +42,10 @@ svg text{font-family:inherit}
 </style>
 </head>
 <body>
-<header><h1>見本：単元のつながりのお花畑</h1><p>下が「根っこ（もとになる単元）」、上にいくほど「その上に育つ単元」です。いまのアプリとは別の、検討用の見本ページです。</p></header>
+<header><h1>見本：単元のつながりのお花畑</h1><p>下が「根っこ（もとになる単元）」、上にいくほど「その上に育つ単元」です。「ぜんぶ」は学年ごとの段々畑で、縦に見ます。いまのアプリとは別の、検討用の見本ページです。</p></header>
 <main>
 <section class="card">
-  <div class="seg" id="themes"></div>
+  <div class="seg" id="subj" style="margin-bottom:8px"></div><div class="seg" id="themes"></div>
   <div class="seg" id="srcs" style="margin-top:8px"></div>
   <div class="mimi" id="advice"></div>
   <div class="wrap" id="wrap"></div>
@@ -59,43 +62,66 @@ svg text{font-family:inherit}
 <script src="skills/hayasa-kisoku.js"></script>
 <script src="skills/tokushu.js"></script>
 <script src="skills/kiso.js"></script>
+<script src="skills/kanji12.js"></script>
+<script src="skills/kanji34.js"></script>
+<script src="skills/kanji56.js"></script>
+<script src="skills/kotoba.js"></script>
+<script src="skills/bunpo.js"></script>
+<script src="skills/setsumei.js"></script>
+<script src="skills/monogatari.js"></script>
 <script>
 (function(){'use strict';
 const SM={};SK.forEach(k=>SM[k.id]=k);
 const THEMES=[
- ['wari','わり算と分数',['d3','f1','f2','n5','c7','av1']],
- ['wari2','割合・速さ・比',['r2','r3','u2','v4','v6','v7','w1','w5']],
- ['men','面積と図形',['ar3','g3','g4','s1','s2','g7']],
- ['all','算数ぜんぶ',null]];
+ ['wari','math','わり算と分数',['d3','f1','f2','n5','c7','av1']],
+ ['wari2','math','割合・速さ・比',['r2','r3','u2','v4','v6','v7','w1','w5']],
+ ['men','math','面積と図形',['ar3','g3','g4','s1','s2','g7']],
+ ['mall','math','算数ぜんぶ（段々畑）',null],
+ ['kanji','kokugo','漢字',['kj6','kj7','kj8','kj9','kj10','kj11','kg3','kg6']],
+ ['dokkai','kokugo','読解',['kd4','kd7','kd3']],
+ ['kotoba','kokugo','ことば・文法・古典',['kb6','kb7','kb10','kg4','kg5','kg7','kc2','kc3','kc4']],
+ ['kall','kokugo','国語ぜんぶ（段々畑）',null]];
+/* 国語は、見本のためにつながりを少し足している */
+const KPRE={kd1:['kb4','kb5'],kd2:['kd1','kb5'],kd3:['kd1'],kd5:['kb1','kg7'],kd6:['kd5'],kd4:['kd2','kd3'],kd7:['kd6','kg2'],kc4:['kb9','kj11'],kc3:['kc1'],kg2:['kg1'],kg3:['kj4'],kg4:['kg1'],kg6:['kj11'],kg5:['kj10'],kg7:['kg2'],kb6:['kb3'],kb7:['kb2'],kb3:['kb2'],kb2:['kb1']};
 // 見本の育ち具合（0 たね・1 め・2 つぼみ・3 花・4 マスター、w＝にがて）
-const DEMO={a1:4,a2:4,a3:3,b1:4,b2:4,b3:4,m1:3,m2:2,m3:'1w',d1:3,d2:2,d3:'1w',f1:'1w',f2:0,c6:1,c7:0,n3:2,n5:1,av1:2,av2:2,u1:2,u2:'1w',r1:0,r2:0,r3:0,v3:0,v4:0,
- ar1:4,ar2:3,ar3:2,g1:3,g3:1,g4:0,s1:2,s2:0,c1:4,c2:4,c3:3,c4:2,c5:2,q1:3,b8:4,b9:3,b10:3,b11:2,g5:1,g6:0,g7:0,w1:0,w5:0,v6:0,v7:0};
-let theme='wari',src='demo',sel=null;
+const DEMO={a1:4,a2:4,a3:3,b1:4,b2:4,b3:4,b4:4,b5:3,b6:2,b7:3,m1:3,m2:2,m3:'1w',d1:3,d2:2,d3:'1w',f1:'1w',f2:0,c6:1,c7:0,n1:3,n2:2,n3:2,n4:1,n5:1,av1:2,av2:2,u1:2,u2:'1w',r1:0,r2:0,r3:0,v3:0,v4:0,
+ ar1:4,ar2:3,ar3:2,g1:3,g2:2,g3:1,g4:0,s1:2,s2:0,c1:4,c2:4,c3:3,c4:2,c5:2,q1:3,q2:3,q3:2,b8:4,b9:3,b10:3,b11:2,b12:3,b13:2,b14:3,g5:1,g6:0,g7:0,w1:0,w5:0,v6:0,v7:0,t1:3,t2:1,t3:1,x1:2,x2:'1w',x3:1,
+ kj1:4,kj2:4,kj3:3,kj4:2,kj5:1,kj6:0,kj7:2,kj8:'1w',kj9:3,kj10:1,kj11:2,kb1:3,kb2:2,kb3:'1w',kb4:3,kb5:2,kb8:3,kb9:4,kd1:2,kd2:1,kd5:3,kd6:'1w',kd3:0,kg1:3,kg2:2,kg3:1,kg5:1,kc1:3,kc3:2};
+let subj='math',theme='wari',src='demo',sel=null;
 function realSt(){try{const S=JSON.parse(localStorage.getItem('sansu-dodai-v1')||'null');return S&&S.sk&&Object.keys(S.sk).length?S:null}catch(e){return null}}
 function st(id){if(src==='demo'){const v=DEMO[id];if(v==null)return{lv:0,w:false};const s=String(v);return{lv:+s[0],w:s.includes('w')}}
   const s=(realSt()||{sk:{}}).sk[id];if(!s||!s.n)return{lv:0,w:false};const h=s.h||[];const a=h.length?h.slice(-5).reduce((x,y)=>x+y,0)/Math.min(5,h.length):0;
   const master=s.lv===3&&h.length>=3&&a>=.8;return{lv:master?4:s.lv,w:h.length>=2&&a<.5}}
-const pres=id=>(SM[id].pre||[]).filter(p=>SM[p]);
+const subOfK=k=>(UNITS.find(u=>u.id===k.u)||{}).sub||'math';
+const pres=id=>[...new Set([...(SM[id].pre||[]),...(KPRE[id]||[])])].filter(p=>SM[p]);
 function closure(targets){const out=new Set();const go=id=>{if(out.has(id)||!SM[id])return;out.add(id);pres(id).forEach(go)};targets.forEach(go);return out}
+const GN={1:'1年',2:'2年',3:'3年',4:'4年',5:'5年',6:'6年',J:'受験'};
 function draw(){
-  const T=THEMES.find(t=>t[0]===theme);const ids=[...(T[2]?closure(T[2]):new Set(SK.filter(k=>(UNITS.find(u=>u.id===k.u)||{}).sub!=='kokugo').map(k=>k.id)))];
-  const set=new Set(ids);const L={};const lay=id=>L[id]??(L[id]=pres(id).filter(p=>set.has(p)).length?1+Math.max(...pres(id).filter(p=>set.has(p)).map(lay)):0);ids.forEach(lay);
-  const nL=Math.max(...ids.map(i=>L[i]))+1;const rows=[...Array(nL)].map((_,l)=>ids.filter(i=>L[i]===l));
-  const uOrd=id=>UNITS.findIndex(u=>u.id===SM[id].u);rows[0].sort((a,b)=>uOrd(a)-uOrd(b)||a.localeCompare(b));
-  const pos={};const place=()=>rows.forEach((r,l)=>r.forEach((id,i)=>pos[id]={i,n:r.length,l}));place();
-  for(let pass=0;pass<3;pass++){for(let l=1;l<nL;l++){const bc=id=>{const ps=pres(id).filter(p=>set.has(p));return ps.length?ps.reduce((s,p)=>s+(pos[p].i+.5)/pos[p].n,0)/ps.length:.5};rows[l].sort((a,b)=>bc(a)-bc(b))}place()}
-  const colW=112,rowH=118,maxN=Math.max(...rows.map(r=>r.length));const W=Math.max(document.getElementById('wrap').clientWidth-6,640,maxN*colW),soil=70,H=nL*rowH+soil+20;
-  const xy=id=>{const p=pos[id];return[(p.i+.5)*W/p.n,H-soil-p.l*rowH-rowH/2+20]};
-  let svg=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" id="tree">`;
+  const T=THEMES.find(t=>t[0]===theme);const all=!T[3];
+  const ids=all?SK.filter(k=>subOfK(k)===T[1]).map(k=>k.id):[...closure(T[3])];
+  const set=new Set(ids);const D={};const dep=id=>D[id]??(D[id]=pres(id).filter(p=>set.has(p)).length?1+Math.max(...pres(id).filter(p=>set.has(p)).map(dep)):0);ids.forEach(dep);
+  const uOrd=id=>UNITS.findIndex(u=>u.id===SM[id].u);
+  // 帯（下から）：ぜんぶ＝学年の段々畑、テーマ＝つながりの深さ
+  let bands;
+  if(all){bands=[1,2,3,4,5,6,'J'].map(g=>({lab:GN[g]+'の畑',ids:ids.filter(i=>String(SM[i].g)===String(g)).sort((a,b)=>D[a]-D[b]||uOrd(a)-uOrd(b))})).filter(x=>x.ids.length)}
+  else{const n=Math.max(...ids.map(i=>D[i]))+1;bands=[...Array(n)].map((_,l)=>({ids:ids.filter(i=>D[i]===l).sort((a,b)=>uOrd(a)-uOrd(b))}))}
+  const wrap=document.getElementById('wrap');const W=Math.max(340,wrap.clientWidth-6);const colW=W<560?92:108;const maxC=Math.max(3,Math.floor((W-20)/colW));const rowH=all?104:116,bandGap=all?40:0,soil=60;
+  // 行に折り返す（テーマは親の位置にそろえる）
+  let H=0;const pos={};const rowsOf=b=>{const r=[];for(let i=0;i<b.ids.length;i+=maxC)r.push(b.ids.slice(i,i+maxC));return r};
+  layout();if(!all)for(let pass=0;pass<2;pass++)bands.forEach((b,l)=>{if(!l)return;const bc=id=>{const ps=pres(id).filter(p=>pos[p]);return ps.length?ps.reduce((s,p)=>s+pos[p][0],0)/ps.length:W/2};b.ids.sort((x,y)=>bc(x)-bc(y));layout()});
+  function layout(){let y=0;H=soil+10+bands.reduce((s,b)=>s+rowsOf(b).length*rowH+bandGap+(all?22:0),0)+20;y=H-soil;
+    bands.forEach(b=>{b.y0=y;rowsOf(b).forEach(r=>{const off=(W-r.length*colW)/2;r.forEach((id,i)=>pos[id]=[off+(i+.5)*colW,y-rowH/2-6]);y-=rowH});if(all)y-=22;b.y1=y;y-=bandGap})}
+  layout();
+  let svg=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" id="tree" class="${all?'all':''}">`;
+  if(all)bands.forEach((b,i)=>{svg+=`<rect x="4" y="${b.y1-4}" width="${W-8}" height="${b.y0-b.y1+8}" rx="22" fill="${i%2?'#eef9e6':'#e3f4d8'}"/><path d="M4 ${b.y0+2} Q ${W/2} ${b.y0-10} ${W-4} ${b.y0+2} V ${b.y0+14} H 4 Z" fill="#b9825a"/><rect x="12" y="${b.y1+4}" width="84" height="24" rx="12" fill="#8f5f3c"/><text x="54" y="${b.y1+21}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${b.lab}</text>`});
   svg+=`<path d="M0 ${H-soil+6} Q ${W/4} ${H-soil-10} ${W/2} ${H-soil+4} T ${W} ${H-soil} V ${H} H 0 Z" fill="#b9825a"/><path d="M0 ${H-soil+14} Q ${W/3} ${H-soil+2} ${W*2/3} ${H-soil+12} T ${W} ${H-soil+8} V ${H} H 0 Z" fill="#8f5f3c"/>`;
-  svg+=`<text x="14" y="${H-18}" fill="#fff" font-size="15" font-weight="700">根っこ（もとになる単元）</text>`;
-  const edges=[];ids.forEach(id=>pres(id).filter(p=>set.has(p)).forEach(p=>edges.push([p,id])));
-  edges.forEach(([p,c])=>{const[a,b]=xy(p),[x,y]=xy(c);const bad=st(p).lv<2||st(p).w;svg+=`<path class="edge${bad?' bad':''}" data-a="${p}" data-b="${c}" d="M${a} ${b-26} C ${a} ${(b+y)/2} ${x} ${(b+y)/2} ${x} ${y+34}"/>`});
-  ids.forEach(id=>{const[x,y]=xy(id);const s=st(id);svg+=`<g class="node" data-id="${id}" transform="translate(${x} ${y})">${plant(s)}<rect class="labbg" x="-50" y="34" width="100" height="22" rx="11"/><text class="lab" y="50" text-anchor="middle">${SM[id].short}</text></g>`});
-  svg+='</svg>';
-  const wrap=document.getElementById('wrap');wrap.innerHTML=svg;wrap.scrollLeft=(W-wrap.clientWidth)/2;wrap.scrollTop=H;
+  svg+=`<text x="14" y="${H-16}" fill="#fff" font-size="15" font-weight="700">${all?'根っこ（1年）から上へ、学年ごとの段々畑':'根っこ（もとになる単元）'}</text>`;
+  ids.forEach(id=>pres(id).filter(p=>set.has(p)).forEach(p=>{const[a,b]=pos[p],[x,y]=pos[id];const bad=st(p).lv<2||st(p).w;svg+=`<path class="edge${bad?' bad':''}" data-a="${p}" data-b="${id}" d="M${a} ${b-26} C ${a} ${(b+y)/2} ${x} ${(b+y)/2} ${x} ${y+34}"/>`}));
+  ids.forEach(id=>{const[x,y]=pos[id];const s=st(id);svg+=`<g class="node" data-id="${id}" transform="translate(${x} ${y})">${plant(s)}<rect class="labbg" x="-48" y="34" width="96" height="22" rx="11"/><text class="lab" y="50" text-anchor="middle">${SM[id].short}</text></g>`});
+  svg+='</svg>';wrap.innerHTML=svg;wrap.scrollTop=H;
   wrap.querySelectorAll('.node').forEach(n=>n.addEventListener('click',()=>{sel=sel===n.dataset.id?null:n.dataset.id;hilite(set)}));
   advice(ids);hilite(set)}
+
 function plant(s){const lv=s.lv,w=s.w;let g=`<circle class="ring" r="30" fill="${w?'#fff1e0':'#ffffffcc'}" stroke="${w?'#f0a43a':'#ffd0e0'}" stroke-width="3"/>`;
   const stem=(h)=>`<path d="M0 22 Q ${w?6:0} ${22-h/2} ${w?10:0} ${22-h}" stroke="#4caf50" stroke-width="4" fill="none" stroke-linecap="round"/>`;
   if(lv===0)g+=`<ellipse cx="0" cy="16" rx="9" ry="6" fill="#a0703f"/><path d="M-4 14 q4 -5 8 0" stroke="#d9b48a" stroke-width="2" fill="none"/>`;
@@ -125,10 +151,12 @@ function advice(ids){const weak=ids.filter(id=>st(id).w);const el=document.getEl
   if(!weak.length){el.innerHTML='🐰 <span>にがての単元はないよ。上のほうの「たね」を育てていこう！</span>';return}
   const w=weak[0];const root=[...anc(w)].filter(p=>st(p).lv<3||st(p).w).sort((a,b)=>anc(a).size-anc(b).size)[0];
   el.innerHTML=`🐰 <span>「<b>${SM[w].short}</b>」がしおれているよ。${root?`根っこの「<b>${SM[root].short}</b>」がまだ育ちきっていないから、先にそっちに水をあげると元気になるかも。`:'この単元に水をあげよう。'}（花をタップすると、つながりが光るよ）</span>`}
-function ui(){document.getElementById('themes').innerHTML=THEMES.map(t=>`<button data-t="${t[0]}" aria-pressed="${theme===t[0]}">${t[1]}</button>`).join('');
+function ui(){document.getElementById('subj').innerHTML=[['math','さんすう'],['kokugo','こくご']].map(([v,t])=>`<button data-j="${v}" aria-pressed="${subj===v}">${t}</button>`).join('');
+  document.getElementById('themes').innerHTML=THEMES.filter(t=>t[1]===subj).map(t=>`<button data-t="${t[0]}" aria-pressed="${theme===t[0]}">${t[2]}</button>`).join('');
   document.getElementById('srcs').innerHTML=`<button data-s="demo" aria-pressed="${src==='demo'}">見本の記録で見る</button><button data-s="real" aria-pressed="${src==='real'}" ${realSt()?'':'disabled'}>この端末の記録で見る${realSt()?'':'（記録なし）'}</button>`;
   document.getElementById('legend').innerHTML=[[0,0,'たね（まだ）'],[1,0,'め（★1）'],[2,0,'つぼみ（★2）'],[3,0,'花（★3）'],[4,0,'マスター'],[1,1,'にがて（お水が必要）']].map(([l,w,t])=>`<span><svg width="44" height="50" viewBox="-30 -38 60 66">${plant({lv:l,w:!!w})}</svg>${t}</span>`).join('')}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-t],[data-s]');if(!t)return;if(t.dataset.t){theme=t.dataset.t;sel=null}else{src=t.dataset.s;sel=null}ui();draw()});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-t],[data-s],[data-j]');if(!t)return;sel=null;if(t.dataset.j){subj=t.dataset.j;theme=THEMES.find(x=>x[1]===subj)[0]}else if(t.dataset.t)theme=t.dataset.t;else src=t.dataset.s;ui();draw()});
+let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,200)});
 ui();draw();
 })();
 </script>
