@@ -244,21 +244,21 @@ u.kmark,.psg u,.qt u{text-decoration:underline;text-decoration-thickness:3px;tex
 <main id="app"><p>読みこみ中…</p><noscript><section class="card"><h2>JavaScript がオフになっています</h2><p>iPad の「設定」→「アプリ」→「Safari」→「詳細」で「JavaScript」をオンにしてから、もう一度開いてください。</p></section></noscript></main>
 <dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
 
-<script src="core.js?v=mxtkf380"></script>
-<script src="skills/keisan.js?v=mxtkf380"></script>
-<script src="skills/zukei.js?v=mxtkf380"></script>
-<script src="skills/rittai-data.js?v=mxtkf380"></script>
-<script src="skills/hirei.js?v=mxtkf380"></script>
-<script src="skills/hayasa-kisoku.js?v=mxtkf380"></script>
-<script src="skills/tokushu.js?v=mxtkf380"></script>
-<script src="skills/kiso.js?v=mxtkf380"></script>
-<script src="skills/kanji12.js?v=mxtkf380"></script>
-<script src="skills/kanji34.js?v=mxtkf380"></script>
-<script src="skills/kanji56.js?v=mxtkf380"></script>
-<script src="skills/kotoba.js?v=mxtkf380"></script>
-<script src="skills/bunpo.js?v=mxtkf380"></script>
-<script src="skills/setsumei.js?v=mxtkf380"></script>
-<script src="skills/monogatari.js?v=mxtkf380"></script>
+<script src="core.js?v=mxtkssr5"></script>
+<script src="skills/keisan.js?v=mxtkssr5"></script>
+<script src="skills/zukei.js?v=mxtkssr5"></script>
+<script src="skills/rittai-data.js?v=mxtkssr5"></script>
+<script src="skills/hirei.js?v=mxtkssr5"></script>
+<script src="skills/hayasa-kisoku.js?v=mxtkssr5"></script>
+<script src="skills/tokushu.js?v=mxtkssr5"></script>
+<script src="skills/kiso.js?v=mxtkssr5"></script>
+<script src="skills/kanji12.js?v=mxtkssr5"></script>
+<script src="skills/kanji34.js?v=mxtkssr5"></script>
+<script src="skills/kanji56.js?v=mxtkssr5"></script>
+<script src="skills/kotoba.js?v=mxtkssr5"></script>
+<script src="skills/bunpo.js?v=mxtkssr5"></script>
+<script src="skills/setsumei.js?v=mxtkssr5"></script>
+<script src="skills/monogatari.js?v=mxtkssr5"></script>
 <script>
 (function(){'use strict';
 SK.forEach(k=>{SKM[k.id]=k});
@@ -454,7 +454,7 @@ function vSettings(){app.innerHTML=`<h2>せってい</h2><section class="card" s
       <div class="seg" style="margin-top:8px"><button data-act="juken" data-n="1" aria-pressed="${ST.set.juken!==false}">受験の問題も出す</button><button data-act="juken" data-n="0" aria-pressed="${ST.set.juken===false}">学校の問題だけ</button></div>
       <p class="note">宿題とおまかせ練習は、このはんいから出ます。「練習」では全部の単元をえらべます。</p>
       <div class="tts-only"><h3>読み上げ</h3>${JV.length?`<div class="seg" style="margin-bottom:8px"><button data-act="eng" data-n="dev" aria-pressed="${ST.set.eng!=='claude'}">iPadの日本語の声</button>${tts?`<button data-act="eng" data-n="claude" aria-pressed="${ST.set.eng==='claude'}">Claudeの声</button>`:''}</div>`:''}
-      ${useDev()?`<div class="seg" style="margin-bottom:8px">${JV.map(v=>`<button data-act="jvoice" data-n="${esc(v.name)}" aria-pressed="${pickJV(ST.set.jv,'mimi')===v}">ミミ：${esc(jvName(v))}</button>`).join('')}</div>`:''}<div class="seg"><button data-act="autoread" data-n="1" aria-pressed="${!!ST.set.auto}">答えたら解説を読む</button><button data-act="autoread" data-n="0" aria-pressed="${!ST.set.auto}">ボタンをおしたときだけ</button></div>
+      ${useDev()?`<div class="seg" style="margin-bottom:8px">${JV.map(v=>`<button data-act="jvoice" data-n="${esc(v.name)}" aria-pressed="${pickJV(ST.set.jv,'mimi')===v}">ミミ：${esc(jvName(v))}</button>`).join('')}</div>`:''}<p class="note">声が機械っぽいときは、iPad の「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」→「日本語」で、<b>Kyoko か Otoya の「拡張」（あれば「プレミアム」）</b>をダウンロードしてください。このアプリを開き直すと、その声が自動で使われます。</p><div class="seg"><button data-act="autoread" data-n="1" aria-pressed="${!!ST.set.auto}">答えたら解説を読む</button><button data-act="autoread" data-n="0" aria-pressed="${!ST.set.auto}">ボタンをおしたときだけ</button></div>
       <div class="seg" style="margin-top:8px"><button data-act="rate" data-n="0.85" aria-pressed="${(ST.set.rate||1)<1}">ゆっくり</button><button data-act="rate" data-n="1" aria-pressed="${(ST.set.rate||1)===1}">ふつう</button></div>
       ${useDev()?'':`<div class="seg" style="margin-top:8px">${VOICES.map(([v,n])=>`<button data-act="mvoice" data-n="${v}" aria-pressed="${(ST.set.mv||'airy')===v}">ミミ：${n}</button>`).join('')}</div>`}</div>
       <h3>きせかえ</h3><div class="seg">${THEMES.map(([id,nm,c])=>`<button data-act="theme" data-id="${id}" aria-pressed="${(ST.set.c||'ichigo')===id}"><span class="sw" style="background:${c}"></span>${nm}</button>`).join('')}</div>
@@ -496,7 +496,7 @@ function renderQ(){
   let html=`<section class="card"><div class="qhead">${ses.q[ses.i]?.dai?`<span class="tag" style="background:var(--lemon);color:#3b2a00">大問${ses.q[ses.i].dai}</span>`:''}<span class="tag">${u.name}</span><b>${k.name}</b><span class="stars">${stars(p.lv)}</span>${schBadge(k.id)}
     ${ses.mode==='sk'?`<span class="tag" id="tmr">${skLeft()}</span>`:''}<span class="prog">${ses.mode==='pr'?`${ses.i+1}問目`:`${ses.i+1} / ${N}`}</span></div>
     ${p.passage?`<div class="psgbox"><div class="row" style="gap:8px"><b>${p.ptitle?'「'+p.ptitle+'」':'本文'}</b><span class="muted">${p.pkind||''}</span><button class="btn sub" style="min-height:40px;padding:4px 14px;font-size:15px;margin-left:auto" data-act="yoko">${ST.set.yoko?'縦書きにする':'横書きにする'}</button>${spkBtn(p.passage,'本文を読む')}</div><div class="psg${ST.set.yoko?' yoko':''}">${p.passage}</div></div>`:''}
-    <p class="qt">${p.q}</p>${spkBtn(p.q,'問題を読む')}
+    <p class="qt">${p.q}</p>${spkBtn(p.say||p.q,'問題を読む')}
     ${(c.hint||c.done||p.showFig||(!test&&c.mFirst!==null&&c.mFirst!==p.ci)||/図/.test(p.q))?(p.fig?`<div>${p.fig}</div>`:''):ses.mode==='dx'||ses.mode==='sk'||!p.fig?'':`<p><button class="btn sub" data-act="hint">図でヒントを見る</button> <span class="note">（ヒントを見ると★の進み方がゆっくりになります）</span></p>`}
     ${p.choices?`<div class="step"><h3>${p.ask||'① どんな式になるかな？'}</h3><div class="chs">${p.choices.map((ch,i)=>{let cl='ch';
       if(test){if(c.m===i)cl+=' sel'}else{if(c.m===i&&i===p.ci)cl+=' right';else if(c.tried?.includes(i))cl+=' wrong'}
@@ -655,7 +655,10 @@ const VOICES=[['airy','ふんわり'],['rounded','まろやか'],['buttery','や
 (async()=>{try{if(!window.claude?.use)return;tts=await claude.use('tts');if(!tts)return;document.body.classList.add('has-tts');
   tts.onState(({state})=>{document.querySelectorAll('.spk-btn').forEach(b=>b.setAttribute('aria-pressed',String(state==='speaking'&&b.dataset.k===lastSpk)))})}catch(e){}})();
 /* 算数の記号を読み方に直す */
-function jp(h){let s=String(h).replace(/<rt>.*?<\/rt>/g,'').replace(/<rp>.*?<\/rp>/g,'').replace(/（＝/g,'、つまり ').replace(/(\d)\s*[：:]\s*(\d)/g,'$1 たい $2').replace(/[（）]/g,'、').replace(/：/g,'、').replace(/<br\s*\/?>/gi,'。').replace(/<\/li>/gi,'。').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
+/* 端末の声が読みまちがえやすい言葉（見つけたらここに足す） */
+const YOMI=[['何分の','なんぶんの'],['何個','なんこ'],['何こ','なんこ'],['何人','なんにん'],['何本','なんぼん'],['何枚','なんまい'],['何倍','なんばい'],['何円','なんえん'],['何回','なんかい'],['何通り','なんとおり'],['何番目','なんばんめ'],['何秒','なんびょう'],['何時間','なんじかん'],['何時','なんじ'],['何分','なんぷん'],['何度','なんど'],['何年','なんねん'],['何才','なんさい'],['何歳','なんさい'],['何日','なんにち'],['何週','なんしゅう'],['何さつ','なんさつ'],['何km','なんキロメートル'],['何cm','なんセンチメートル'],['何mm','なんミリメートル'],['何m','なんメートル'],['何kg','なんキログラム'],['何g','なんグラム'],['何L','なんリットル'],['何dL','なんデシリットル'],['何mL','なんミリリットル'],['何％','なんパーセント'],['何%','なんパーセント'],['何cm2','なんへいほうセンチメートル'],['何m2','なんへいほうメートル'],['何cm3','なんりっぽうセンチメートル'],['上手','じょうず'],['下手','へた'],['一日中','いちにちじゅう'],['大人','おとな'],['今日','きょう'],['明日','あした'],['昨日','きのう'],['一人','ひとり'],['二人','ふたり'],['お母さん','おかあさん'],['お父さん','おとうさん'],['間の数','あいだのかず'],['等分','とうぶん'],['速さ','はやさ'],['道のり','みちのり'],['分速','ふんそく'],['時速','じそく'],['秒速','びょうそく'],['底辺','ていへん'],['定価','ていか'],['原価','げんか'],['売り値','うりね'],['仕入れ値','しいれね'],['平均','へいきん'],['約分','やくぶん'],['通分','つうぶん'],['公倍数','こうばいすう'],['公約数','こうやくすう'],['線対称','せんたいしょう'],['点対称','てんたいしょう']].sort((a,b)=>b[0].length-a[0].length);
+function jp(h){let s=String(h).replace(/<ruby>(?:<rb>)?([^<]*?)(?:<\/rb>)?(?:<rp>[^<]*<\/rp>)?<rt>([^<]*)<\/rt>(?:<rp>[^<]*<\/rp>)?<\/ruby>/g,'$2').replace(/<rt>.*?<\/rt>/g,'').replace(/<rp>.*?<\/rp>/g,'').replace(/（＝/g,'、つまり ').replace(/(\d)\s*[：:]\s*(\d)/g,'$1 たい $2').replace(/[（）]/g,'、').replace(/：/g,'、').replace(/<br\s*\/?>/gi,'。').replace(/<\/li>/gi,'。').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
+  for(const[a,b]of YOMI)if(s.includes(a))s=s.split(a).join(b);
   s=s.normalize('NFKC');
   s=s.replace(/(\d+)と(\d+)\/(\d+)/g,'$1と$3分の$2').replace(/(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)/g,'$2分の$1')
    .replace(/\(/g,' かっこ ').replace(/\)/g,' かっことじ ').replace(/×/g,' かける ').replace(/÷/g,' わる ').replace(/−/g,' ひく ').replace(/(\S)\s*\+\s*(\S)/g,'$1 たす $2').replace(/=/g,' は ')
@@ -669,17 +672,20 @@ function spkBtn(text,label,voice){const k='s'+(++sayN);SAY.set(k,{text,voice});i
   return`<button class="btn sub spk-btn" data-act="speak" data-k="${k}" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>${label}</button>`}
 /* 端末（iPad）に入っている日本語の声 */
 const SS=('speechSynthesis' in window)?window.speechSynthesis:null;let JV=[];
-function loadJV(){try{JV=(SS?SS.getVoices():[]).filter(v=>/^ja/i.test(v.lang));if(JV.length){document.body.classList.add('has-tts');if(['#home','#settings'].includes(location.hash||'#home')&&!ses&&!document.querySelector('dialog[open]'))route()}}catch(e){}}
+const ODD=/eloquence|com\.apple\.speech\.synthesis|Flo|Grandma|Grandpa|Eddy|Reed|Rocko|Sandy|Shelley|Bahh|Bells|Boing|Bubbles|Cellos|Wobble|Whisper|Zarvox|Trinoids|Organ|Jester|Superstar|Albert|Bad News|Good News/i;
+const vq=v=>{const t=(v.voiceURI||'')+' '+v.name;return /premium|プレミアム/i.test(t)?3:/enhanced|拡張|siri/i.test(t)?2:1};
+function loadJV(){try{JV=(SS?SS.getVoices():[]).filter(v=>/^ja/i.test(v.lang)&&!ODD.test((v.voiceURI||'')+' '+v.name)).sort((a,b)=>vq(b)-vq(a));if(JV.length){document.body.classList.add('has-tts');if(['#home','#settings'].includes(location.hash||'#home')&&!ses&&!document.querySelector('dialog[open]'))route()}}catch(e){}}
 if(SS){try{SS.addEventListener('voiceschanged',loadJV)}catch(e){}setTimeout(loadJV,0);setTimeout(loadJV,1500)}
 const useDev=()=>JV.length>0&&ST.set.eng!=='claude';
 const MALE=/otoya|hattori|ichiro|keita|daichi|naoki|takumi|male|男/i,FEMALE=/kyoko|o-ren|haruka|ayumi|nanami|sayaka|mizuki|female|女/i;
-function pickJV(name,role){return JV.find(v=>v.name===name)||(role==='papa'?JV.find(v=>MALE.test(v.name)):JV.find(v=>FEMALE.test(v.name)))||JV[0]}
-const jvName=v=>{const n=v.name.replace(/^(Microsoft|Google|Apple)\s*/i,'').replace(/\s+[-–]\s.*$/,'').replace(/\s*\(.*?\)/g,'').trim()||v.name;return n+(MALE.test(v.name)?'（男の人）':FEMALE.test(v.name)?'（女の人）':'')};
+function pickJV(name,role){const best=role==='papa'?JV.find(v=>MALE.test(v.name)):JV.find(v=>FEMALE.test(v.name));const mine=JV.find(v=>v.name===name);
+  if(mine&&!(best&&vq(best)>vq(mine)&&!ST.set.jvKeep))return mine;return best||JV[0]}
+const jvName=v=>{const n=v.name.replace(/^(Microsoft|Google|Apple)\s*/i,'').replace(/\s+[-–]\s.*$/,'').replace(/\s*\(.*?\)/g,'').trim()||v.name;return n+(MALE.test(v.name)?'（男の人）':FEMALE.test(v.name)?'（女の人）':'')+(vq(v)===3?'・とても自然':vq(v)===2?'・自然':'')};
 function setSpk(on){document.querySelectorAll('.spk-btn').forEach(b=>b.setAttribute('aria-pressed',String(on&&b.dataset.k===lastSpk)))}
 function speakDev(lines){try{SS.cancel()}catch(e){}
   lines.forEach((l,i)=>{const u=new SpeechSynthesisUtterance(jp(l.text));u.lang='ja-JP';const papa=l.role==='papa';
     const v=pickJV(papa?PAR.jv:ST.set.jv,papa?'papa':'mimi');if(v)u.voice=v;
-    u.rate=Math.max(.5,Math.min(1.5,(ST.set.rate||1)*(papa?0.95:1)));u.pitch=papa?(MALE.test(v?.name||'')?1:0.8):1.15;
+    u.rate=Math.max(.5,Math.min(1.5,(ST.set.rate||1)*(papa?0.95:1)));u.pitch=1;
     if(i===0)u.onstart=()=>setSpk(true);if(i===lines.length-1)u.onend=u.onerror=()=>setSpk(false);SS.speak(u)})}
 function speaking(){return useDev()?!!SS.speaking:!!document.querySelector('.spk-btn[aria-pressed="true"]')}
 function speak(text,voice){const lines=Array.isArray(text)?text:[{text,voice}];
@@ -921,7 +927,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
    case'note':noteDlg(+b.dataset.i);break;
    case'close':closeDlg();setTimeout(showStk,300);break;
    case'eng':ST.set.eng=b.dataset.n;save();route();speak('こんにちは。わたしはミミ。いっしょにがんばろうね。');break;
-   case'jvoice':ST.set.jv=b.dataset.n;save();route();speak('こんにちは。わたしはミミ。いっしょにがんばろうね。');break;
+   case'jvoice':ST.set.jv=b.dataset.n;ST.set.jvKeep=1;save();route();speak('こんにちは。わたしはミミ。いっしょにがんばろうね。');break;
    case'pjvoice':PAR.jv=b.dataset.n;draft.t=$('#mtext')?.value??draft.t;savePar();vParent();speak([{text:'きょうも、よくがんばったね。',role:'papa'}]);break;
    case'suken':startSuken(id);break;
    case'sktab':skTab=b.dataset.n;vSuken();break;
