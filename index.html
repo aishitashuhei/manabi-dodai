@@ -236,21 +236,21 @@ u.kmark,.psg u,.qt u{text-decoration:underline;text-decoration-thickness:3px;tex
 <main id="app"><p>読みこみ中…</p><noscript><section class="card"><h2>JavaScript がオフになっています</h2><p>iPad の「設定」→「アプリ」→「Safari」→「詳細」で「JavaScript」をオンにしてから、もう一度開いてください。</p></section></noscript></main>
 <dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
 
-<script src="core.js?v=mxtj7xlk"></script>
-<script src="skills/keisan.js?v=mxtj7xlk"></script>
-<script src="skills/zukei.js?v=mxtj7xlk"></script>
-<script src="skills/rittai-data.js?v=mxtj7xlk"></script>
-<script src="skills/hirei.js?v=mxtj7xlk"></script>
-<script src="skills/hayasa-kisoku.js?v=mxtj7xlk"></script>
-<script src="skills/tokushu.js?v=mxtj7xlk"></script>
-<script src="skills/kiso.js?v=mxtj7xlk"></script>
-<script src="skills/kanji12.js?v=mxtj7xlk"></script>
-<script src="skills/kanji34.js?v=mxtj7xlk"></script>
-<script src="skills/kanji56.js?v=mxtj7xlk"></script>
-<script src="skills/kotoba.js?v=mxtj7xlk"></script>
-<script src="skills/bunpo.js?v=mxtj7xlk"></script>
-<script src="skills/setsumei.js?v=mxtj7xlk"></script>
-<script src="skills/monogatari.js?v=mxtj7xlk"></script>
+<script src="core.js?v=mxtjadqm"></script>
+<script src="skills/keisan.js?v=mxtjadqm"></script>
+<script src="skills/zukei.js?v=mxtjadqm"></script>
+<script src="skills/rittai-data.js?v=mxtjadqm"></script>
+<script src="skills/hirei.js?v=mxtjadqm"></script>
+<script src="skills/hayasa-kisoku.js?v=mxtjadqm"></script>
+<script src="skills/tokushu.js?v=mxtjadqm"></script>
+<script src="skills/kiso.js?v=mxtjadqm"></script>
+<script src="skills/kanji12.js?v=mxtjadqm"></script>
+<script src="skills/kanji34.js?v=mxtjadqm"></script>
+<script src="skills/kanji56.js?v=mxtjadqm"></script>
+<script src="skills/kotoba.js?v=mxtjadqm"></script>
+<script src="skills/bunpo.js?v=mxtjadqm"></script>
+<script src="skills/setsumei.js?v=mxtjadqm"></script>
+<script src="skills/monogatari.js?v=mxtjadqm"></script>
 <script>
 (function(){'use strict';
 SK.forEach(k=>{SKM[k.id]=k});
@@ -319,7 +319,9 @@ function pickNext(){const t=today();
     if(!s||!s.n)v+=1.5-depth[k.id]*.15;else{if(s.due&&s.due<=t)v+=3;if(accOf(s)<.6)v+=2.5;const p=pct(k.id);v+=p<100?1:-1.5}
     const ri=recent.lastIndexOf(k.id);if(ri>=0)v-=3-(recent.length-1-ri)*.6;return[v,k.id]});
   sc.sort((a,b)=>b[0]-a[0]);const id=sc[0][1];recent.push(id);recent=recent.slice(-4);return{s:id,l:sk(id)?.lv||1,sd:(Math.random()*2**31)|0}}
-function buildHW(){const t=today(),N=ST.set.hwN||20,g=mk(hashStr('hw'+t));const items=[],cnt={};
+function hwSplit(N){const subs=hwSubs();if(subs.length<2)return[[subs,N]];const a=Math.ceil(N/2);return[[['math'],a],[['kokugo'],N-a]]}
+function buildHW(){const t=today();const items=[];hwSplit(ST.set.hwN||20).forEach(([subs,n],i)=>{const g=mk(hashStr('hw'+t+i));items.push(...g.sh(hwPart(subs,n,t)))});return{date:t,items,ans:{},graded:0,ms:0}}
+function hwPart(SUBS,N,t){const items=[],cnt={};const hwSubs=()=>SUBS;
   const add=(id,l)=>{if((cnt[id]||0)>=2||items.length>=N)return;cnt[id]=(cnt[id]||0)+1;items.push({s:id,l,sd:hashStr(t+id+items.length)})};
   const seen=SK.filter(k=>sk(k.id)?.n&&hwSubs().includes(subOf(k)));
   const due=seen.filter(k=>sk(k.id).due&&sk(k.id).due<=t).sort((a,b)=>sk(a.id).due.localeCompare(sk(b.id).due));
@@ -333,7 +335,7 @@ function buildHW(){const t=today(),N=ST.set.hwN||20,g=mk(hashStr('hw'+t));const 
   best.forEach(k=>{if(items.length<N){items.push({s:k.id,l:sk(k.id).lv+1,sd:hashStr(t+'c'+k.id)})}});
   const rest=[...scopeSK(hwSubs())].filter(k=>pct(k.id)!==100).sort((a,b)=>depth[a.id]-depth[b.id]);for(let r=0;r<2;r++)for(const k of rest)add(k.id,sk(k.id)?.lv||1);
   for(let r=0;r<2;r++)for(const k of scopeSK(hwSubs()))add(k.id,sk(k.id)?.lv||1);
-  return{date:t,items:g.sh(items),ans:{},graded:0,ms:0}}
+  return items}
 
 /* ========== 画面 ========== */
 const app=$('#app');const isTest=()=>!!ses&&['hw','dx','sk'].includes(ses.mode);let ses=null,prFilter='scope';
@@ -413,7 +415,7 @@ function vHome(){const t=today();if(ST.hw&&ST.hw.date!==t)ST.hw=null;const hw=ST
    <section>
     <div class="card hero-hw">
       <h2>きょうの宿題</h2>
-      <p class="muted">${N}問・めやす${Math.round(N*1.5)}分。できるところ・にがてなところ・前にまちがえたところから、あなた用に出ます。</p>
+      <p class="muted">${hwSplit(N).length>1?hwSplit(N).map(([x,n])=>(x[0]==='math'?'算数':'国語')+n+'問').join('＋')+'（算数→国語の順）':N+'問'}・めやす${Math.round(N*1.5)}分。できるところ・にがてなところ・前にまちがえたところから、あなた用に出ます。</p>
       ${hw?.graded?`<p class="big-n">${score} / ${N}</p><p>きょうの宿題はおしまい！ まちがえた問題は「にた問題」でやり直そう。</p>
         <div class="row"><button class="btn" data-act="hwres">結果と解説を見る</button></div>`
       :`<div class="prog-track"><i style="width:${done/N*100}%"></i></div><p><b>${done}</b> / ${N}問 とけた</p>
@@ -421,7 +423,7 @@ function vHome(){const t=today();if(ST.hw&&ST.hw.date!==t)ST.hw=null;const hw=ST
       <div class="row" style="margin-top:12px"><span class="muted">問題数</span><div class="seg">${[10,15,20].map(n=>`<button data-act="hwN" data-n="${n}" aria-pressed="${(ST.set.hwN||20)===n}" ${done?'disabled':''}>${n}問</button>`).join('')}</div></div>
     </div>
     <div class="card" style="margin-top:18px">
-      ${ST.dx?(dxList(true).length?`<h3 style="margin-top:0">新しい単元の実力チェック</h3><p>まだといていない単元から1問ずつ（${dxList(true).length}問）。お花畑に「たね」をまこう。</p><p><button class="btn sun" data-act="dx2">チェックする</button></p><hr style="border:0;border-top:2px dashed var(--line);margin:16px 0">`:''):`<h3 style="margin-top:0">はじめに：実力チェック</h3><p>習ったはんいの単元から1問ずつ（${dxList(false).length}問）。どこができて、どこでつまずいているかを調べて、宿題に生かします。</p><p><button class="btn sun" data-act="dx">実力チェックをする</button></p><hr style="border:0;border-top:2px dashed var(--line);margin:16px 0">`}
+      ${SK.some(k=>inSub(k)&&sk(k.id)?.n)?(dxList(true).length?`<h3 style="margin-top:0">新しい単元の実力チェック</h3><p>まだといていない単元から1問ずつ（${dxList(true).length}問）。お花畑に「たね」をまこう。</p><p><button class="btn sun" data-act="dx2">チェックする</button></p><hr style="border:0;border-top:2px dashed var(--line);margin:16px 0">`:'')+`<h3 style="margin-top:0">もう一度、実力チェック（${curSub()==='kokugo'?'国語':'算数'}）</h3><p>${dxList(false).length}問。1〜2か月に1回や学期の終わり、新しい単元を習ったあとにやると、のびたところと、わすれかけているところが分かるよ。</p><p><button class="btn sub" data-act="dx">もう一度チェックする</button></p><hr style="border:0;border-top:2px dashed var(--line);margin:16px 0">`:`<h3 style="margin-top:0">はじめに：実力チェック（${curSub()==='kokugo'?'国語':'算数'}）</h3><p>習ったはんいの単元から1問ずつ（${dxList(false).length}問）。どこができて、どこでつまずいているかを調べて、宿題に生かします。</p><p><button class="btn sun" data-act="dx">実力チェックをする</button></p><hr style="border:0;border-top:2px dashed var(--line);margin:16px 0">`}
       <h3 style="margin-top:0">自分で練習する</h3>
       <p>ミミが「今やるとよい問題」を1問ずつ選ぶよ。答えるとすぐ ○× と解説が出ます。</p>
       <div class="row"><button class="btn" data-act="auto">おまかせ練習</button><a class="btn sub" href="#practice">単元をえらぶ</a></div>
@@ -438,7 +440,7 @@ function vHome(){const t=today();if(ST.hw&&ST.hw.date!==t)ST.hw=null;const hw=ST
     </div>
    </section>
    <section class="card">
-    <h2>わたしの算数のお花畑</h2>
+    <h2>わたしの${curSub()==='kokugo'?'国語':'算数'}のお花畑</h2>
     <p class="muted">たねが花になったら、その単元はばっちり。花をおすと、くわしい様子が見られるよ。</p>
     ${garden()}
     <div class="kpis" style="margin-top:18px"><div class="kpi sun"><span>つづけた日</span><b>${streak()}日</b></div><div class="kpi"><span>きょうといた問題</span><b>${ST.days[t]?.n||0}問</b></div><div class="kpi"><span>全体の達成度</span><b>${overall()}％</b></div></div>
