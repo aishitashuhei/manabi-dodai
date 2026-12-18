@@ -1,5 +1,5 @@
 /* 単元：単位・角・円・相似（担当：skills/zukei.js） */
-{
+(function(){'use strict';
 /* ---------- このファイルだけで使う図の道具 ---------- */
 const RD=Math.PI/180,r1=n=>Math.round(n*10)/10;
 const A5=(lo,hi,st=5)=>{const r=[];for(let x=lo;x<=hi;x+=st)r.push(x);return r};
@@ -603,4 +603,4 @@ SK.push(
    hint:'三角形OABと三角形OBCは、Bから引いた高さが同じ。底辺 AO と OC の比は？',
    ex:[`三角形OABと三角形OCDは相似なので、AO：OC ＝ AB：DC ＝ ${p}：${q}`,`三角形OABと三角形OBCは、AO・OC を底辺とみると<b>高さが同じ</b>（頂点B）。だから面積の比は 底辺の比 ${p}：${q}（相似ではないので「比 × 比」にはしない）`,`三角形OBC ＝ ${S} ÷ ${p} × ${q} = ${v}㎠`]}}}
 );
-}
+})();

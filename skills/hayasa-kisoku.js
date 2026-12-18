@@ -1,5 +1,5 @@
 /* 単元：速さの文章題・規則性（担当：skills/hayasa-kisoku.js） w1〜w5・k1〜k3 */
-{
+(function(){'use strict';
 /* ---------- このファイルだけで使う小道具 ---------- */
 const R1=n=>Math.round(n*10)/10;
 const gcd=(a,b)=>b?gcd(b,a%b):a;
@@ -523,4 +523,4 @@ SK.push(
 );
 /* meetFig で出会う位置の割合 */
 function f2(a,b){return a/(a+b)}
-}
+})();

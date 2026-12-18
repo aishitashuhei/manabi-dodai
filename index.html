@@ -211,7 +211,7 @@ body.has-tts .spk-btn{display:inline-flex}
 <script src="skills/hayasa-kisoku.js"></script>
 <script src="skills/tokushu.js"></script>
 <script>
-{
+(function(){'use strict';
 SK.forEach(k=>{SKM[k.id]=k});
 
 
@@ -794,7 +794,7 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!=='parent
 function start(d){if(d?.ses)ses=d.ses;applyTheme();$('#hm').innerHTML=masc('happy');route();initDb()}
 window.claude?.hot?.snapshot?.(()=>({ses:ses?{...ses,cur:ses.cur?{...ses.cur,t0:Date.now()}:null}:null}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-}
+})();
 </script>
 </body>
 </html>
