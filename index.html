@@ -255,21 +255,21 @@ u.kmark,.psg u,.qt u{text-decoration:underline;text-decoration-thickness:3px;tex
 <main id="app"><p>読みこみ中…</p><noscript><section class="card"><h2>JavaScript がオフになっています</h2><p>iPad の「設定」→「アプリ」→「Safari」→「詳細」で「JavaScript」をオンにしてから、もう一度開いてください。</p></section></noscript></main>
 <dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
 
-<script src="core.js?v=mxtm7muk"></script>
-<script src="skills/keisan.js?v=mxtm7muk"></script>
-<script src="skills/zukei.js?v=mxtm7muk"></script>
-<script src="skills/rittai-data.js?v=mxtm7muk"></script>
-<script src="skills/hirei.js?v=mxtm7muk"></script>
-<script src="skills/hayasa-kisoku.js?v=mxtm7muk"></script>
-<script src="skills/tokushu.js?v=mxtm7muk"></script>
-<script src="skills/kiso.js?v=mxtm7muk"></script>
-<script src="skills/kanji12.js?v=mxtm7muk"></script>
-<script src="skills/kanji34.js?v=mxtm7muk"></script>
-<script src="skills/kanji56.js?v=mxtm7muk"></script>
-<script src="skills/kotoba.js?v=mxtm7muk"></script>
-<script src="skills/bunpo.js?v=mxtm7muk"></script>
-<script src="skills/setsumei.js?v=mxtm7muk"></script>
-<script src="skills/monogatari.js?v=mxtm7muk"></script>
+<script src="core.js?v=mxtmiqwi"></script>
+<script src="skills/keisan.js?v=mxtmiqwi"></script>
+<script src="skills/zukei.js?v=mxtmiqwi"></script>
+<script src="skills/rittai-data.js?v=mxtmiqwi"></script>
+<script src="skills/hirei.js?v=mxtmiqwi"></script>
+<script src="skills/hayasa-kisoku.js?v=mxtmiqwi"></script>
+<script src="skills/tokushu.js?v=mxtmiqwi"></script>
+<script src="skills/kiso.js?v=mxtmiqwi"></script>
+<script src="skills/kanji12.js?v=mxtmiqwi"></script>
+<script src="skills/kanji34.js?v=mxtmiqwi"></script>
+<script src="skills/kanji56.js?v=mxtmiqwi"></script>
+<script src="skills/kotoba.js?v=mxtmiqwi"></script>
+<script src="skills/bunpo.js?v=mxtmiqwi"></script>
+<script src="skills/setsumei.js?v=mxtmiqwi"></script>
+<script src="skills/monogatari.js?v=mxtmiqwi"></script>
 <script>
 (function(){'use strict';
 SK.forEach(k=>{SKM[k.id]=k});
@@ -704,6 +704,21 @@ function vGoal(){const P=planCalc();const rows=planMonths(P);const wk=weekDone()
    <p class="note">学校ごとの「よく出る単元」は、公開されている過去問（2〜4年分）を調べたもので、目安です。</p></section>
   <p class="no-print" style="margin-top:18px"><button class="btn sub" data-act="gprint">🖨 計画シートを印刷する</button></p>`;
   const d=document.getElementById('gdate');if(d&&d.addEventListener)d.addEventListener('change',e=>{if(!/^\d{4}-\d\d-\d\d$/.test(e.target.value))return;ST.set.goal=Object.assign({},goalSet(),{date:e.target.value});save();vGoal()})}
+/* つまずきの種類 */
+const KAREA=[['漢字',['kanji','kanjic']],['ことば',['kotoba']],['文法・古典',['bunpo','koten']],['説明文',['setsumei']],['物語文',['monogatari']]];
+function stumble(n){const L=ST.log.slice(-n);const bar=(t,sub,v,cl)=>`<div class="bar"><span>${t}${sub?`<br><span class="muted">${sub}</span>`:''}</span><span class="tr"><i class="${cl||''}" style="width:${v??0}%"></i></span><b>${v??'—'}${v!=null?'％':''}</b></div>`;
+  const pc=a=>a.length?Math.round(avg(a)*100):null;
+  const M=L.filter(x=>SKM[x.s]&&subOf(SKM[x.s])==='math');const mR=pc(M.filter(x=>!x.nc).map(x=>x.m)),cR=pc(M.filter(x=>x.m).map(x=>x.c));
+  const K=L.filter(x=>SKM[x.s]&&subOf(SKM[x.s])==='kokugo');const area=KAREA.map(([t,us])=>[t,K.filter(x=>us.includes(SKM[x.s].u))]).filter(a=>a[1].length);
+  const R=K.filter(x=>['setsumei','monogatari'].includes(SKM[x.s].u));const kind={pick:[],text:[],self:[]};
+  R.forEach(x=>{try{const p=make(x.s,x.l,x.sd);(kind[p.type]||kind.pick).push(x.ok)}catch(e){}});
+  const kinds=[['えらぶ','記号・選択',kind.pick],['書きぬく','抜き出し',kind.text],['自分で書く','記述',kind.self]].filter(k=>k[2].length);
+  const worst=[...area].sort((a,b)=>avg(a[1].map(x=>x.ok))-avg(b[1].map(x=>x.ok)))[0];
+  return`<h3 style="margin-top:0">🔢 算数（さいきん${M.length}問）</h3>${M.length?`<div class="bars">${bar('式をえらぶ','（意味の理解）',mR,'sun')}${bar('計算する','（式が合ったとき）',cR)}</div>
+   <p class="muted">${mR!=null&&cR!=null?(mR<cR-10?'計算より「どの式になるか」でつまずいています。図で考える練習が効きます。':cR<mR-10?'式はえらべています。計算のていねいさが課題です。':'意味の理解と計算は同じくらいです。'):''}</p>`:'<p class="muted">まだ記録がありません。</p>'}
+  <h3>📖 国語（さいきん${K.length}問）</h3>${K.length?`<div class="bars">${area.map(([t,a])=>bar(t,'',pc(a.map(x=>x.ok)),'sun')).join('')}</div>
+   ${kinds.length?`<p style="margin:10px 0 4px"><b>読解の答え方</b></p><div class="bars">${kinds.map(([t,sub,a])=>bar(t,sub,pc(a))).join('')}</div>`:''}
+   <p class="muted">${worst&&area.length>1?`いちばん伸びしろがあるのは「${worst[0]}」です。`:''}${kinds.length>1?(()=>{const w=[...kinds].sort((a,b)=>avg(a[2])-avg(b[2]))[0];return`読解では「${w[0]}（${w[1]}）」問題でまちがいが多めです。`})():''}</p>`:'<p class="muted">まだ記録がありません。</p>'}`}
 function vMap(){const L=ST.log;const last=L.slice(-200);const lm=last.filter(x=>!x.nc);const mR=lm.length?Math.round(avg(lm.map(x=>x.m))*100):null;const cl=last.filter(x=>x.m);const cR=cl.length?Math.round(avg(cl.map(x=>x.c))*100):null;
   const seen=SK.filter(k=>sk(k.id)?.n);const strong=[...seen].filter(k=>pct(k.id)>=50).sort((a,b)=>pct(b.id)-pct(a.id)).slice(0,3);const weak=[...seen].filter(k=>pct(k.id)<100).sort((a,b)=>pct(a.id)-pct(b.id)).slice(0,3);
   const days=[];for(let i=13;i>=0;i--){const d=addDays(today(),-i);days.push([d,ST.days[d]?.n||0,ST.days[d]?.ok||0])}const mx=Math.max(5,...days.map(d=>d[1]));
@@ -711,10 +726,7 @@ function vMap(){const L=ST.log;const last=L.slice(-200);const lm=last.filter(x=>
   app.innerHTML=`<h2>${seen.length?`全体の達成度は ${overall()}％。${weak[0]?`いちばんの伸びしろは「${weak[0].name}」`:''}`:'まだ記録がありません'}</h2>
   ${seen.length?'':'<p>実力チェックか宿題をすると、ここにできるところ・にがてなところが表示されます。</p>'}
   <section class="card" style="margin-bottom:22px"><h3 style="margin-top:0">単元のお花畑</h3>${gardenBlock()}</section><div class="cols">
-  <section class="card"><h3 style="margin-top:0">どこでつまずいている？（さいきん${last.length}問）</h3>
-   <div class="bars"><div class="bar"><span>式をえらぶ<br><span class="muted">（意味の理解）</span></span><span class="tr"><i class="sun" style="width:${mR??0}%"></i></span><b>${mR??'—'}${mR!=null?'％':''}</b></div>
-   <div class="bar"><span>計算する<br><span class="muted">（式が合ったとき）</span></span><span class="tr"><i style="width:${cR??0}%"></i></span><b>${cR??'—'}${cR!=null?'％':''}</b></div></div>
-   <p class="muted">${mR!=null&&cR!=null?(mR<cR-10?'計算より「どの式になるか」でつまずいています。図で考える練習が効きます。':cR<mR-10?'式はえらべています。計算のていねいさが課題です。':'意味の理解と計算は同じくらいです。'):''}</p>
+  <section class="card"><h3 style="margin-top:0;font-size:22px">どこでつまずいている？</h3>${stumble(200)}
    <div class="kpis" style="margin-top:14px"><div class="kpi sun"><span>つづけた日</span><b>${streak()}日</b></div><div class="kpi"><span>この7日の問題数</span><b>${week}問</b></div></div>
    <h3>この2週間</h3><div class="days">${days.map(d=>`<div class="${d[1]?'':'z'}" style="height:${Math.max(3,d[1]/mx*100)}%" title="${d[0]}：${d[1]}問"></div>`).join('')}</div>
    <div class="dl">${days.map(d=>`<span>${+d[0].slice(8)}</span>`).join('')}</div></section></div>
@@ -881,7 +893,7 @@ function vParent(){
   <div class="cols"><section class="card"><h3 style="margin-top:0">この7日間</h3>
     <div class="kpis"><div class="kpi sun"><span>といた問題</span><b>${wn}問</b></div><div class="kpi"><span>正答率</span><b>${wn?Math.round(wok/wn*100):'—'}％</b></div><div class="kpi"><span>つづけた日</span><b>${streak()}日</b></div></div>
     <h3>日ごとの問題数（宿題の正解）</h3><div class="bars">${w.map(x=>`<div class="bar"><span>${+x.d.slice(5,7)}/${+x.d.slice(8)}</span><span class="tr"><i style="width:${x.n/mx*100}%"></i></span><b>${x.n}${x.hn?`<span class="muted">（${x.hok}/${x.hn}）</span>`:''}</b></div>`).join('')}</div>
-    <h3>つまずきの種類（さいきん200問）</h3><div class="bars"><div class="bar"><span>式をえらぶ</span><span class="tr"><i class="sun" style="width:${mR??0}%"></i></span><b>${mR??'—'}${mR!=null?'％':''}</b></div><div class="bar"><span>計算する</span><span class="tr"><i style="width:${cR??0}%"></i></span><b>${cR??'—'}${cR!=null?'％':''}</b></div></div>
+    <h3>つまずきの種類（さいきん200問）</h3>${stumble(200)}
     <h3>注意したい単元</h3><p>${weak.length?weak.map(k=>`<span class="tag" style="margin:2px">${k.name}</span>`).join(' '):'いまはありません。'}</p>
     <h3>できるようになった単元</h3><p>${good.length?good.slice(0,12).map(k=>`<span class="tag" style="margin:2px">${k.short}</span>`).join(' '):'これからです。'}</p></section>
   <section class="card"><h3 style="margin-top:0">メッセージを送る</h3>
