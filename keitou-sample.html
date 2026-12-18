@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>見本：単元のつながりのお花畑</title>
+<style>
+:root{--main:#ff4f8b;--deep:#c2185b;--soft:#ffe3ee;--ink:#3a2333;--bg:#fff6fa;--line:#ffd0e0;--ok:#2e9d5b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hiragino Maru Gothic ProN","Meiryo",sans-serif}
+header{background:var(--main);color:#fff;padding:14px max(4vw,16px)}
+header h1{margin:0;font-size:clamp(22px,3.4vw,32px)}
+header p{margin:4px 0 0;opacity:.95;font-size:14px}
+main{max-width:1240px;margin:auto;padding:14px max(3vw,12px) 60px}
+.card{background:#fff;border:3px solid var(--line);border-radius:22px;padding:16px 18px;margin-bottom:16px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:3px solid var(--line);background:#fff;border-radius:999px;min-height:42px;padding:4px 14px;font:inherit;font-weight:700;color:var(--ink)}
+.seg button[aria-pressed=true]{border-color:var(--deep);background:var(--soft)}
+.mimi{display:flex;gap:12px;align-items:flex-start;background:#fffbe6;border:3px solid #ffe28a;border-radius:18px;padding:12px 14px;margin:12px 0}
+.mimi b{color:var(--deep)}
+.wrap{overflow:auto;border-radius:18px;border:3px solid var(--line);background:linear-gradient(#eaf7ff,#f6fbff 70%);-webkit-overflow-scrolling:touch}
+svg text{font-family:inherit}
+.node{cursor:pointer}
+.node .lab{font-size:13px;font-weight:700;fill:#3a2333}
+.node .labbg{fill:#fff;opacity:.9}
+.dim .node:not(.on){opacity:.25}
+.dim .edge:not(.on){opacity:.12}
+.edge{fill:none;stroke:#7cc576;stroke-width:4;stroke-linecap:round}
+.edge.bad{stroke:#f0a43a;stroke-dasharray:2 7}
+.edge.on{stroke:#ffb300;stroke-width:6}
+.node.sel .ring{stroke:#ffb300;stroke-width:5}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+#info{min-height:3em}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.chip{display:inline-block;border-radius:999px;padding:1px 12px;font-weight:700;font-size:14px;border:2px solid}
+.note{font-size:13px;color:#7a5b6b}
+</style>
+</head>
+<body>
+<header><h1>見本：単元のつながりのお花畑</h1><p>下が「根っこ（もとになる単元）」、上にいくほど「その上に育つ単元」です。いまのアプリとは別の、検討用の見本ページです。</p></header>
+<main>
+<section class="card">
+  <div class="seg" id="themes"></div>
+  <div class="seg" id="srcs" style="margin-top:8px"></div>
+  <div class="mimi" id="advice"></div>
+  <div class="wrap" id="wrap"></div>
+  <div class="legend" id="legend"></div>
+  <p class="note">花をタップすると、その単元の<b>根っこ（先にできているとよい単元）</b>と、<b>その上に育つ単元</b>が光ります。オレンジの点線は「下がまだ育っていないので、上も育ちにくい」つながりです。</p>
+</section>
+<section class="card"><h3 style="margin-top:0">えらんだ単元</h3><div id="info">花をタップしてね。</div></section>
+</main>
+<script src="core.js"></script>
+<script src="skills/keisan.js"></script>
+<script src="skills/zukei.js"></script>
+<script src="skills/rittai-data.js"></script>
+<script src="skills/hirei.js"></script>
+<script src="skills/hayasa-kisoku.js"></script>
+<script src="skills/tokushu.js"></script>
+<script src="skills/kiso.js"></script>
+<script>
+(function(){'use strict';
+const SM={};SK.forEach(k=>SM[k.id]=k);
+const THEMES=[
+ ['wari','わり算と分数',['d3','f1','f2','n5','c7','av1']],
+ ['wari2','割合・速さ・比',['r2','r3','u2','v4','v6','v7','w1','w5']],
+ ['men','面積と図形',['ar3','g3','g4','s1','s2','g7']],
+ ['all','算数ぜんぶ',null]];
+// 見本の育ち具合（0 たね・1 め・2 つぼみ・3 花・4 マスター、w＝にがて）
+const DEMO={a1:4,a2:4,a3:3,b1:4,b2:4,b3:4,m1:3,m2:2,m3:'1w',d1:3,d2:2,d3:'1w',f1:'1w',f2:0,c6:1,c7:0,n3:2,n5:1,av1:2,av2:2,u1:2,u2:'1w',r1:0,r2:0,r3:0,v3:0,v4:0,
+ ar1:4,ar2:3,ar3:2,g1:3,g3:1,g4:0,s1:2,s2:0,c1:4,c2:4,c3:3,c4:2,c5:2,q1:3,b8:4,b9:3,b10:3,b11:2,g5:1,g6:0,g7:0,w1:0,w5:0,v6:0,v7:0};
+let theme='wari',src='demo',sel=null;
+function realSt(){try{const S=JSON.parse(localStorage.getItem('sansu-dodai-v1')||'null');return S&&S.sk&&Object.keys(S.sk).length?S:null}catch(e){return null}}
+function st(id){if(src==='demo'){const v=DEMO[id];if(v==null)return{lv:0,w:false};const s=String(v);return{lv:+s[0],w:s.includes('w')}}
+  const s=(realSt()||{sk:{}}).sk[id];if(!s||!s.n)return{lv:0,w:false};const h=s.h||[];const a=h.length?h.slice(-5).reduce((x,y)=>x+y,0)/Math.min(5,h.length):0;
+  const master=s.lv===3&&h.length>=3&&a>=.8;return{lv:master?4:s.lv,w:h.length>=2&&a<.5}}
+const pres=id=>(SM[id].pre||[]).filter(p=>SM[p]);
+function closure(targets){const out=new Set();const go=id=>{if(out.has(id)||!SM[id])return;out.add(id);pres(id).forEach(go)};targets.forEach(go);return out}
+function draw(){
+  const T=THEMES.find(t=>t[0]===theme);const ids=[...(T[2]?closure(T[2]):new Set(SK.filter(k=>(UNITS.find(u=>u.id===k.u)||{}).sub!=='kokugo').map(k=>k.id)))];
+  const set=new Set(ids);const L={};const lay=id=>L[id]??(L[id]=pres(id).filter(p=>set.has(p)).length?1+Math.max(...pres(id).filter(p=>set.has(p)).map(lay)):0);ids.forEach(lay);
+  const nL=Math.max(...ids.map(i=>L[i]))+1;const rows=[...Array(nL)].map((_,l)=>ids.filter(i=>L[i]===l));
+  const uOrd=id=>UNITS.findIndex(u=>u.id===SM[id].u);rows[0].sort((a,b)=>uOrd(a)-uOrd(b)||a.localeCompare(b));
+  const pos={};const place=()=>rows.forEach((r,l)=>r.forEach((id,i)=>pos[id]={i,n:r.length,l}));place();
+  for(let pass=0;pass<3;pass++){for(let l=1;l<nL;l++){const bc=id=>{const ps=pres(id).filter(p=>set.has(p));return ps.length?ps.reduce((s,p)=>s+(pos[p].i+.5)/pos[p].n,0)/ps.length:.5};rows[l].sort((a,b)=>bc(a)-bc(b))}place()}
+  const colW=112,rowH=118,maxN=Math.max(...rows.map(r=>r.length));const W=Math.max(document.getElementById('wrap').clientWidth-6,640,maxN*colW),soil=70,H=nL*rowH+soil+20;
+  const xy=id=>{const p=pos[id];return[(p.i+.5)*W/p.n,H-soil-p.l*rowH-rowH/2+20]};
+  let svg=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" id="tree">`;
+  svg+=`<path d="M0 ${H-soil+6} Q ${W/4} ${H-soil-10} ${W/2} ${H-soil+4} T ${W} ${H-soil} V ${H} H 0 Z" fill="#b9825a"/><path d="M0 ${H-soil+14} Q ${W/3} ${H-soil+2} ${W*2/3} ${H-soil+12} T ${W} ${H-soil+8} V ${H} H 0 Z" fill="#8f5f3c"/>`;
+  svg+=`<text x="14" y="${H-18}" fill="#fff" font-size="15" font-weight="700">根っこ（もとになる単元）</text>`;
+  const edges=[];ids.forEach(id=>pres(id).filter(p=>set.has(p)).forEach(p=>edges.push([p,id])));
+  edges.forEach(([p,c])=>{const[a,b]=xy(p),[x,y]=xy(c);const bad=st(p).lv<2||st(p).w;svg+=`<path class="edge${bad?' bad':''}" data-a="${p}" data-b="${c}" d="M${a} ${b-26} C ${a} ${(b+y)/2} ${x} ${(b+y)/2} ${x} ${y+34}"/>`});
+  ids.forEach(id=>{const[x,y]=xy(id);const s=st(id);svg+=`<g class="node" data-id="${id}" transform="translate(${x} ${y})">${plant(s)}<rect class="labbg" x="-50" y="34" width="100" height="22" rx="11"/><text class="lab" y="50" text-anchor="middle">${SM[id].short}</text></g>`});
+  svg+='</svg>';
+  const wrap=document.getElementById('wrap');wrap.innerHTML=svg;wrap.scrollLeft=(W-wrap.clientWidth)/2;wrap.scrollTop=H;
+  wrap.querySelectorAll('.node').forEach(n=>n.addEventListener('click',()=>{sel=sel===n.dataset.id?null:n.dataset.id;hilite(set)}));
+  advice(ids);hilite(set)}
+function plant(s){const lv=s.lv,w=s.w;let g=`<circle class="ring" r="30" fill="${w?'#fff1e0':'#ffffffcc'}" stroke="${w?'#f0a43a':'#ffd0e0'}" stroke-width="3"/>`;
+  const stem=(h)=>`<path d="M0 22 Q ${w?6:0} ${22-h/2} ${w?10:0} ${22-h}" stroke="#4caf50" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  if(lv===0)g+=`<ellipse cx="0" cy="16" rx="9" ry="6" fill="#a0703f"/><path d="M-4 14 q4 -5 8 0" stroke="#d9b48a" stroke-width="2" fill="none"/>`;
+  else if(lv===1)g+=stem(14)+`<path d="M0 10 q-12 -10 -14 0 q8 6 14 0z M0 10 q12 -10 14 0 q-8 6 -14 0z" fill="#66bb6a"/>`;
+  else if(lv===2)g+=stem(26)+`<path d="M0 12 q-12 -4 -13 4 q8 4 13 -4z" fill="#66bb6a"/><path d="M${w?10:0} -14 q-8 -6 -6 -16 q6 4 6 4 q0 0 6 -4 q2 10 -6 16z" fill="#f48fb1"/>`;
+  else{const cx=w?10:0,cy=-12;g+=stem(30)+`<path d="M0 12 q-12 -4 -13 4 q8 4 13 -4z M0 6 q12 -4 13 4 q-8 4 -13 -4z" fill="#66bb6a"/>`;
+    const col=lv===4?'#ff4f8b':'#f8a5c2';for(let i=0;i<5;i++){const a=i*72*Math.PI/180;g+=`<circle cx="${cx+Math.sin(a)*9}" cy="${cy-Math.cos(a)*9}" r="8" fill="${col}"/>`}g+=`<circle cx="${cx}" cy="${cy}" r="6" fill="#ffd54f"/>`;
+    if(lv===4)g+=`<path d="M22 -26 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#ffc107"/>`}
+  if(w)g+=`<path d="M-20 -22 q-5 8 0 11 q5 -3 0 -11z" fill="#42a5f5"/>`;return g}
+function anc(id,acc=new Set()){pres(id).forEach(p=>{if(!acc.has(p)){acc.add(p);anc(p,acc)}});return acc}
+function desc(id,set,acc=new Set()){SK.forEach(k=>{if(set.has(k.id)&&pres(k.id).includes(id)&&!acc.has(k.id)){acc.add(k.id);desc(k.id,set,acc)}});return acc}
+const STN=['たね（まだ）','め（★1）','つぼみ（★2）','花（★3）','マスター'];
+function chip(id){const s=st(id);const c=s.w?'#f0a43a':s.lv>=3?'#2e9d5b':s.lv>=1?'#c2185b':'#a0703f';return`<span class="chip" style="border-color:${c};color:${c}">${SM[id].short}${s.w?'（にがて）':''}</span>`}
+function hilite(set){const svg=document.getElementById('tree');if(!svg)return;const info=document.getElementById('info');
+  svg.querySelectorAll('.node,.edge').forEach(e=>e.classList.remove('on','sel'));svg.classList.toggle('dim',!!sel);
+  if(!sel){info.textContent='花をタップしてね。';return}
+  const A=anc(sel),D=desc(sel,set);const on=new Set([sel,...A,...D]);
+  svg.querySelectorAll('.node').forEach(n=>{if(on.has(n.dataset.id))n.classList.add('on');if(n.dataset.id===sel)n.classList.add('sel')});
+  svg.querySelectorAll('.edge').forEach(e=>{if(on.has(e.dataset.a)&&on.has(e.dataset.b))e.classList.add('on')});
+  const s=st(sel);const notYet=[...A].filter(p=>st(p).lv<3||st(p).w);
+  const path=[];let cur=sel;while(cur){path.unshift(cur);const ps=pres(cur);cur=ps.find(p=>st(p).lv<3||st(p).w)||ps[0]}
+  info.innerHTML=`<p><b style="font-size:20px">${SM[sel].name}</b>　いま：<b>${s.w?'にがて（お水が必要）':STN[s.lv]}</b></p>
+   <p class="chain">根っこからの道：${path.map(chip).join(' → ')}</p>
+   ${notYet.length?`<p>この単元の下で、まだ育ちきっていない根っこ：${notYet.map(chip).join(' ')}</p><p>👉 先に <b>${SM[notYet.sort((a,b)=>anc(a).size-anc(b).size)[0]].short}</b> に水をあげると、「${SM[sel].short}」も育ちやすくなるよ。</p>`:'<p>根っこはしっかり育っているよ。この単元そのものを練習しよう。</p>'}
+   ${D.size?`<p>この単元が育つと、上に ${D.size} この単元が育つよ：${[...D].slice(0,10).map(chip).join(' ')}${D.size>10?' …':''}</p>`:''}`}
+function advice(ids){const weak=ids.filter(id=>st(id).w);const el=document.getElementById('advice');
+  if(!weak.length){el.innerHTML='🐰 <span>にがての単元はないよ。上のほうの「たね」を育てていこう！</span>';return}
+  const w=weak[0];const root=[...anc(w)].filter(p=>st(p).lv<3||st(p).w).sort((a,b)=>anc(a).size-anc(b).size)[0];
+  el.innerHTML=`🐰 <span>「<b>${SM[w].short}</b>」がしおれているよ。${root?`根っこの「<b>${SM[root].short}</b>」がまだ育ちきっていないから、先にそっちに水をあげると元気になるかも。`:'この単元に水をあげよう。'}（花をタップすると、つながりが光るよ）</span>`}
+function ui(){document.getElementById('themes').innerHTML=THEMES.map(t=>`<button data-t="${t[0]}" aria-pressed="${theme===t[0]}">${t[1]}</button>`).join('');
+  document.getElementById('srcs').innerHTML=`<button data-s="demo" aria-pressed="${src==='demo'}">見本の記録で見る</button><button data-s="real" aria-pressed="${src==='real'}" ${realSt()?'':'disabled'}>この端末の記録で見る${realSt()?'':'（記録なし）'}</button>`;
+  document.getElementById('legend').innerHTML=[[0,0,'たね（まだ）'],[1,0,'め（★1）'],[2,0,'つぼみ（★2）'],[3,0,'花（★3）'],[4,0,'マスター'],[1,1,'にがて（お水が必要）']].map(([l,w,t])=>`<span><svg width="44" height="50" viewBox="-30 -38 60 66">${plant({lv:l,w:!!w})}</svg>${t}</span>`).join('')}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-t],[data-s]');if(!t)return;if(t.dataset.t){theme=t.dataset.t;sel=null}else{src=t.dataset.s;sel=null}ui();draw()});
+ui();draw();
+})();
+</script>
+</body>
+</html>
