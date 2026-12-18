@@ -49,8 +49,8 @@ header .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:12
 header .top svg{width:48px;height:52px;flex:none}
 header h1{margin:0;font-size:clamp(26px,4vw,38px);line-height:1.05;font-weight:900;letter-spacing:.02em}
 header .who{font-size:13px;opacity:.95;margin-left:auto}
-nav{display:flex;flex-wrap:wrap;gap:4px;max-width:1240px;margin:8px auto 6px;padding-bottom:4px}
-nav a{flex:none;color:#fff;text-decoration:none;padding:6px 9px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:0;min-height:40px;display:inline-flex;align-items:center;background:rgba(255,255,255,.18)}
+nav{display:flex;flex-wrap:wrap;gap:3px;max-width:1240px;margin:8px auto 6px;padding-bottom:4px}
+nav a{flex:none;color:#fff;text-decoration:none;padding:6px 7px;border-radius:999px;font-weight:700;font-size:13.5px;letter-spacing:0;min-height:40px;display:inline-flex;align-items:center;background:rgba(255,255,255,.18)}
 .subjbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
 .subjbar b{font-size:15px}
 nav a[aria-current=page]{background:#fff;color:var(--deep)}
@@ -85,6 +85,9 @@ span.kaki.ans{font:min(84px,18vw)/1 "YuKyokasho","Hiragino Mincho ProN","Yu Minc
 .tnode.sel .tring{stroke:#ffb300;stroke-width:5}
 .tadv{background:#fffbe6;border:3px solid #ffe28a;border-radius:18px;padding:10px 14px;margin:0 0 10px}
 .tchip{display:inline-block;border-radius:999px;padding:0 10px;font-weight:700;font-size:14px;border:2px solid;margin:2px 0}
+.gtable{width:100%;border-collapse:collapse}.gtable th,.gtable td{border-bottom:2px dashed var(--line);padding:8px 6px;text-align:left;vertical-align:top}.gtable td:first-child,.gtable td:last-child{white-space:nowrap}
+.gchip{background:var(--card);cursor:pointer;font:inherit;font-size:14px;font-weight:700;margin:2px 0}
+@media print{header,nav,.wave,.no-print,.spk-btn{display:none!important}body{background:#fff}.card{break-inside:avoid;box-shadow:none}main{padding:0}}
 .sch{display:inline-block;background:#fff1c2;color:#6b4a00;border:2px solid #ffd34d;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:900}
 .sch.lo{background:#f3f0ff;color:#4b3c8f;border-color:#cfc6ff}
 .sch.big{font-size:15px;padding:3px 12px}
@@ -245,28 +248,28 @@ u.kmark,.psg u,.qt u{text-decoration:underline;text-decoration-thickness:3px;tex
 <header>
   <div class="top"><span id="hm"></span><h1>まなびの土台づくり</h1><span class="subj" id="subj"></span><span class="who save" id="saveSt">読みこみ中…</span></div>
   <nav id="nav">
-    <a href="#home">きょう</a><a href="#practice">練習</a><a href="#suken">テスト</a><a href="#map">お花畑</a><a href="#stickers">シール帳</a><a href="#library">しくみ辞典</a><a href="#notes">まちがいノート</a><a href="#settings">せってい</a><a href="#parent">おうちの人</a>
+    <a href="#home">きょう</a><a href="#practice">練習</a><a href="#suken">テスト</a><a href="#goal">目標</a><a href="#map">お花畑</a><a href="#stickers">シール帳</a><a href="#library">しくみ辞典</a><a href="#notes">まちがいノート</a><a href="#settings">せってい</a><a href="#parent">おうちの人</a>
   </nav>
 </header>
 <svg class="wave" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V8C1150 22 1100 22 1050 8S950 -6 900 8S800 22 750 8S650 -6 600 8S500 22 450 8S350 -6 300 8S200 22 150 8S50 -6 0 8Z"/></svg>
 <main id="app"><p>読みこみ中…</p><noscript><section class="card"><h2>JavaScript がオフになっています</h2><p>iPad の「設定」→「アプリ」→「Safari」→「詳細」で「JavaScript」をオンにしてから、もう一度開いてください。</p></section></noscript></main>
 <dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
 
-<script src="core.js?v=mxtlmjy4"></script>
-<script src="skills/keisan.js?v=mxtlmjy4"></script>
-<script src="skills/zukei.js?v=mxtlmjy4"></script>
-<script src="skills/rittai-data.js?v=mxtlmjy4"></script>
-<script src="skills/hirei.js?v=mxtlmjy4"></script>
-<script src="skills/hayasa-kisoku.js?v=mxtlmjy4"></script>
-<script src="skills/tokushu.js?v=mxtlmjy4"></script>
-<script src="skills/kiso.js?v=mxtlmjy4"></script>
-<script src="skills/kanji12.js?v=mxtlmjy4"></script>
-<script src="skills/kanji34.js?v=mxtlmjy4"></script>
-<script src="skills/kanji56.js?v=mxtlmjy4"></script>
-<script src="skills/kotoba.js?v=mxtlmjy4"></script>
-<script src="skills/bunpo.js?v=mxtlmjy4"></script>
-<script src="skills/setsumei.js?v=mxtlmjy4"></script>
-<script src="skills/monogatari.js?v=mxtlmjy4"></script>
+<script src="core.js?v=mxtm7muk"></script>
+<script src="skills/keisan.js?v=mxtm7muk"></script>
+<script src="skills/zukei.js?v=mxtm7muk"></script>
+<script src="skills/rittai-data.js?v=mxtm7muk"></script>
+<script src="skills/hirei.js?v=mxtm7muk"></script>
+<script src="skills/hayasa-kisoku.js?v=mxtm7muk"></script>
+<script src="skills/tokushu.js?v=mxtm7muk"></script>
+<script src="skills/kiso.js?v=mxtm7muk"></script>
+<script src="skills/kanji12.js?v=mxtm7muk"></script>
+<script src="skills/kanji34.js?v=mxtm7muk"></script>
+<script src="skills/kanji56.js?v=mxtm7muk"></script>
+<script src="skills/kotoba.js?v=mxtm7muk"></script>
+<script src="skills/bunpo.js?v=mxtm7muk"></script>
+<script src="skills/setsumei.js?v=mxtm7muk"></script>
+<script src="skills/monogatari.js?v=mxtm7muk"></script>
 <script>
 (function(){'use strict';
 SK.forEach(k=>{SKM[k.id]=k});
@@ -452,7 +455,7 @@ function vHome(){const t=today();const weak=SK.filter(k=>inSub(k)&&status(k.id)=
     <p>ミミが「今やるとよい問題」を1問ずつ選ぶよ。答えるとすぐ ○× と解説が出ます。</p>
     <div class="duo" style="margin-top:8px">${['math','kokugo'].map(x=>`<div class="row"><b style="min-width:3em">${SUBI[x]} ${SUBN[x]}</b><button class="btn" data-act="auto" data-n="${x}">おまかせ練習</button><button class="btn sub" data-act="upick" data-n="${x}">単元をえらぶ</button></div>`).join('')}</div>
     ${weak.length?`<h3>お水をあげよう（復習）</h3><div class="row">${weak.map(k=>`<button class="btn sub" data-act="unit" data-id="${k.id}">${k.name}</button>`).join('')}</div>`:''}
-    <div class="kpis" style="margin-top:18px"><div class="kpi sun"><span>つづけた日</span><b>${streak()}日</b></div><div class="kpi"><span>きょうといた問題</span><b>${ST.days[t]?.n||0}問</b></div><div class="kpi"><span>全体の達成度</span><b>${overall()}％</b></div></div>
+    <div class="kpis" style="margin-top:18px"><div class="kpi sun"><span>つづけた日</span><b>${streak()}日</b></div><div class="kpi"><span>きょうの目標</span><b>${ST.days[t]?.n||0} / ${planCalc().per}問</b><span><a href="#goal">目標と計画を見る</a></span></div><div class="kpi"><span>全体の達成度</span><b>${overall()}％</b></div></div>
     <p class="note">習ったはんい・読み上げ・きせかえは、上の「せってい」で変えられます。</p></section>
    <section class="card" style="margin-top:22px"><h2 style="margin-top:0">わたしのお花畑</h2>${gardenBlock()}</section>`;afterGarden()}
 function vSettings(){app.innerHTML=`<h2>せってい</h2><section class="card" style="max-width:900px">
@@ -650,6 +653,57 @@ function gardenBlock(){const tree=ST.set.gview==='tree';return`${subjBar()}<div 
   ${tree?treeBlock():'<p class="muted">たねが花になったら、その単元はばっちり。花をおすと、くわしい様子が見られるよ。</p>'+garden()}`}
 function afterGarden(){if(ST.set.gview==='tree')drawTree()}
 let tRz=0;addEventListener('resize',()=>{clearTimeout(tRz);tRz=setTimeout(()=>{if(document.getElementById('twrap'))drawTree()},250)});
+/* ========== 目標と計画 ========== */
+const GOAL_DEF={date:'2027-11-30',dpw:6,exam:'2028-02-01'};
+const goalSet=()=>Object.assign({},GOAL_DEF,ST.set.goal||{});
+const MPP=1.5;/* 1問あたりの分（めやす） */
+function needOf(id){if(status(id)==='master')return 0;if(!sk(id)?.n){const g=SKM[id].g;return g==='J'?34:g<=2?8:g<=4?16:30}const p=pct(id)??0;return Math.ceil((100-p)*0.3)+4}
+function closureOf(ids){const o=new Set();const go=id=>{if(o.has(id)||!SKM[id])return;o.add(id);tPre(id).forEach(go)};ids.forEach(go);return o}
+const gOrd=id=>{const g=SKM[id].g;return(g==='J'?6.5:+g)*100+(depth[id]||0)};
+function schSet(sch){return closureOf(Object.keys(FREQ).filter(id=>SKM[id]&&FREQ[id][sch]))}
+function schReady(sch){let w=0,v=0;for(const id of Object.keys(FREQ)){const f=(FREQ[id]||{})[sch];if(!f||!SKM[id])continue;w+=f;v+=f*(pct(id)??0)}return w?Math.round(v/w):0}
+function mockBest(sch){const qs=SUKEN.filter(G=>G.grp===sch).map(G=>G.q);const r={};(ST.suken||[]).forEach(x=>{if(qs.includes(x.q)){const G=SUKEN.find(G=>G.q===x.q);const k=G.short;r[k]=Math.max(r[k]||0,Math.round(x.ok/x.n*100))}});return r}
+function daysBetween(a,b){return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5)}
+function planCalc(){const G=goalSet(),t=today();const days=Math.max(1,daysBetween(t,G.date));const study=Math.max(1,Math.round(days*G.dpw/7));
+  const main=[...schSet('otm')].sort((a,b)=>gOrd(a)-gOrd(b));const need=main.reduce((s,id)=>s+needOf(id),0);
+  const review=Math.round(need*0.25);const raw=Math.ceil((need+review)/study);const mathN=main.filter(id=>subOf(SKM[id])==='math').reduce((s,id)=>s+needOf(id),0);
+  const rawM=Math.round(raw*(need?mathN/need:.5));const perM=Math.max(10,rawM),perK=Math.max(10,raw-rawM),per=perM+perK;
+  const extra=sch=>[...schSet(sch)].filter(id=>!main.includes(id)||((FREQ[id]||{})[sch]===2&&(FREQ[id]||{}).otm!==2)).filter(id=>needOf(id)>0).sort((a,b)=>gOrd(a)-gOrd(b));
+  return{G,t,days,study,main,need,review,raw,per,perM,perK,min:Math.round(per*MPP),done:main.filter(id=>needOf(id)===0).length,nd:extra('nd'),ks:extra('ks')}}
+function monthsTo(a,b){const out=[];let y=+a.slice(0,4),m=+a.slice(5,7);const ey=+b.slice(0,4),em=+b.slice(5,7);while(y<ey||(y===ey&&m<=em)){out.push(`${y}-${String(m).padStart(2,'0')}`);m++;if(m>12){m=1;y++}}return out}
+function planMonths(P){const ms=monthsTo(P.t,P.G.date);const left=P.main.filter(id=>needOf(id)>0);const tot=left.reduce((s,id)=>s+needOf(id),0);const q=tot/Math.max(1,ms.length);
+  const rows=ms.map(m=>({m,ids:[]}));let acc=0,i=0;for(const id of left){rows[Math.min(rows.length-1,Math.floor(acc/q))].ids.push(id);acc+=needOf(id);i++}
+  const mb=mockBest('otm');const cur=Math.round(((mb['算数']||30)+(mb['国語']||30))/2);
+  rows.forEach((r,k)=>{r.mock=Math.min(70,Math.round(cur+(70-cur)*(k+1)/rows.length))});return rows}
+function weekDone(){let n=0;for(let i=0;i<7;i++){n+=ST.days[addDays(today(),-i)]?.n||0}return n}
+function vGoal(){const P=planCalc();const rows=planMonths(P);const wk=weekDone(),wkGoal=P.per*P.G.dpw;const onTrack=wk>=wkGoal*.9;
+  const SCH3=[['otm','大妻多摩'],['nd','日大二中'],['ks','恵泉']];const exL=daysBetween(P.t,P.G.exam);
+  const chip=id=>{const st=status(id);const c=st==='master'?'#2e9d5b':st==='weak'?'#e08a00':sk(id)?.n?'var(--deep)':'#a0703f';return`<button class="tchip gchip" data-act="unit" data-id="${id}" style="border-color:${c};color:${c}">${st==='master'?'✓ ':''}${SKM[id].short}</button>`};
+  const mLab=m=>`${+m.slice(5)}月`;
+  app.innerHTML=`${say(onTrack?'happy':'normal',`目標の日まで <b>あと${P.days}日</b>。1日 <b>${P.per}問（約${P.min}分）</b> つづければ、11月に大妻多摩の合格ラインにとどくよ！${wk?` 今週は ${wk}問 といたね${onTrack?'。予定どおり！':'。あと少しペースを上げよう。'}`:''}`)}
+  <section class="card"><h2 style="margin-top:0">🎯 目標</h2>
+   <p style="font-size:19px"><b>${+P.G.date.slice(5,7)}月${+P.G.date.slice(8)}日</b>までに、<b>大妻多摩の合格ライン</b>（よく出る単元とその根っこを、ぜんぶ花（★3）にする＋もぎ試験で70％）。そのあと入試（${+P.G.exam.slice(5,7)}月${+P.G.exam.slice(8)}日・あと${exL}日）までに、日大二中・恵泉で足りないところを強化する。</p>
+   <div class="row no-print" style="gap:10px"><label>目標の日 <input type="date" id="gdate" value="${P.G.date}" style="font:inherit;padding:6px 10px;border:3px solid var(--line);border-radius:12px"></label>
+    <span class="muted">1週間に</span><div class="seg">${[5,6,7].map(n=>`<button data-act="gdpw" data-n="${n}" aria-pressed="${P.G.dpw===n}">${n}日</button>`).join('')}</div><span class="muted">やる</span></div></section>
+  <section class="card" style="margin-top:18px"><h2 style="margin-top:0">📅 まいにちの量</h2>
+   <div class="kpis"><div class="kpi sun"><span>1日の問題数</span><b>${P.per}問</b><span>算数 ${P.perM}・国語 ${P.perK}</span></div><div class="kpi"><span>1日の時間（めやす）</span><b>約${P.min}分</b></div><div class="kpi"><span>今週（7日間）</span><b>${wk} / ${wkGoal}問</b><span>${onTrack?'予定どおり':'少しおくれぎみ'}</span></div><div class="kpi"><span>仕上がった単元</span><b>${P.done} / ${P.main.length}</b></div></div>
+   <p class="muted" style="margin-top:8px">のこりの単元を花（★3）にするのに約${P.need}問、ふり返り（復習）に約${P.review}問。のこり${P.study}日（週${P.G.dpw}日）で割ると、1日<b>最低${P.raw}問</b>。わすれないためのふり返りと、日大二中・恵泉の分もふくめて、<b>1日 算数10問・国語10問以上</b>を目標にしています。といた分だけ毎日計算しなおすので、休んだ日があっても自動で調整されます。まだといていない単元は多めに見積もっているので、実力チェックをすると数字が正確になります。</p>
+   <p class="no-print"><button class="btn sun" data-act="gapply">宿題の問題数をこの計画に合わせる（算数${Math.min(20,Math.max(5,Math.round(P.perM/5)*5))}問・国語${Math.min(20,Math.max(5,Math.round(P.perK/5)*5))}問）</button></p>
+   ${P.perM>20||P.perK>20?'<p class="note">宿題は1教科20問までなので、足りない分は「おまかせ練習」でおぎなおう。</p>':''}</section>
+  <section class="card" style="margin-top:18px"><h2 style="margin-top:0">🏫 学校ごとの仕上がり</h2>
+   <div class="bars">${SCH3.map(([k,n])=>{const r=schReady(k);const mb=mockBest(k);return`<div class="bar"><span>${n}<br><span class="muted">${Object.keys(mb).length?Object.entries(mb).map(([a,b])=>`もぎ${a} ${b}％`).join('・'):'もぎ試験 まだ'}</span></span><span class="tr"><i class="${r>=80?'sun':''}" style="width:${r}%"></i></span><b>${r}％</b></div>`}).join('')}</div>
+   <p class="note">その学校の入試によく出る単元の達成度です（よく出る単元は2倍で数えます）。80％をこえて、もぎ試験で70％がとれたら合格ラインです。</p></section>
+  <section class="card" style="margin-top:18px"><h2 style="margin-top:0">🗓 月ごとの計画シート（大妻多摩の合格ラインまで）</h2>
+   <table class="gtable"><thead><tr><th>月</th><th>仕上げる単元（花＝★3 にする）</th><th>もぎ試験のめやす</th></tr></thead><tbody>
+   ${rows.map(r=>`<tr><td><b>${mLab(r.m)}</b><br><span class="muted">${r.ids.filter(id=>needOf(id)===0).length}/${r.ids.length}</span></td><td>${r.ids.length?r.ids.map(chip).join(' '):'<span class="muted">ふり返り・もぎ試験</span>'}</td><td>大妻多摩<br><b>${r.mock}％</b></td></tr>`).join('')}
+   </tbody></table>
+   <p class="note">単元は、根っこ（先にできているとよい単元）と学年の順にならべています。単元をおすと、すぐ練習できます。✓は仕上がった単元です。</p></section>
+  <section class="card" style="margin-top:18px"><h2 style="margin-top:0">➕ 日大二中・恵泉のために、あと強化する単元</h2>
+   <p class="muted">11月から入試までの期間（または余裕があれば先に）に取り組みます。</p>
+   ${[['nd','日大二中',P.nd],['ks','恵泉',P.ks]].map(([k,n,ids])=>`<h3>${n}（${ids.length}単元・約${ids.reduce((s,id)=>s+needOf(id),0)}問）</h3><p>${ids.length?ids.map(chip).join(' '):'大妻多摩の計画で、ほぼカバーできています。'}</p>`).join('')}
+   <p class="note">学校ごとの「よく出る単元」は、公開されている過去問（2〜4年分）を調べたもので、目安です。</p></section>
+  <p class="no-print" style="margin-top:18px"><button class="btn sub" data-act="gprint">🖨 計画シートを印刷する</button></p>`;
+  const d=document.getElementById('gdate');if(d&&d.addEventListener)d.addEventListener('change',e=>{if(!/^\d{4}-\d\d-\d\d$/.test(e.target.value))return;ST.set.goal=Object.assign({},goalSet(),{date:e.target.value});save();vGoal()})}
 function vMap(){const L=ST.log;const last=L.slice(-200);const lm=last.filter(x=>!x.nc);const mR=lm.length?Math.round(avg(lm.map(x=>x.m))*100):null;const cl=last.filter(x=>x.m);const cR=cl.length?Math.round(avg(cl.map(x=>x.c))*100):null;
   const seen=SK.filter(k=>sk(k.id)?.n);const strong=[...seen].filter(k=>pct(k.id)>=50).sort((a,b)=>pct(b.id)-pct(a.id)).slice(0,3);const weak=[...seen].filter(k=>pct(k.id)<100).sort((a,b)=>pct(a.id)-pct(b.id)).slice(0,3);
   const days=[];for(let i=13;i>=0;i--){const d=addDays(today(),-i);days.push([d,ST.days[d]?.n||0,ST.days[d]?.ok||0])}const mx=Math.max(5,...days.map(d=>d[1]));
@@ -1002,6 +1056,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
    case'sktab':skTab=b.dataset.n;vSuken();break;
    case'skredo':startSes('redo',lastSk.filter(x=>!x.r.ok).map((x,i)=>({s:x.it.s,l:x.it.l,sd:hashStr('k'+x.it.sd+i+Date.now())})));break;
    case'psub':parSub=b.dataset.n;if(draft.s&&SKM[draft.s]&&subOf(SKM[draft.s])!==parSub)draft.s='';vParent();break;
+   case'gdpw':ST.set.goal=Object.assign({},goalSet(),{dpw:+b.dataset.n});save();vGoal();break;
+   case'gapply':{const P=planCalc();const r=n=>Math.min(20,Math.max(5,Math.round(n/5)*5));ST.set.hwNs=Object.assign({},ST.set.hwNs,{math:r(P.perM),kokugo:r(P.perK)});dropUnstarted();save();vGoal();const m=document.querySelector('[data-act=gapply]');if(m)m.textContent='宿題の問題数を合わせました ✓';break}
+   case'gprint':try{window.print()}catch(e){}break;
    case'gview':ST.set.gview=b.dataset.n;save();tSel=null;route();break;
    case'tth':tTheme[curSub()]=b.dataset.n;tSel=null;drawTree();document.querySelectorAll('[data-act=tth]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.n===b.dataset.n)));break;
    case'tnode':tSel=tSel===id?null:id;tHilite();break;
@@ -1030,7 +1087,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   }});
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()});
 
-const VIEWS={suken:vSuken,'suken-result':()=>{if(!app.innerHTML.includes('もぎ試験の結果'))vSuken()},parent:vParent,home:vHome,practice:vPractice,map:vMap,stickers:vStickers,library:()=>vLibrary(),notes:vNotes,settings:vSettings};
+const VIEWS={suken:vSuken,'suken-result':()=>{if(!app.innerHTML.includes('もぎ試験の結果'))vSuken()},parent:vParent,home:vHome,practice:vPractice,map:vMap,stickers:vStickers,library:()=>vLibrary(),notes:vNotes,settings:vSettings,goal:vGoal};
 function route(){const h=(location.hash||'#home').slice(1);const v=VIEWS[h]?h:'home';
   document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   VIEWS[v]()}
