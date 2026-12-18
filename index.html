@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>算数の土台づくり</title>
+<title>まなびの土台づくり</title>
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="さんすう">
+<meta name="apple-mobile-web-app-title" content="まなび">
 <meta name="theme-color" content="#ff4f8b">
 <meta name="claude:search" content="小学1〜6年の算数全範囲と中学受験の分野（特殊算・速さの文章題・比・図形・場合の数・規則性）を、自動で出題して練習する自習アプリ。式を選んでから答える2段階、毎日の宿題と答え合わせ、数検（算数検定）9〜6級の形式に合わせたオリジナルの模擬試験、線分図や面積図のヒント、単元の花が育つお花畑、シール帳、問題と解説の読み上げ、おうちの人がほめ言葉や注意を送って声で読み上げるお手紙、まちがいノート、しくみ辞典がある。うさぎの案内役がいる、色をきせかえできるかわいい画面。ドリル、学習記録、復習アプリとも呼べる。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -204,13 +204,27 @@ body.has-tts .spk-btn{display:inline-flex}
 :root[data-theme=dark] body[data-c=melon]{--main:#4fe0b0;--soft:#163a30;--deep:#a8f0d6;--dot:#1f3a31;--line:#24463b;--bg:#0f1f1a;--card:#16302a}
 :root[data-theme=dark] body[data-c=budou]{--main:#b49bff;--soft:#2c2050;--deep:#d5c6ff;--dot:#2a2147;--line:#382c5e;--bg:#17122b;--card:#221a3d}
 :root[data-theme=dark] .soil{fill:#6b4a33}
+.subj{display:inline-flex;gap:4px;background:rgba(255,255,255,.22);border-radius:999px;padding:4px}
+.subj button{border:0;border-radius:999px;padding:6px 16px;min-height:40px;font-weight:900;background:transparent;color:#fff;font-size:17px}
+.subj button[aria-pressed=true]{background:#fff;color:var(--deep)}
+.psgbox{border:3px solid var(--line);border-radius:20px;background:var(--card);padding:10px 12px;margin:10px 0}
+.psg{writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;height:min(62vh,540px);overflow-x:auto;overflow-y:hidden;font-size:19px;line-height:2.05;padding:6px 4px;-webkit-overflow-scrolling:touch}
+.psg p{margin:0 0 0 .9em;text-indent:1em}
+.psg.yoko{writing-mode:horizontal-tb;-webkit-writing-mode:horizontal-tb;height:auto;max-height:62vh;overflow-x:hidden;overflow-y:auto;line-height:1.9}
+.psg.yoko p{margin:0 0 .8em}
+.psg rt,.sent rt,.qt rt{font-size:.5em}
+.sent{display:inline-block;font-size:22px;margin-top:6px;line-height:2}
+u.kmark,.psg u,.qt u{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--main);text-underline-offset:4px}
+.model{background:var(--card);border:3px dashed var(--ok);border-radius:16px;padding:10px 14px;margin:8px 0;font-size:19px}
+.kijutsu{width:100%;min-height:110px;font:inherit;font-size:18px;padding:10px 12px;border:3px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink)}
+.ansrow input.tx{width:14em}
 </style>
 </head>
 <body>
 <header>
-  <div class="top"><span id="hm"></span><h1>算数の土台づくり</h1><span class="who save" id="saveSt">読みこみ中…</span></div>
+  <div class="top"><span id="hm"></span><h1>まなびの土台づくり</h1><span class="subj" id="subj"></span><span class="who save" id="saveSt">読みこみ中…</span></div>
   <nav id="nav">
-    <a href="#home">きょう</a><a href="#practice">練習</a><a href="#suken">数検</a><a href="#map">お花畑</a><a href="#stickers">シール帳</a><a href="#library">しくみ辞典</a><a href="#notes">まちがいノート</a><a href="#parent">おうちの人</a>
+    <a href="#home">きょう</a><a href="#practice">練習</a><a href="#suken">テスト</a><a href="#map">お花畑</a><a href="#stickers">シール帳</a><a href="#library">しくみ辞典</a><a href="#notes">まちがいノート</a><a href="#parent">おうちの人</a>
   </nav>
 </header>
 <svg class="wave" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V8C1150 22 1100 22 1050 8S950 -6 900 8S800 22 750 8S650 -6 600 8S500 22 450 8S350 -6 300 8S200 22 150 8S50 -6 0 8Z"/></svg>
@@ -224,6 +238,14 @@ body.has-tts .spk-btn{display:inline-flex}
 <script src="skills/hirei.js"></script>
 <script src="skills/hayasa-kisoku.js"></script>
 <script src="skills/tokushu.js"></script>
+<script src="skills/kiso.js"></script>
+<script src="skills/kanji12.js"></script>
+<script src="skills/kanji34.js"></script>
+<script src="skills/kanji56.js"></script>
+<script src="skills/kotoba.js"></script>
+<script src="skills/bunpo.js"></script>
+<script src="skills/setsumei.js"></script>
+<script src="skills/monogatari.js"></script>
 <script>
 (function(){'use strict';
 SK.forEach(k=>{SKM[k.id]=k});
@@ -257,7 +279,10 @@ function status(id){const s=sk(id);if(!s||!s.n)return'new';if(pct(id)===100)retu
 const ST_LABEL={new:'まだ',learn:'練習中',good:'できてきた',master:'マスター',weak:'要復習'};
 const ready=k=>k.pre.filter(p=>SKM[p]).every(p=>(pct(p)??0)>=40);
 const inScope=k=>k.g==='J'?ST.set.juken!==false:k.g<=(ST.set.gmax||5);
-const scopeSK=()=>{const a=SK.filter(inScope);return a.length?a:SK};
+const curSub=()=>ST.set.subj||'math';const inSub=k=>subOf(k)===curSub();const uSub=u=>(u.sub||'math')===curSub();
+const hwSubs=()=>({both:['math','kokugo'],math:['math'],kokugo:['kokugo']})[ST.set.hwSub||'both'];
+const scopeSK=(subs)=>{subs=subs||[curSub()];const b=SK.filter(k=>subs.includes(subOf(k)));const a=b.filter(inScope);return a.length?a:b};
+function drawSubj(){const e=document.getElementById('subj');if(e)e.innerHTML=[['math','さんすう'],['kokugo','こくご']].map(([v,t])=>`<button data-act="subj" data-n="${v}" aria-pressed="${curSub()===v}">${t}</button>`).join('')}
 const gLabel=k=>k.g==='J'?'受験':k.g+'年';
 const depth={};const dep=id=>depth[id]??(depth[id]=SKM[id].pre.filter(p=>SKM[p]).length?1+Math.max(...SKM[id].pre.filter(p=>SKM[p]).map(dep)):0);SK.forEach(k=>dep(k.id));
 const stars=lv=>'★'.repeat(lv)+'☆'.repeat(3-lv);
@@ -289,23 +314,23 @@ function pickNext(){const t=today();
   sc.sort((a,b)=>b[0]-a[0]);const id=sc[0][1];recent.push(id);recent=recent.slice(-4);return{s:id,l:sk(id)?.lv||1,sd:(Math.random()*2**31)|0}}
 function buildHW(){const t=today(),N=ST.set.hwN||20,g=mk(hashStr('hw'+t));const items=[],cnt={};
   const add=(id,l)=>{if((cnt[id]||0)>=2||items.length>=N)return;cnt[id]=(cnt[id]||0)+1;items.push({s:id,l,sd:hashStr(t+id+items.length)})};
-  const seen=SK.filter(k=>sk(k.id)?.n);
+  const seen=SK.filter(k=>sk(k.id)?.n&&hwSubs().includes(subOf(k)));
   const due=seen.filter(k=>sk(k.id).due&&sk(k.id).due<=t).sort((a,b)=>sk(a.id).due.localeCompare(sk(b.id).due));
   const weak=[...seen].filter(k=>pct(k.id)<70).sort((a,b)=>pct(a.id)-pct(b.id));
-  const front=scopeSK().filter(k=>ready(k)&&pct(k.id)!==100).sort((a,b)=>depth[a.id]-depth[b.id]);
+  const front=scopeSK(hwSubs()).filter(k=>ready(k)&&pct(k.id)!==100).sort((a,b)=>depth[a.id]-depth[b.id]);
   const nD=Math.round(N*.3),nW=Math.round(N*.3),nC=N>=15?2:1;
   due.slice(0,nD).forEach(k=>add(k.id,sk(k.id).lv));
   weak.forEach(k=>{if(items.length<nD+nW)add(k.id,sk(k.id).lv)});
   const best=seen.filter(k=>sk(k.id).lv<3&&accOf(sk(k.id))>=.6).sort((a,b)=>pct(b.id)-pct(a.id)).slice(0,nC);
   let i=0;while(items.length<N-best.length&&i<front.length*3){const k=front[i%front.length];add(k.id,sk(k.id)?.lv||1);i++}
   best.forEach(k=>{if(items.length<N){items.push({s:k.id,l:sk(k.id).lv+1,sd:hashStr(t+'c'+k.id)})}});
-  const rest=[...scopeSK()].filter(k=>pct(k.id)!==100).sort((a,b)=>depth[a.id]-depth[b.id]);for(let r=0;r<2;r++)for(const k of rest)add(k.id,sk(k.id)?.lv||1);
-  for(let r=0;r<2;r++)for(const k of scopeSK())add(k.id,sk(k.id)?.lv||1);
+  const rest=[...scopeSK(hwSubs())].filter(k=>pct(k.id)!==100).sort((a,b)=>depth[a.id]-depth[b.id]);for(let r=0;r<2;r++)for(const k of rest)add(k.id,sk(k.id)?.lv||1);
+  for(let r=0;r<2;r++)for(const k of scopeSK(hwSubs()))add(k.id,sk(k.id)?.lv||1);
   return{date:t,items:g.sh(items),ans:{},graded:0,ms:0}}
 
 /* ========== 画面 ========== */
 const app=$('#app');const isTest=()=>!!ses&&['hw','dx','sk'].includes(ses.mode);let ses=null,prFilter='scope';
-function dxList(onlyNew){return UNITS.filter(u=>!onlyNew||!SK.some(k=>k.u===u.id&&sk(k.id)?.n)).map(u=>SKM[u.dx]).filter(k=>k&&inScope(k))}
+function dxList(onlyNew){return UNITS.filter(uSub).filter(u=>!onlyNew||!SK.some(k=>k.u===u.id&&sk(k.id)?.n)).map(u=>SKM[u.dx]).filter(k=>k&&inScope(k))}
 const unitOf=id=>UNITS.find(u=>u.id===SKM[id].u);
 /* ========== ミミ（案内役のうさぎ） ========== */
 function masc(m='normal'){
@@ -337,7 +362,7 @@ function plant(st,col){const top=[56,48,38,30,30][st];
   if(st===4)s+='<path d="M49 6l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" class="spk"/><path d="M10 14l1.6 3.6 3.6 1.6-3.6 1.6-1.6 3.6-1.6-3.6-3.6-1.6 3.6-1.6z" class="spk"/>';
   return`<svg viewBox="0 0 60 70" aria-hidden="true">${s}</svg>`}
 const stageOf=id=>{const s=sk(id);if(!s?.n)return 0;return status(id)==='master'?4:s.lv};
-function garden(){return`<div class="garden">${UNITS.map(u=>`<div class="bed" style="--uc:${u.col}"><b>${u.short}</b><div class="plants">${SK.filter(k=>k.u===u.id).map(k=>{const st=status(k.id);
+function garden(){return`<div class="garden">${UNITS.filter(uSub).map(u=>`<div class="bed" style="--uc:${u.col}"><b>${u.short}</b><div class="plants">${SK.filter(k=>k.u===u.id).map(k=>{const st=status(k.id);
   return`<button class="pl st-${st}" data-act="skill" data-id="${k.id}" title="${k.name}：${ST_LABEL[st]}">${plant(stageOf(k.id),u.col)}<span>${k.short}</span></button>`}).join('')}</div></div>`).join('')}</div>
   <div class="legend"><span>${plant(0,'#ff6fa3')}たね</span><span>${plant(1,'#ff6fa3')}★1 め</span><span>${plant(2,'#ff6fa3')}★2 つぼみ</span><span>${plant(3,'#ff6fa3')}★3 花</span><span>${plant(4,'#ff6fa3')}マスター</span><span><i style="display:inline-block;width:12px;height:12px;background:#43b4ff;border-radius:0 50% 50% 50%;transform:rotate(45deg);margin:0 6px"></i>お水（復習）をあげよう</span></div>`}
 
@@ -401,6 +426,7 @@ function vHome(){const t=today();if(ST.hw&&ST.hw.date!==t)ST.hw=null;const hw=ST
       ${useDev()?`<div class="seg" style="margin-bottom:8px">${JV.map(v=>`<button data-act="jvoice" data-n="${esc(v.name)}" aria-pressed="${pickJV(ST.set.jv,'mimi')===v}">ミミ：${esc(jvName(v))}</button>`).join('')}</div>`:''}<div class="seg"><button data-act="autoread" data-n="1" aria-pressed="${!!ST.set.auto}">答えたら解説を読む</button><button data-act="autoread" data-n="0" aria-pressed="${!ST.set.auto}">ボタンをおしたときだけ</button></div>
       <div class="seg" style="margin-top:8px"><button data-act="rate" data-n="0.85" aria-pressed="${(ST.set.rate||1)<1}">ゆっくり</button><button data-act="rate" data-n="1" aria-pressed="${(ST.set.rate||1)===1}">ふつう</button></div>
       ${useDev()?'':`<div class="seg" style="margin-top:8px">${VOICES.map(([v,n])=>`<button data-act="mvoice" data-n="${v}" aria-pressed="${(ST.set.mv||'airy')===v}">ミミ：${n}</button>`).join('')}</div>`}</div>
+      <h3>宿題の教科</h3><div class="seg">${[['both','算数と国語'],['math','算数だけ'],['kokugo','国語だけ']].map(([v,t])=>`<button data-act="hwsub" data-n="${v}" aria-pressed="${(ST.set.hwSub||'both')===v}" ${ST.hw&&Object.keys(ST.hw.ans).length?'disabled':''}>${t}</button>`).join('')}</div>
       <h3>きせかえ</h3><div class="seg">${THEMES.map(([id,nm,c])=>`<button data-act="theme" data-id="${id}" aria-pressed="${(ST.set.c||'ichigo')===id}"><span class="sw" style="background:${c}"></span>${nm}</button>`).join('')}</div>
     </div>
    </section>
@@ -417,7 +443,7 @@ function vPractice(){if(ses&&['pr','redo','dx','hw','sk'].includes(ses.mode))ret
   app.innerHTML=`<h2>練習</h2><p>単元をえらぶと、今のレベルの問題が出ます。式をえらんでから答えを出します。</p>
    <div class="seg" style="margin:10px 0">${[['scope','習ったはんい'],['school','小学校の単元'],['J','受験の単元'],['all','ぜんぶ']].map(([v,t])=>`<button data-act="prf" data-n="${v}" aria-pressed="${prFilter===v}">${t}</button>`).join('')}</div>
    <p><button class="btn big" data-act="auto">おまかせ練習（おすすめ）</button></p>
-   ${UNITS.filter(u=>SK.some(k=>k.u===u.id&&list(k))).map(u=>`<h3 class="unit-h">${u.name}</h3><div class="list">${SK.filter(k=>k.u===u.id&&list(k)).map(k=>{const s=sk(k.id),p=pct(k.id),st=status(k.id);
+   ${UNITS.filter(uSub).filter(u=>SK.some(k=>k.u===u.id&&list(k))).map(u=>`<h3 class="unit-h">${u.name}</h3><div class="list">${SK.filter(k=>k.u===u.id&&list(k)).map(k=>{const s=sk(k.id),p=pct(k.id),st=status(k.id);
      return`<div class="item"><span class="mk stars" style="font-size:16px">${s?.n?stars(s.lv):'—'}</span><div><b>${k.name}</b> <span class="tag">${gLabel(k)}</span><div class="muted">${ST_LABEL[st]}${p!=null?`・達成度 ${p}％`:''}${!ready(k)?'・先に下の段をやると分かりやすい':''}</div></div><button class="btn act" data-act="unit" data-id="${k.id}">練習</button></div>`}).join('')}</div>`).join('')}`}
 
 /* 問題をとく */
@@ -428,11 +454,12 @@ function renderQ(){
   if(ses.mode!=='hw'&&ses.mode!=='pr'&&ses.i>=ses.q.length)return endSes();
   const p=curProb();if(!ses.cur||ses.cur.key!==p.sid+p.seed+p.lv)ses.cur={key:p.sid+p.seed+p.lv,m:p.choices?null:-1,mFirst:p.choices?null:-1,c:null,a:'',pk:-1,hint:false,t0:Date.now(),done:false,ev:''};
   const c=ses.cur,k=SKM[p.sid],u=unitOf(p.sid),test=isTest();
-  if(ses.mode==='hw'){const a=ST.hw.ans[ses.i];if(a&&(c.m===null||!p.choices)){c.m=p.choices?a.pick:-1;c.mFirst=a.pick;c.a=a.a;c.pk=a.pk}}
+  if(ses.mode==='hw'){const a=ST.hw.ans[ses.i];if(a&&(c.m===null||!p.choices)){c.m=p.choices?a.pick:-1;c.mFirst=a.pick;c.a=a.a;c.pk=a.pk;if(a.sv!=null){c.sv=a.sv;c.rev=true}}}
   const N=ses.mode==='hw'?ST.hw.items.length:ses.q.length;
   const step1done=c.m!==null&&(test||c.m===p.ci);
-  let html=`<section class="card"><div class="qhead"><span class="tag">${u.name}</span><b>${k.name}</b><span class="stars">${stars(p.lv)}</span>
+  let html=`<section class="card"><div class="qhead">${ses.q[ses.i]?.dai?`<span class="tag" style="background:var(--lemon);color:#3b2a00">大問${ses.q[ses.i].dai}</span>`:''}<span class="tag">${u.name}</span><b>${k.name}</b><span class="stars">${stars(p.lv)}</span>
     ${ses.mode==='sk'?`<span class="tag" id="tmr">${skLeft()}</span>`:''}<span class="prog">${ses.mode==='pr'?`${ses.i+1}問目`:`${ses.i+1} / ${N}`}</span></div>
+    ${p.passage?`<div class="psgbox"><div class="row" style="gap:8px"><b>${p.ptitle?'「'+p.ptitle+'」':'本文'}</b><span class="muted">${p.pkind||''}</span><button class="btn sub" style="min-height:40px;padding:4px 14px;font-size:15px;margin-left:auto" data-act="yoko">${ST.set.yoko?'縦書きにする':'横書きにする'}</button>${spkBtn(p.passage,'本文を読む')}</div><div class="psg${ST.set.yoko?' yoko':''}">${p.passage}</div></div>`:''}
     <p class="qt">${p.q}</p>${spkBtn(p.q,'問題を読む')}
     ${(c.hint||c.done||p.showFig||(!test&&c.mFirst!==null&&c.mFirst!==p.ci)||/図/.test(p.q))?(p.fig?`<div>${p.fig}</div>`:''):ses.mode==='dx'||ses.mode==='sk'||!p.fig?'':`<p><button class="btn sub" data-act="hint">図でヒントを見る</button> <span class="note">（ヒントを見ると★の進み方がゆっくりになります）</span></p>`}
     ${p.choices?`<div class="step"><h3>${p.ask||'① どんな式になるかな？'}</h3><div class="chs">${p.choices.map((ch,i)=>{let cl='ch';
@@ -443,6 +470,10 @@ function renderQ(){
       ${!test&&step1done&&!c.done&&p.type!=='none'?`<p class="msg ok">○ ${p.kind||'式'}はそれでOK！ つぎは答えを出そう。</p>`:''}</div>`:''}`;
   if(step1done&&p.type!=='none'){html+=`<div class="step"><h3>${p.choices?'② 答えは？':'答えは？'}</h3>`;
     if(p.type==='pick')html+=`<div class="chs">${p.pick.opts.map((o,i)=>`<button class="ch${c.pk===i?(test?' sel':(i===p.pick.a?' right':' wrong')):''}${c.done&&!test&&i===p.pick.a?' right':''}" data-act="pk" data-i="${i}" ${c.done?'disabled':''}>${o}</button>`).join('')}</div>`;
+    else if(p.type==='text')html+=`<form class="ansrow" id="af"><label><input id="ans0" class="tx" type="text" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(c.a||'')}" ${c.done?'disabled':''} aria-label="答え">${p.unit||''}</label>${c.done?'':`<button class="btn" type="submit">${test?'答えを入れる':'こたえる'}</button>`}</form><p class="note">${p.text.kana?'ひらがなで書こう。':p.text.nuki?'本文の言葉を、そのまま書きぬこう。':''}</p>`;
+    else if(p.type==='self'){if(!c.rev)html+=`${p.self.paper?'<p>紙に書いてから、「答えを見る」をおそう。</p>':`<textarea id="ans0" class="kijutsu" placeholder="ここに書こう${p.self.chars?'（'+p.self.chars+'字以内）':''}">${esc(c.a||'')}</textarea><p class="note" id="cnt"></p>`}<p><button class="btn" data-act="reveal">答えを見る</button></p>`;
+      else html+=`${c.a&&!p.self.paper?`<p class="muted">あなたの答え：${esc(c.a)}</p>`:''}<div class="model"><b>模範解答</b><br>${p.self.model}</div>${p.self.points.length?`<p><b>採点のポイント</b></p><ul>${p.self.points.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+        ${c.sv==null?`<p>自分の答えとくらべて、えらぼう。</p><div class="row"><button class="btn sun" data-act="selfok" data-n="1">○ できた</button><button class="btn sub" data-act="selfok" data-n="0">× まちがえた・書けなかった</button></div>`:`<p><b>${c.sv?'○ できた':'× まちがえた'}</b></p>`}`}
     else html+=`<form class="ansrow" id="af">${(p.fields||[{u:p.unit}]).map((f,i)=>`<label><input id="ans${i}" inputmode="decimal" autocomplete="off" value="${esc(String(c.a).split('|')[i]??'')}" ${c.done?'disabled':''} aria-label="答え${i+1}">${f.u||''}</label>`).join('')}
       ${c.done?'':`<button class="btn" type="submit">${test?'答えを入れる':'こたえる'}</button>`}</form>${p.frac?'<p class="note">分数は 2/3 のように「分子/分母」で入力します。</p>':''}`;
     html+='</div>'}
@@ -457,7 +488,8 @@ function renderQ(){
     html+=`<button class="btn sub" data-act="quit" style="margin-left:auto">練習をおわる</button>`}
   html+='</div></section>';
   app.innerHTML=html;
-  const f=$('#af');if(f){f.addEventListener('submit',e=>{e.preventDefault();submitAns(p)});if(!c.done)setTimeout(()=>$('#ans0')?.focus(),0)}
+  const f=$('#af');if(f){f.addEventListener('submit',e=>{e.preventDefault();submitAns(p)});if(!c.done&&!p.passage)setTimeout(()=>$('#ans0')?.focus(),0)}
+  const ta=p.type==='self'?document.querySelector('textarea.kijutsu'):null;if(ta){const up=()=>{c.a=ta.value;const n=$('#cnt');if(n)n.textContent=ta.value.replace(/\s/g,'').length+'字'+(p.self.chars?' / '+p.self.chars+'字以内':'')};ta.addEventListener('input',up);up()}
 }
 function fbHTML(p,c){const ok=c.ok,half=!c.m&&c.c&&p.type!=='none';const cheer=ok?['やったね！','すごい、正解！','ばっちり！','その調子！'][(p.seed>>>3)%4]:half?'おしい！ 答えは合ってるよ。':'だいじょうぶ。解説の図を見てみよう。';return`<div class="fb">${say(ok?(c.ev==='up'?'cheer':'happy'):half?'think':'sad',cheer)}<div class="row"><span class="mark ${ok?'pill-ok':'pill-ng'}">${ok?'○':half?'△':'×'}</span><div><b>${ok?(c.hint?'正解！（ヒントあり）':'正解！'):half?'答えは正解。でも式を1回まちがえたので、にた問題でもう一度ためそう':'ざんねん'}</b><br>答え　<b>${p.ansText}</b>${p.type==='none'||!p.choices?'':`　／　${p.kind||'式'}　<b>${p.choices[p.ci]}</b>`}</div></div>
   ${c.ev==='up'?`<p class="msg ok">レベルアップ！ この単元は ${stars(sk(p.sid).lv)} になりました。</p>`:c.ev==='down'?'<p class="msg">少しやさしい問題にもどって、しっかり固めよう。</p>':''}
@@ -470,13 +502,15 @@ function gradeP(p,c){const m=c.mFirst===p.ci;let cc=true;
     /* 分数の答えは約分した形だけを正解にする（受験と同じ） */
     const fm=String(c.a).normalize('NFKC').replace(/\s/g,'').match(/^(\d+)\/(\d+)$/);
     if(cc&&p.frac&&fm){const gc=(x,y)=>y?gc(y,x%y):x;if(gc(+fm[1],+fm[2])>1||+fm[2]===1){cc=false;c.unred=true}}}
+  else if(p.type==='text'){let v=normJa(c.a).toLowerCase();if(p.text.kana)v=kata2hira(v);cc=p.text.ans.some(a=>{let x=normJa(a).toLowerCase();if(p.text.kana)x=kata2hira(x);return x===v})}
+  else if(p.type==='self')cc=c.sv===1;
   else if(p.type==='fields'){const v=String(c.a).split('|');cc=p.fields.every((f,i)=>near(parseNum(v[i]),f.a))}else if(p.type==='pick')cc=c.pk===p.pick.a;
   else cc=m;return{m,c:cc,ok:m&&cc}}
-function submitAns(p){const c=ses.cur;const vals=(p.fields||[0]).map((_,i)=>$('#ans'+i)?.value??'');
+function submitAns(p){const c=ses.cur;if(p.type==='text'){const v=($('#ans0')?.value||'').trim();if(!v){const f=$('#af');if(f&&!f.querySelector('.msg'))f.insertAdjacentHTML('beforeend','<p class="msg ng" style="flex-basis:100%">答えを書いてね。</p>');return}c.a=v;finishQ(p);return}const vals=(p.fields||[0]).map((_,i)=>$('#ans'+i)?.value??'');
   if(vals.some(v=>isNaN(parseNum(v)))){const f=$('#af');if(f&&!f.querySelector('.msg'))f.insertAdjacentHTML('beforeend','<p class="msg ng" style="flex-basis:100%">数字で入力してね（分数は 2/3 のように）。</p>');return}
   c.a=vals.join('|');finishQ(p)}
 function finishQ(p){const c=ses.cur,test=isTest();const g=gradeP(p,c);c.ms=Date.now()-c.t0;
-  if(ses.mode==='hw'){ST.hw.ans[ses.i]={pick:c.mFirst,a:c.a,pk:c.pk,hint:c.hint,ms:(ST.hw.ans[ses.i]?.ms||0)+c.ms};save();renderQ();return}
+  if(ses.mode==='hw'){ST.hw.ans[ses.i]={pick:c.mFirst,a:c.a,pk:c.pk,sv:c.sv,hint:c.hint,ms:(ST.hw.ans[ses.i]?.ms||0)+c.ms};save();renderQ();return}
   Object.assign(c,g,{done:true});
   c.ev=record(p,{m:g.m,c:g.c,ok:g.ok,hint:c.hint,ms:c.ms,a:c.a,pk:c.pk,pi:c.mFirst},ses.mode==='dx'?'dx':ses.mode==='sk'?'sk':'pr');
   ses.res.push({it:ses.q[ses.i],r:{...g,a:c.a,pk:c.pk,pick:c.mFirst,hint:c.hint}});save();
@@ -490,14 +524,15 @@ function endSes(){const m=ses.mode,res=ses.res;if(m==='sk')return skResult();
      <h3>1問ずつの解説</h3>${resList(res.map(x=>({p:make(x.it.s,x.it.l,x.it.sd),r:x.r})))}</section>`;ses=null;return}
   ses=null;location.hash='#home'}
 function resList(rows){return`<div class="list">${rows.map(({p,r},i)=>`<div class="item"><span class="mk ${r.ok?'pill-ok':'pill-ng'}">${r.ok?'○':'×'}</span>
-  <div><b>${i+1}. ${SKM[p.sid].name}</b><div class="muted">${r.ok?'':!p.choices?'答えが×':(r.m?'式は○・計算が×':'式のえらび方が×')}　あなたの答え：${esc(ansShow(p,r))}</div></div><span></span>
+  <div><b>${i+1}. ${SKM[p.sid].name}</b><div class="muted">${r.ok?'':!p.choices?'答えが×':(r.m?'式は○・計算が×':'式のえらび方が×')}　あなたの答え：${esc(plainA(ansShow(p,r)))}</div></div><span></span>
   <details><summary>問題と解説を見る</summary><p class="qt" style="font-size:18px">${p.q}</p>${spkBtn(p.q+'。'+exSpeech(p),'問題と解説を読む')}<p>${p.choices?`正しい式　<b>${p.choices[p.ci]}</b>　`:''}答え　<b>${p.ansText}</b></p><ol>${p.ex.filter(Boolean).map(e=>`<li>${e}</li>`).join('')}</ol>${p.fig||''}</details></div>`).join('')}</div>`}
-function ansShow(p,r){const parts=[];if(p.choices)parts.push(r.pick!=null&&r.pick>=0?p.choices[r.pick]:'（式なし）');
+const plainA=t=>String(t).replace(/<rt>.*?<\/rt>/g,'').replace(/<[^>]+>/g,'');
+function ansShow(p,r){if(p.type==='self')return(r.sv===1?'○ できた':r.sv===0?'× まちがえた':'（答えていない）')+(r.a?'：'+r.a:'');if(p.type==='text')return r.a||'（答えていない）';const parts=[];if(p.choices)parts.push(r.pick!=null&&r.pick>=0?p.choices[r.pick]:'（式なし）');
   if(p.type==='pick')parts.push(r.pk>=0?p.pick.opts[r.pk]:'');else if(p.type!=='none')parts.push(String(r.a||'').split('|').join('、')+(p.unit&&p.type==='num'?p.unit:''));return parts.filter(Boolean).join(' → ')}
 
 /* 宿題の答え合わせ */
 function gradeHW(){const hw=ST.hw;if(!hw||hw.graded)return;
-  hw.items.forEach((it,i)=>{const p=make(it.s,it.l,it.sd),a=hw.ans[i];if(!a)return;const c={mFirst:a.pick,a:a.a,pk:a.pk};const g=gradeP(p,c);
+  hw.items.forEach((it,i)=>{const p=make(it.s,it.l,it.sd),a=hw.ans[i];if(!a)return;const c={mFirst:a.pick,a:a.a,pk:a.pk,sv:a.sv};const g=gradeP(p,c);
     Object.assign(a,g);record(p,{...g,hint:a.hint,ms:a.ms,a:a.a,pk:a.pk,pi:a.pick},'hw')});
   hw.graded=1;award('きょうの宿題をやりきった');if(hw.items.every((_,i)=>hw.ans[i]?.ok))award('宿題で全問正解！');checkStreak();save();ses=null;vHwRes();if(hw.items.filter((_,i)=>hw.ans[i]?.ok).length>=hw.items.length*.8)confetti(40)}
 function vHwRes(){const hw=ST.hw;if(!hw){location.hash='#home';return}const rows=hw.items.map((it,i)=>({p:make(it.s,it.l,it.sd),r:{...(hw.ans[i]||{}),pick:hw.ans[i]?.pick}}));
@@ -556,7 +591,7 @@ let libHits=null;
 function fillUnit(d){const box=d.querySelector('.lib');if(!box||box.dataset.done)return;box.dataset.done=1;box.innerHTML=SK.filter(k=>k.u===d.dataset.u&&(!libHits||libHits.has(k.id))).map(libCard).join('')}
 function drawLib(openU){const q=libQ.trim();const hit=t=>!q||t.includes(q);
   const ws=WORDS.filter(w=>hit(w[0]+w[1]));
-  const ks=SK.filter(k=>hit(k.name+k.short+k.motto+k.lib.join('')+unitOf(k.id).name));libHits=q?new Set(ks.map(k=>k.id)):null;
+  const ks=SK.filter(k=>inSub(k)&&hit(k.name+k.short+k.motto+k.lib.join('')+unitOf(k.id).name));libHits=q?new Set(ks.map(k=>k.id)):null;
   $('#libList').innerHTML=`${ws.length?`<h3 class="unit-h">ことば</h3><div class="card"><dl style="margin:0">${ws.map(w=>`<dt style="font-weight:900;margin-top:8px">${w[0]}</dt><dd style="margin:0 0 4px">${w[1]}</dd>`).join('')}</dl></div>`:''}
    <h3 class="unit-h">単元</h3><div class="list">${UNITS.map(u=>{const list=ks.filter(k=>k.u===u.id);if(!list.length)return'';
      return`<details class="item" data-u="${u.id}" ${q||openU===u.id?'open':''}><summary style="grid-column:1/-1"><span class="sw" style="background:${u.col}"></span>${u.name}（${list.length}）</summary><div class="lib" style="grid-column:1/-1"></div></details>`}).join('')}</div>
@@ -570,7 +605,7 @@ function vNotes(){const seen=new Set();const rows=[];for(let i=ST.log.length-1;i
     <button class="btn act" data-act="note" data-i="${ST.log.lastIndexOf(x)}">解説</button></div>`}).join('')}</div>`:'<div class="card"><p>まだまちがえた問題はありません。</p></div>'}`}
 function noteDlg(i){const x=ST.log[i];if(!x)return;const p=make(x.s,x.l,x.sd);
   openDlg(`<p><span class="tag">${SKM[x.s].name}</span> <span class="stars">${stars(x.l)}</span></p><p class="qt">${p.q}</p>${spkBtn(p.q+'。'+exSpeech(p),'問題と解説を読む')}
-   <p>あなたの答え：${esc(ansShow(p,{pick:x.pi,a:x.a,pk:x.pk}))}</p>
+   <p>あなたの答え：${esc(plainA(ansShow(p,{pick:x.pi,a:x.a,pk:x.pk})))}</p>
    <div class="fb"><p>${p.choices?`正しい式　<b>${p.choices[p.ci]}</b>　`:''}答え　<b>${p.ansText}</b></p><ol>${p.ex.filter(Boolean).map(e=>`<li>${e}</li>`).join('')}</ol>${p.fig||''}</div>
    <div class="row" style="margin-top:14px"><button class="btn" data-act="sim1" data-id="${x.s}" data-l="${x.l}">にた問題をとく</button><button class="btn sub" data-act="close">とじる</button></div>`)}
 
@@ -583,7 +618,7 @@ const VOICES=[['airy','ふんわり'],['rounded','まろやか'],['buttery','や
 (async()=>{try{if(!window.claude?.use)return;tts=await claude.use('tts');if(!tts)return;document.body.classList.add('has-tts');
   tts.onState(({state})=>{document.querySelectorAll('.spk-btn').forEach(b=>b.setAttribute('aria-pressed',String(state==='speaking'&&b.dataset.k===lastSpk)))})}catch(e){}})();
 /* 算数の記号を読み方に直す */
-function jp(h){let s=String(h).replace(/（＝/g,'、つまり ').replace(/(\d)\s*[：:]\s*(\d)/g,'$1 たい $2').replace(/[（）]/g,'、').replace(/：/g,'、').replace(/<br\s*\/?>/gi,'。').replace(/<\/li>/gi,'。').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
+function jp(h){let s=String(h).replace(/<rt>.*?<\/rt>/g,'').replace(/<rp>.*?<\/rp>/g,'').replace(/（＝/g,'、つまり ').replace(/(\d)\s*[：:]\s*(\d)/g,'$1 たい $2').replace(/[（）]/g,'、').replace(/：/g,'、').replace(/<br\s*\/?>/gi,'。').replace(/<\/li>/gi,'。').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
   s=s.normalize('NFKC');
   s=s.replace(/(\d+)と(\d+)\/(\d+)/g,'$1と$3分の$2').replace(/(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)/g,'$2分の$1')
    .replace(/\(/g,' かっこ ').replace(/\)/g,' かっことじ ').replace(/×/g,' かける ').replace(/÷/g,' わる ').replace(/−/g,' ひく ').replace(/(\S)\s*\+\s*(\S)/g,'$1 たす $2').replace(/=/g,' は ')
@@ -700,12 +735,27 @@ function vParent(){
 
 /* ========== 数検（級別の模擬試験） ========== */
 const SUKEN=[
+ {q:'otm',name:'大妻多摩タイプ 算数',short:'算数',lv:'入試と同じ6題（計算・小問・場合の数・図形・速さ・動く点）',nt:'15問',n:15,min:50,build:buildOtM,ot:1},
+ {q:'otk',name:'大妻多摩タイプ 国語',short:'国語',lv:'入試と同じ3題（物語文・説明文・漢字とことば）',nt:'約25問',n:25,min:50,build:buildOtK,ot:1},
  {q:'9',g:3,name:'9級',lv:'小学3年程度',n:20,min:40},
  {q:'8',g:4,name:'8級',lv:'小学4年程度',n:30,min:50},
  {q:'7',g:5,name:'7級',lv:'小学5年程度',n:30,min:50},
  {q:'6',g:6,name:'6級',lv:'小学6年程度（5年の内容もふくむ）',n:30,min:50}];
-function skPool(G){return SK.filter(k=>k.g!=='J'&&k.g<=G.g)}
-function buildSuken(G,seed){const g=mk(seed);const pool=skPool(G);
+function otPick(g,ids,n){const a=g.sh(ids.filter(id=>SKM[id]));return a.slice(0,n)}
+function buildOtM(seed){const g=mk(seed);const it=(s,l,dai)=>({s,l,sd:(g.r()*2**31)|0,dai});const out=[];
+  if(SKM.c8)out.push(it('c8',2,'1'),it('c8',2,'1'),it('c8',3,'1'));
+  otPick(g,['v7','s2','k2','v4','g8','n4','x2','x3','x5','r3','g2'],3).forEach(id=>out.push(it(id,2,'2')));
+  if(SKM.t3)out.push(it('t3',3,'3'));if(SKM.t4)out.push(it('t4',2,'3'));
+  otPick(g,['g7','ar3','g4','ar1'],2).forEach((id,i)=>out.push(it(id,2+i,'4')));
+  out.push(it(SKM.j2?'j2':'w1',2,'5'),it(otPick(g,['w5','w1','j2'],1)[0]||'w1',3,'5'));
+  const six=SKM.j1?'j1':'g9';out.push(it(six,1,'6'),it(six,2,'6'),it(six,3,'6'));return out}
+function otPassage(g,id,dai){const k=SKM[id];if(!k||!k.data)return[];let S=k.data.filter(x=>(x.lv||1)===3);if(!S.length)S=k.data;const pi=g.i(0,S.length-1);return S[pi].qs.map((_,qi)=>({s:id,l:3,sd:pi+S.length*qi,dai}))}
+function buildOtK(seed){const g=mk(seed);const out=[...otPassage(g,'kd7','一'),...otPassage(g,'kd4','二')];
+  const kj=['kj4','kj5','kj6','kj5','kj6'].filter(id=>SKM[id]);for(const id of kj){out.push({s:id,l:3,sd:g.i(0,SKM[id].data.length-1),dai:'三'})}
+  const ichi=[];for(const id of ['kg1','kg2']){const k=SKM[id];if(!k||!k.data)continue;const A=k.data.filter(x=>(x.lv||1)===3);A.forEach((x,i)=>{if(x.tag==='ichiji')ichi.push({s:id,l:3,sd:i,dai:'三'})})}
+  g.sh(ichi).slice(0,5).forEach(x=>out.push(x));return out}
+function skPool(G){return SK.filter(k=>subOf(k)==='math'&&k.g!=='J'&&k.g<=G.g)}
+function buildSuken(G,seed){if(G.build)return G.build(seed);const g=mk(seed);const pool=skPool(G);
   const main=pool.filter(k=>k.g===G.g),prev=pool.filter(k=>k.g===G.g-1),old=pool.filter(k=>k.g<G.g-1);
   const calc=k=>k.u==='keisan';const items=[],cnt={};
   const take=(arr,n)=>{let i=0;const a=g.sh(arr);while(n>0&&a.length&&i<200){const k=a[i%a.length];i++;if((cnt[k.id]||0)>=2)continue;cnt[k.id]=(cnt[k.id]||0)+1;n--;
@@ -720,10 +770,10 @@ function skLeft(){const G=SUKEN.find(x=>x.q===ses.grade);const left=G.min*60000-
 let skTimer=0;function skTick(){clearInterval(skTimer);skTimer=setInterval(()=>{const t=document.getElementById('tmr');if(!ses||ses.mode!=='sk'||!t){clearInterval(skTimer);return}t.textContent=skLeft()},15000)}
 function vSuken(){const hist=ST.suken||[];
   app.innerHTML=`${say('normal','数検と同じ形の<b>もぎ試験</b>だよ。時間をはかって、さいごにまとめて答え合わせ。70％とれたら合格！')}
-  <section class="card"><h2>数検もぎ試験（級別）</h2>
+  <section class="card"><h2>もぎ試験</h2><p>大妻多摩タイプは、<b>学校が公開している過去問の形（大問の数・分野・時間）に合わせたオリジナル問題</b>です。本物の過去問ではありません。数検は9〜6級の形に合わせています。</p>
   <p>本物の数検の過去問ではなく、このアプリが<b>各級のはんいに合わせて作るオリジナル問題</b>です。問題数と時間は本番に合わせています。毎回ちがう問題が出ます。</p>
   <div class="list" style="margin-top:14px">${SUKEN.map(G=>{const h=hist.filter(x=>x.q===G.q);const best=h.reduce((b,x)=>Math.max(b,Math.round(x.ok/x.n*100)),0);const pass=h.some(x=>x.ok/x.n>=.7);
-    return`<div class="item"><span class="mk" style="font-size:22px;width:auto;min-width:2.6em">${G.name}</span><div><b>${G.lv}</b>　<span class="muted">${G.n}問・${G.min}分・合格のめやす70％</span>
+    return`<div class="item"><span class="mk" style="font-size:22px;width:auto;min-width:2.6em">${G.ot?G.short:G.name}</span><div><b>${G.ot?G.name+'：':''}${G.lv}</b>　<span class="muted">${G.nt||G.n+'問'}・${G.min}分・合格のめやす70％</span>
      <div class="muted">${h.length?`受けた回数 ${h.length}回・いちばん良い点 ${best}％${pass?' <b style="color:var(--ok)">合格ライン達成！</b>':''}`:'まだ受けていません'}</div></div>
      <button class="btn act ${pass?'sub':'sun'}" data-act="suken" data-id="${G.q}">はじめる</button></div>`}).join('')}</div>
   <p class="note" style="margin-top:12px">本番の形式（問題数・時間・合格基準）は、受ける前に日本数学検定協会の公式サイトでも確かめてください。本番では式や考え方を書く問題もあります。</p></section>
@@ -731,11 +781,11 @@ function vSuken(){const hist=ST.suken||[];
 function startSuken(q){const G=SUKEN.find(x=>x.q===q);if(!G)return;ses={mode:'sk',grade:q,start:Date.now(),q:buildSuken(G,(Math.random()*2**31)|0),i:0,res:[],cur:null};location.hash='#practice';route();skTick()}
 function skResult(){const G=SUKEN.find(x=>x.q===ses.grade),res=ses.res,ms=Date.now()-ses.start;const ok=res.filter(x=>x.r.ok).length,N=ses.q.length;const pc=Math.round(ok/N*100),pass=ok/N>=.7;
   ST.suken=ST.suken||[];ST.suken.push({q:G.q,d:today(),n:N,ok,ms});if(ST.suken.length>60)ST.suken=ST.suken.slice(-60);
-  if(pass&&!ST.suken.slice(0,-1).some(x=>x.q===G.q&&x.ok/x.n>=.7))award(`数検${G.name}もぎ試験で合格ライン！`);save();
+  if(pass&&!ST.suken.slice(0,-1).some(x=>x.q===G.q&&x.ok/x.n>=.7))award(`${G.ot?'':'数検'}${G.name}もぎ試験で合格ライン！`);save();
   const byU={};res.forEach(x=>{const u=unitOf(x.it.s);(byU[u.id]=byU[u.id]||{u,n:0,ok:0}).n++;if(x.r.ok)byU[u.id].ok++});
   const unans=N-res.length;
   app.innerHTML=`${say(pass?'cheer':'think',pass?`<b>${pc}点</b>！ 合格ラインをこえたよ。すごい！`:`<b>${pc}点</b>。合格ラインまであと<b>${Math.max(0,Math.ceil(N*.7)-ok)}問</b>。まちがえた所を見直そう！`)}
-  <section class="card"><h2>数検${G.name}もぎ試験の結果</h2>
+  <section class="card"><h2>${G.ot?'':'数検'}${G.name}もぎ試験の結果</h2>
    <div class="kpis"><div class="kpi sun"><span>正解</span><b>${ok} / ${N}</b></div><div class="kpi"><span>正答率</span><b>${pc}％</b></div><div class="kpi"><span>判定（70％で合格）</span><b style="color:${pass?'var(--ok)':'var(--ng)'}">${pass?'合格ライン':'もう少し'}</b></div><div class="kpi"><span>かかった時間</span><b>${Math.round(ms/60000)}分</b><span>${G.min}分のうち</span></div></div>
    ${unans?`<p class="muted" style="margin-top:8px">答えていない問題が${unans}問あります（×として数えています）。</p>`:''}
    <h3>単元ごと</h3><div class="bars">${Object.values(byU).map(x=>`<div class="bar"><span>${x.u.short}</span><span class="tr"><i class="${x.ok===x.n?'sun':''}" style="width:${x.ok/x.n*100}%"></i></span><b>${x.ok}/${x.n}</b></div>`).join('')}</div>
@@ -780,6 +830,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
    case'pjvoice':PAR.jv=b.dataset.n;draft.t=$('#mtext')?.value??draft.t;savePar();vParent();speak([{text:'きょうも、よくがんばったね。',role:'papa'}]);break;
    case'suken':startSuken(id);break;
    case'skredo':startSes('redo',lastSk.filter(x=>!x.r.ok).map((x,i)=>({s:x.it.s,l:x.it.l,sd:hashStr('k'+x.it.sd+i+Date.now())})));break;
+   case'subj':ST.set.subj=b.dataset.n;save();drawSubj();if(ses&&ses.mode==='pr'){ses=null}route();break;
+   case'hwsub':ST.set.hwSub=b.dataset.n;if(ST.hw&&!Object.keys(ST.hw.ans).length)ST.hw=null;save();vHome();break;
+   case'yoko':ST.set.yoko=!ST.set.yoko;save();renderQ();break;
+   case'reveal':{if(!c)break;const ta=document.querySelector('textarea.kijutsu');if(ta)c.a=ta.value;c.rev=true;renderQ();break}
+   case'selfok':{if(!c||c.done)break;c.sv=+b.dataset.n;finishQ(curProb());break}
    case'speak':speakKey(b.dataset.k);break;
    case'letter':openLetter(id);break;
    case'autoread':ST.set.auto=b.dataset.n==='1';save();vHome();break;
@@ -805,7 +860,7 @@ function route(){const h=(location.hash||'#home').slice(1);const v=VIEWS[h]?h:'h
   VIEWS[v]()}
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!=='parent')parentOK=false;if(h!=='practice'&&ses&&ses.mode==='pr')ses=null;route()});
 
-function start(d){if(d?.ses)ses=d.ses;applyTheme();$('#hm').innerHTML=masc('happy');route();initDb()}
+function start(d){if(d?.ses)ses=d.ses;applyTheme();drawSubj();$('#hm').innerHTML=masc('happy');route();initDb()}
 window.claude?.hot?.snapshot?.(()=>({ses:ses?{...ses,cur:ses.cur?{...ses.cur,t0:Date.now()}:null}:null}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 })();

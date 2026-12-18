@@ -100,7 +100,19 @@ const UNITS=[
  {id:'data',name:'グラフ・データ・場合の数',short:'データ',col:'#2b9de0',dx:'t3'},
  {id:'hayasa',name:'速さの文章題',short:'旅人算など',col:'#1f8f6a',dx:'w1'},
  {id:'tokushu',name:'特殊算',short:'特殊算',col:'#b5179e',dx:'x2'},
- {id:'kisoku',name:'規則性',short:'規則性',col:'#5c6ac4',dx:'k1'}];
+ {id:'kisoku',name:'規則性',short:'規則性',col:'#5c6ac4',dx:'k1'},
+ {id:'kiso',name:'1〜3年のきほん（数・九九・時計）',short:'きほん',col:'#ff9fb5',dx:'b3'},
+ {id:'katachi',name:'図形のなかま（三角形・四角形・円）',short:'形',col:'#39b0a0',dx:'b8'},
+ {id:'ugoki',name:'動く点とグラフ',short:'動く点',col:'#7d5fff',dx:'j1'},
+ /* ---- 国語 ---- */
+ {id:'kanji',sub:'kokugo',name:'漢字（学年別）',short:'漢字',col:'#e0335c',dx:'kj5'},
+ {id:'kanjic',sub:'kokugo',name:'漢字の知識',short:'漢字の知識',col:'#ff7a59',dx:'kj7'},
+ {id:'kotoba',sub:'kokugo',name:'ことば（ことわざ・慣用句・熟語）',short:'ことば',col:'#ff9f1c',dx:'kg2'},
+ {id:'bunpo',sub:'kokugo',name:'文法・言葉のきまり',short:'文法',col:'#18b892',dx:'kb1'},
+ {id:'koten',sub:'kokugo',name:'詩・俳句・短歌・古典',short:'古典・詩',col:'#9b6cf0',dx:'kc1'},
+ {id:'setsumei',sub:'kokugo',name:'読解（説明文・随筆）',short:'説明文',col:'#2f86ff',dx:'kd1'},
+ {id:'monogatari',sub:'kokugo',name:'読解（物語文）',short:'物語文',col:'#f0467a',dx:'kd5'}];
+const subOf=k=>(UNITS.find(u=>u.id===k.u)||{}).sub||'math';
 
 const SK=[
 /* ---- たし算・ひき算 ---- */
@@ -434,11 +446,33 @@ const SKM={};
 /* 学年（小学校で習う学年。J は受験で必要な内容） */
 const GRADE={a1:1,a2:1,a3:2,m1:2,m2:3,m3:4,d1:3,d2:3,d3:3,f1:4,f2:5,av1:5,av2:5,u1:5,u2:5,r1:5,r2:5,r3:5,ar1:4,ar2:5,ar3:5};
 SK.forEach(k=>{if(k.g==null)k.g=GRADE[k.id]});
-function make(sid,lv,seed){const k=SKM[sid];const p=k.gen(lv,mk(seed));p.sid=sid;p.lv=lv;p.seed=seed;
-  p.showFig=p.showFig||k.u==='men';p.type=p.fields?'fields':p.pick?'pick':p.ans!==undefined?'num':'none';
+function make(sid,lv,seed){const k=SKM[sid];const gg=mk(seed);gg.seed=seed>>>0;const p=k.gen(lv,gg);p.sid=sid;p.lv=lv;p.seed=seed;
+  p.showFig=p.showFig||k.u==='men';p.type=p.fields?'fields':p.pick?'pick':p.text?'text':p.self?'self':p.ans!==undefined?'num':'none';
   if(!p.choices){p.choices=null;p.ci=-1}
-  p.ansText=p.ansText??(p.fields?p.fields.map(f=>f.a+f.u).join('、'):p.pick?p.pick.opts[p.pick.a]:p.ans!==undefined?fmt(p.ans)+(p.unit||''):p.choices[p.ci]);
+  p.ansText=p.ansText??(p.text?p.text.ans[0]:p.self?p.self.model:p.fields?p.fields.map(f=>f.a+f.u).join('、'):p.pick?p.pick.opts[p.pick.a]:p.ans!==undefined?fmt(p.ans)+(p.unit||''):p.choices[p.ci]);
   return p}
+/* ========== 国語の問題を作る道具 ========== */
+const kata2hira=s=>String(s).replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const hira2kata=s=>String(s).replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60));
+const normJa=s=>String(s??'').normalize('NFKC').replace(/[\s　、。,.・「」『』（）()！!？?]/g,'');
+/* 1問ぶんのデータ → 問題。opts（選ぶ）・ans（書いて答える）・model（自分で○×）のどれか */
+function fromItem(it,g){const p={q:it.q,ex:(it.ex||[]).slice(),hint:it.hint,fig:it.fig};
+  if(it.opts){if(it.keep)p.pick={opts:it.opts.slice(),a:it.a};else{const ord=g.sh(it.opts.map((o,i)=>i));p.pick={opts:ord.map(i=>it.opts[i]),a:ord.indexOf(it.a)}}}
+  else if(it.model)p.self={model:it.model,points:it.points||[],chars:it.chars||0,paper:!!it.paper};
+  else if(it.ans!==undefined){p.text={ans:[].concat(it.ans).map(String),kana:!!it.kana,nuki:!!it.nuki};p.unit=it.unit||''}
+  if(it.ask)p.ask=it.ask;return p}
+/* 問題の一覧から1問（★はそれぞれの lv。同じ seed なら同じ問題） */
+function itemGen(items){return function(l,g){let A=items.filter(x=>(x.lv||1)===l);if(!A.length)A=items;return fromItem(A[g.seed%A.length],g)}}
+/* 本文つきの読解：sets=[{lv,title,kind:'物語'|'説明'|'随筆'|'詩',text:'本文HTML',qs:[1問ぶんのデータ…]}] */
+function passageGen(sets){return function(l,g){let S=sets.filter(x=>(x.lv||1)===l);if(!S.length)S=sets;const st=S[g.seed%S.length];const it=st.qs[Math.floor(g.seed/S.length)%st.qs.length];
+  const p=fromItem(it,g);p.passage=st.text;p.ptitle=st.title||'';p.pkind=st.kind||'';return p}}
+/* 漢字：list=[{k:'漢',w:'漢字',r:'かんじ',s:'漢字の練習をする。',ng:['感字','漢地','幹字'],m:'意味のメモ（なくてもよい）'}] */
+function kanjiGen(list){return function(l,g){const e=list[g.seed%list.length];const kata=hira2kata(e.r);
+  const mark=t=>e.s.split(e.w).join('<u class="kmark">'+t+'</u>');
+  const ex=[`「${e.w}」（${e.r}）`+(e.m?`：${e.m}`:''),`「${e.k}」をふくむ言葉です。`+(e.k2?e.k2:'')];
+  if(l===1)return{q:'線の言葉の読みを、ひらがなで書きましょう。<br><span class="sent">'+mark(e.w)+'</span>',text:{ans:[e.r],kana:true},ex,ask:''};
+  if(l===2){const ord=g.sh([e.w,...(e.ng||[]).slice(0,3)]);return{q:'線のカタカナを漢字にしたものを、えらびましょう。<br><span class="sent">'+mark(kata)+'</span>',pick:{opts:ord,a:ord.indexOf(e.w)},ex}}
+  return{q:'線のカタカナを、紙に漢字で書きましょう。書けたら「答えを見る」をおして、自分で答え合わせをしよう。<br><span class="sent">'+mark(kata)+'</span>',self:{model:e.w,points:['とめ・はね・はらいまで正しく書けた','送りがなもふくめて正しく書けた'],paper:true},ex}}}
 function parseNum(s){s=String(s??'').normalize('NFKC').replace(/[,\s]/g,'');if(!s)return NaN;const m=s.match(/^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);if(m)return +m[1]/+m[2];return /^\d*\.?\d+$/.test(s)?+s:NaN}
 const near=(a,b)=>Math.abs(a-b)<1e-6;
 //#core-end
