@@ -472,7 +472,7 @@ function kanjiGen(list){return function(l,g){const e=list[g.seed%list.length];co
   const ex=[`「${e.w}」（${e.r}）`+(e.m?`：${e.m}`:''),`「${e.k}」をふくむ言葉です。`+(e.k2?e.k2:'')];
   if(l===1)return{q:'線の言葉の読みを、ひらがなで書きましょう。<br><span class="sent">'+mark(e.w)+'</span>',text:{ans:[e.r],kana:true},ex,ask:''};
   if(l===2){const ord=g.sh([e.w,...(e.ng||[]).slice(0,3)]);return{q:'線のカタカナを漢字にしたものを、えらびましょう。<br><span class="sent">'+mark(kata)+'</span>',pick:{opts:ord,a:ord.indexOf(e.w)},ex}}
-  return{q:'線のカタカナを、紙に漢字で書きましょう。書けたら「答えを見る」をおして、自分で答え合わせをしよう。<br><span class="sent">'+mark(kata)+'</span>',self:{model:e.w,points:['とめ・はね・はらいまで正しく書けた','送りがなもふくめて正しく書けた'],paper:true},ex}}}
+  return{q:'線のカタカナを、漢字で書きましょう。書けたら「答えを見る」をおして、自分で答え合わせをしよう。<br><span class="sent">'+mark(kata)+'</span>',self:{model:e.w,points:['とめ・はね・はらいまで正しく書けた','送りがなもふくめて正しく書けた'],paper:true},ex}}}
 function parseNum(s){s=String(s??'').normalize('NFKC').replace(/[,\s]/g,'');if(!s)return NaN;const m=s.match(/^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);if(m)return +m[1]/+m[2];return /^\d*\.?\d+$/.test(s)?+s:NaN}
 const near=(a,b)=>Math.abs(a-b)<1e-6;
 //#core-end
