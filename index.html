@@ -13,7 +13,18 @@
 <meta name="claude:search" content="小学1〜6年の算数全範囲と中学受験の分野（特殊算・速さの文章題・比・図形・場合の数・規則性）を、自動で出題して練習する自習アプリ。式を選んでから答える2段階、毎日の宿題と答え合わせ、数検（算数検定）9〜6級の形式に合わせたオリジナルの模擬試験、線分図や面積図のヒント、単元の花が育つお花畑、シール帳、問題と解説の読み上げ、おうちの人がほめ言葉や注意を送って声で読み上げるお手紙、まちがいノート、しくみ辞典がある。うさぎの案内役がいる、色をきせかえできるかわいい画面。ドリル、学習記録、復習アプリとも呼べる。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script>
+/* 動かないときに理由を出すための見張り（ほかのスクリプトより先に読む） */
+window.__errs=[];
+addEventListener('error',function(e){var t=e.target;
+  if(t&&t!==window&&(t.src||t.href)){window.__errs.push('ファイルを読めませんでした: '+(t.src||t.href))}
+  else{window.__errs.push((e.message||'エラー')+(e.filename?' ('+e.filename.split('/').pop()+':'+e.lineno+')':''))}},true);
+addEventListener('unhandledrejection',function(e){window.__errs.push('Promise: '+((e.reason&&e.reason.message)||e.reason))});
+setTimeout(function(){var a=document.getElementById('app');if(!a||!/読みこみ中/.test(a.textContent))return;
+  var li=window.__errs.map(function(x){return '<li>'+String(x).replace(/[<>&]/g,'')+'</li>'}).join('')||'<li>（エラーの記録なし）</li>';
+  a.innerHTML='<section class="card"><h2>うまく表示できませんでした</h2><p>おうちの人へ：この画面を写真にとって送ってください。原因を調べます。</p><ul>'+li+'</ul><p class="note">ブラウザ: '+navigator.userAgent.replace(/[<>&]/g,'')+'</p><p><button class="btn" onclick="location.reload()">もう一度読みこむ</button></p></section>'},8000);
+</script>
 <style>
 :root{color-scheme:light dark;
 --main:light-dark(#ff4f8b,#ff7aa8);--soft:light-dark(#ffe2ee,#4a2140);--deep:light-dark(#c2185b,#ffb3cf);
@@ -189,7 +200,7 @@ body.has-tts .spk-btn{display:inline-flex}
   </nav>
 </header>
 <svg class="wave" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V8C1150 22 1100 22 1050 8S950 -6 900 8S800 22 750 8S650 -6 600 8S500 22 450 8S350 -6 300 8S200 22 150 8S50 -6 0 8Z"/></svg>
-<main id="app"><p>読みこみ中…</p></main>
+<main id="app"><p>読みこみ中…</p><noscript><section class="card"><h2>JavaScript がオフになっています</h2><p>iPad の「設定」→「アプリ」→「Safari」→「詳細」で「JavaScript」をオンにしてから、もう一度開いてください。</p></section></noscript></main>
 <dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
 
 <script src="core.js"></script>
