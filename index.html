@@ -49,8 +49,10 @@ header .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:12
 header .top svg{width:48px;height:52px;flex:none}
 header h1{margin:0;font-size:clamp(26px,4vw,38px);line-height:1.05;font-weight:900;letter-spacing:.02em}
 header .who{font-size:13px;opacity:.95;margin-left:auto}
-nav{display:flex;gap:8px;max-width:1240px;margin:10px auto 6px;overflow-x:auto;padding-bottom:4px}
-nav a{flex:none;color:#fff;text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:700;min-height:44px;display:inline-flex;align-items:center;background:rgba(255,255,255,.18)}
+nav{display:flex;flex-wrap:wrap;gap:6px;max-width:1240px;margin:8px auto 6px;padding-bottom:4px}
+nav a{flex:none;color:#fff;text-decoration:none;padding:6px 12px;border-radius:999px;font-weight:700;font-size:15px;letter-spacing:0;min-height:40px;display:inline-flex;align-items:center;background:rgba(255,255,255,.18)}
+.subjbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.subjbar b{font-size:15px}
 nav a[aria-current=page]{background:#fff;color:var(--deep)}
 .wave{display:block;width:100%;height:22px;margin-top:-1px}
 .wave path{fill:var(--main)}
@@ -231,21 +233,21 @@ u.kmark,.psg u,.qt u{text-decoration:underline;text-decoration-thickness:3px;tex
 <main id="app"><p>読みこみ中…</p><noscript><section class="card"><h2>JavaScript がオフになっています</h2><p>iPad の「設定」→「アプリ」→「Safari」→「詳細」で「JavaScript」をオンにしてから、もう一度開いてください。</p></section></noscript></main>
 <dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
 
-<script src="core.js"></script>
-<script src="skills/keisan.js"></script>
-<script src="skills/zukei.js"></script>
-<script src="skills/rittai-data.js"></script>
-<script src="skills/hirei.js"></script>
-<script src="skills/hayasa-kisoku.js"></script>
-<script src="skills/tokushu.js"></script>
-<script src="skills/kiso.js"></script>
-<script src="skills/kanji12.js"></script>
-<script src="skills/kanji34.js"></script>
-<script src="skills/kanji56.js"></script>
-<script src="skills/kotoba.js"></script>
-<script src="skills/bunpo.js"></script>
-<script src="skills/setsumei.js"></script>
-<script src="skills/monogatari.js"></script>
+<script src="core.js?v=mxtir9nd"></script>
+<script src="skills/keisan.js?v=mxtir9nd"></script>
+<script src="skills/zukei.js?v=mxtir9nd"></script>
+<script src="skills/rittai-data.js?v=mxtir9nd"></script>
+<script src="skills/hirei.js?v=mxtir9nd"></script>
+<script src="skills/hayasa-kisoku.js?v=mxtir9nd"></script>
+<script src="skills/tokushu.js?v=mxtir9nd"></script>
+<script src="skills/kiso.js?v=mxtir9nd"></script>
+<script src="skills/kanji12.js?v=mxtir9nd"></script>
+<script src="skills/kanji34.js?v=mxtir9nd"></script>
+<script src="skills/kanji56.js?v=mxtir9nd"></script>
+<script src="skills/kotoba.js?v=mxtir9nd"></script>
+<script src="skills/bunpo.js?v=mxtir9nd"></script>
+<script src="skills/setsumei.js?v=mxtir9nd"></script>
+<script src="skills/monogatari.js?v=mxtir9nd"></script>
 <script>
 (function(){'use strict';
 SK.forEach(k=>{SKM[k.id]=k});
@@ -282,6 +284,8 @@ const inScope=k=>k.g==='J'?ST.set.juken!==false:k.g<=(ST.set.gmax||5);
 const curSub=()=>ST.set.subj||'math';const inSub=k=>subOf(k)===curSub();const uSub=u=>(u.sub||'math')===curSub();
 const hwSubs=()=>({both:['math','kokugo'],math:['math'],kokugo:['kokugo']})[ST.set.hwSub||'both'];
 const scopeSK=(subs)=>{subs=subs||[curSub()];const b=SK.filter(k=>subs.includes(subOf(k)));const a=b.filter(inScope);return a.length?a:b};
+function subjBar(act,cur){act=act||'subj';cur=cur||curSub();return`<div class="subjbar"><b>教科</b><div class="seg">${[['math','さんすう'],['kokugo','こくご']].map(([v,t])=>`<button data-act="${act}" data-n="${v}" aria-pressed="${cur===v}">${t}</button>`).join('')}</div></div>`}
+function pSub(){return parSub||(draft.s&&SKM[draft.s]?subOf(SKM[draft.s]):curSub())}
 function drawSubj(){const e=document.getElementById('subj');if(e)e.innerHTML=[['math','さんすう'],['kokugo','こくご']].map(([v,t])=>`<button data-act="subj" data-n="${v}" aria-pressed="${curSub()===v}">${t}</button>`).join('')}
 const gLabel=k=>k.g==='J'?'受験':k.g+'年';
 const depth={};const dep=id=>depth[id]??(depth[id]=SKM[id].pre.filter(p=>SKM[p]).length?1+Math.max(...SKM[id].pre.filter(p=>SKM[p]).map(dep)):0);SK.forEach(k=>dep(k.id));
@@ -551,7 +555,7 @@ function vMap(){const L=ST.log;const last=L.slice(-200);const lm=last.filter(x=>
   const week=days.slice(-7).reduce((s,d)=>s+d[1],0);
   app.innerHTML=`<h2>${seen.length?`全体の達成度は ${overall()}％。${weak[0]?`いちばんの伸びしろは「${weak[0].name}」`:''}`:'まだ記録がありません'}</h2>
   ${seen.length?'':'<p>実力チェックか宿題をすると、ここにできるところ・にがてなところが表示されます。</p>'}
-  <div class="cols"><section class="card"><h3 style="margin-top:0">単元のお花畑</h3>${garden()}</section>
+  <div class="cols"><section class="card"><h3 style="margin-top:0">単元のお花畑</h3>${subjBar()}${garden()}</section>
   <section class="card"><h3 style="margin-top:0">どこでつまずいている？（さいきん${last.length}問）</h3>
    <div class="bars"><div class="bar"><span>式をえらぶ<br><span class="muted">（意味の理解）</span></span><span class="tr"><i class="sun" style="width:${mR??0}%"></i></span><b>${mR??'—'}${mR!=null?'％':''}</b></div>
    <div class="bar"><span>計算する<br><span class="muted">（式が合ったとき）</span></span><span class="tr"><i style="width:${cR??0}%"></i></span><b>${cR??'—'}${cR!=null?'％':''}</b></div></div>
@@ -575,9 +579,10 @@ function skillDlg(id){const k=SKM[id],s=sk(id),p=pct(id),L=ST.log.filter(x=>x.s=
 
 /* しくみ辞典 */
 const WORDS=[['等分','同じ大きさずつに分けること。12を3等分 → 1つ分は 12 ÷ 3。'],['もとにする量','くらべるときに「1」とみる量。「〜の何倍」「〜をもとに」「〜に対する」の〜。'],['くらべる量','もとにする量とくらべられる量。'],['割合','くらべる量が、もとにする量のいくつ分（何倍）にあたるか。くらべる量 ÷ もとにする量。'],['百分率（％）','割合の0.01を1％とした表し方。0.35 ＝ 35％。'],['歩合','割合の0.1を1割、0.01を1分とした表し方。0.35 ＝ 3割5分。'],['平均','いくつかの量を、同じ大きさになるようにならしたもの。合計 ÷ 個数。'],['単位量あたり','1㎡あたり・1Lあたり など、「1」にそろえた大きさ。'],['速さ','単位時間（1時間・1分・1秒）あたりに進む道のり。'],['分母・分子','分母は何等分したか、分子はそのいくつ分か。'],['底辺・高さ','高さは底辺に垂直な直線の長さ。ななめの辺の長さではない。'],['商・あまり','わり算の答え（商）と、わりきれずにのこった数（あまり）。あまりはわる数より小さい。'],['倍数・約数','3の倍数は3に整数をかけた数（3、6、9…）。12の約数は12をわりきれる数（1、2、3、4、6、12）。'],['通分・約分','通分は分母をそろえること。約分は分母と分子を同じ数でわって簡単にすること。'],['比','2つの量の割合を「3：5」のように表したもの。両方に同じ数をかけても、わっても、同じ比。'],['比例・反比例','比例：一方が2倍、3倍…になると、もう一方も2倍、3倍…。反比例：一方が2倍になると、もう一方は1/2倍。'],['円周率','円周が直径の何倍かを表す数。およそ3.14。'],['おうぎ形','円を2本の半径で切りとった形。中心の角が360°の何分のいくつかで、弧の長さや面積が決まる。'],['相似','形が同じで大きさがちがう図形。対応する辺の長さの比（相似比）が等しい。'],['底面積','角柱や円柱の底の面の面積。体積＝底面積×高さ。'],['こさ（濃度）','食塩水の重さをもとにした、食塩の重さの割合。食塩の重さ÷食塩水の重さ。'],['原価・定価・売り値','原価は仕入れたねだん、定価は店がつけたねだん、売り値は実際に売ったねだん。利益＝売り値−原価。'],['旅人算','2人が出会う・追いつく問題。出会うときは速さの和、追いつくときは速さの差で考える。'],['通過算','列車が通りすぎる問題。進む道のりに列車の長さが入る。'],['流水算','川を上り下りする問題。下りの速さ＝静水での速さ＋流れの速さ、上りは−。'],['つるかめ算','2種類のものの数を、全部が片方だったらと考えて求める方法。面積図でも考えられる。'],['植木算','間の数と木の数の関係。両はしに植えると木は間より1多い。池の周りでは同じ数。'],['和差算','2つの数の和と差から、それぞれの数を求める方法。（和＋差）÷2が大きい方。'],['仕事算','全体の仕事を1（または最小公倍数）として、1日にできる量で考える方法。'],['場合の数','ならべ方や組み合わせが何通りあるか。樹形図や表で、もれなく重ならないように数える。'],['中央値・最頻値','中央値はデータを大きさ順に並べたときの真ん中の値。最頻値はいちばん多く出てくる値。']];
+const KWORDS=[['主語・述語','「だれが（何が）」にあたる言葉が主語、「どうする・どんなだ・何だ」にあたる言葉が述語。述語は文の終わりにあることが多い。'],['修飾語','ほかの言葉をくわしくする言葉。「赤い花」の「赤い」、「ゆっくり歩く」の「ゆっくり」。'],['指示語（こそあど）','これ・それ・あれ・どれのように、ものや事がらを指す言葉。指す内容は、ふつうその前に書いてある。'],['接続語（つなぎ言葉）','だから（順接）・しかし（逆接）・また（並立）・つまり（説明）など、文と文の関係を表す言葉。'],['品詞','言葉のなかま分け。名詞・動詞・形容詞・形容動詞・副詞・連体詞・接続詞・感動詞・助詞・助動詞。'],['敬語','相手をうやまう言葉。尊敬語（相手の動作を高める）・けんじょう語（自分の動作をへりくだる）・ていねい語（です・ます）。'],['音読み・訓読み','音読みは中国から伝わった読み方（山＝サン）、訓読みは日本の言葉をあてた読み方（山＝やま）。'],['送りがな','漢字のあとにつけるひらがな。「起きる」の「きる」。言葉の形が変わる部分から送るのがきまり。'],['同音異義語','読み方が同じで意味がちがう言葉。「機械・機会」「関心・感心」。文の意味から正しい漢字を決める。'],['部首','漢字のなかま分けのもとになる部分。へん・つくり・かんむり・あし・たれ・にょう・かまえの7種類。'],['熟語の組み立て','「似た意味（岩石）」「反対の意味（強弱）」「上が下を修飾（青空）」「下が目的（読書）」など。'],['ことわざ・慣用句','ことわざは昔から伝わる教えや知恵（急がば回れ）。慣用句は2語以上が結びついて別の意味になる言葉（手を焼く）。'],['四字熟語・故事成語','四字熟語は4つの漢字でできた言葉（一石二鳥）。故事成語は中国の昔の話から生まれた言葉（矛盾）。'],['要旨・要点','要点は段落ごとの大事なところ。要旨は文章全体で筆者がいちばん伝えたいこと。'],['段落・構成','説明文は「はじめ（話題・問い）→なか（説明・例）→おわり（まとめ・答え）」の形が多い。'],['事実と意見','事実は本当にあったこと・確かめられること。意見は筆者の考え（〜と思う・〜べきだ）。'],['心情・場面','物語では、登場人物の気持ち（心情）を、行動・会話・表情・情景から読み取る。'],['比喩（たとえ）','「〜のような」を使う直喩、使わない隠喩、人でないものを人のように書く擬人法。'],['季語','俳句に入れる季節を表す言葉。旧暦なので、今の季節感とずれるものもある（七夕は秋）。'],['歴史的かなづかい','古文のかなづかい。語中・語尾の「は・ひ・ふ・へ・ほ」は「わ・い・う・え・お」と読む（いふ→いう）。']];
 let libQ='',libFocus=null;
-function vLibrary(){const focus=libFocus;libFocus=null;app.innerHTML=`<h2>しくみ辞典</h2><p>公式を覚えるより「なぜその式になるか」が分かると、はじめて見る問題もとけます。言葉や単元で調べられます。</p>
-  <input class="search" id="libq" type="search" placeholder="例：割合、平均、等分、つるかめ算、おうぎ形" value="${esc(libQ)}" aria-label="しくみ辞典をさがす">
+function vLibrary(){const focus=libFocus;libFocus=null;if(focus&&SKM[focus]&&subOf(SKM[focus])!==curSub()){ST.set.subj=subOf(SKM[focus]);save();drawSubj()}const kk=curSub()==='kokugo';app.innerHTML=`<h2>しくみ辞典</h2>${subjBar()}<p>${kk?'漢字・ことば・文法・読み方のきまりを、例題といっしょに読めます。言葉や単元で調べられます。':'公式を覚えるより「なぜその式になるか」が分かると、はじめて見る問題もとけます。言葉や単元で調べられます。'}</p>
+  <input class="search" id="libq" type="search" placeholder="${kk?'例：主語、敬語、ことわざ、季語、要旨':'例：割合、平均、等分、つるかめ算、おうぎ形'}" value="${esc(libQ)}" aria-label="しくみ辞典をさがす">
   <div id="libList"></div>`;
   $('#libq').addEventListener('input',e=>{libQ=e.target.value;drawLib()});
   $('#libList').addEventListener('toggle',e=>{const d=e.target;if(d.dataset?.u&&d.open)fillUnit(d)},true);
@@ -590,7 +595,7 @@ function libCard(k){const ex=[1,2,3].map(l=>make(k.id,l,1000+l*7));
 let libHits=null;
 function fillUnit(d){const box=d.querySelector('.lib');if(!box||box.dataset.done)return;box.dataset.done=1;box.innerHTML=SK.filter(k=>k.u===d.dataset.u&&(!libHits||libHits.has(k.id))).map(libCard).join('')}
 function drawLib(openU){const q=libQ.trim();const hit=t=>!q||t.includes(q);
-  const ws=WORDS.filter(w=>hit(w[0]+w[1]));
+  const ws=(curSub()==='kokugo'?KWORDS:WORDS).filter(w=>hit(w[0]+w[1]));
   const ks=SK.filter(k=>inSub(k)&&hit(k.name+k.short+k.motto+k.lib.join('')+unitOf(k.id).name));libHits=q?new Set(ks.map(k=>k.id)):null;
   $('#libList').innerHTML=`${ws.length?`<h3 class="unit-h">ことば</h3><div class="card"><dl style="margin:0">${ws.map(w=>`<dt style="font-weight:900;margin-top:8px">${w[0]}</dt><dd style="margin:0 0 4px">${w[1]}</dd>`).join('')}</dl></div>`:''}
    <h3 class="unit-h">単元</h3><div class="list">${UNITS.map(u=>{const list=ks.filter(k=>k.u===u.id);if(!list.length)return'';
@@ -697,7 +702,7 @@ function suggestions(){const S=[];const t=today();const d=ST.days[t];const w=hw7
   if(last.length>=4){if(mE>cE)S.push(['care','式をえらぶ前に、「何を1とみるか」「ふえる？へる？」を図で考えようね。']);else S.push(['care','式は合っているよ。計算をていねいに見直そうね。'])}
   S.push(['good','いつもがんばっていて、パパはうれしいよ。']);S.push(['care','まちがえた問題は、まちがいノートでもう一度やってみよう。']);
   return S}
-let draft={k:'good',t:'',s:''};
+let draft={k:'good',t:'',s:''},parSub=null;
 function vParent(){
   if(!PAR.pin){app.innerHTML=`<section class="card" style="max-width:640px"><h2>おうちの人のページ</h2><p>はじめに、おうちの人だけが使う<b>4けたの合言葉</b>を決めてください。お子さんには教えないでください。</p>
    <p class="note">合言葉は、お子さんがまちがってこのページを開かないためのものです。強いかぎではありません。</p>
@@ -724,7 +729,7 @@ function vParent(){
     <h3>しゅるい</h3><div class="seg">${Object.entries(KIND).map(([k,v])=>`<button data-act="mkind" data-n="${k}" aria-pressed="${draft.k===k}">${v[0]}</button>`).join('')}</div>
     <h3>メッセージ</h3><textarea id="mtext" rows="4" maxlength="300" style="width:100%;font:inherit;font-size:18px;padding:12px;border:3px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink)" placeholder="例：きょうの宿題、よくがんばったね。わり算の図、とても上手にかけていたよ。">${esc(draft.t)}</textarea>
     <p class="note">スマホやiPadのキーボードのマイクで、話して入力することもできます。</p>
-    <h3>練習してほしい単元（えらばなくてもOK）</h3><select id="msk" style="font:inherit;font-size:16px;padding:10px;border:3px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);min-height:48px;max-width:100%"><option value="">えらばない</option>${UNITS.map(u=>`<optgroup label="${u.name}">${SK.filter(k=>k.u===u.id).map(k=>`<option value="${k.id}" ${draft.s===k.id?'selected':''}>${k.name}</option>`).join('')}</optgroup>`).join('')}</select>
+    <h3>練習してほしい単元（えらばなくてもOK）</h3>${subjBar('psub',pSub())}<select id="msk" style="font:inherit;font-size:16px;padding:10px;border:3px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);min-height:48px;max-width:100%"><option value="">えらばない</option>${UNITS.filter(u=>(u.sub||'math')===pSub()).map(u=>`<optgroup label="${u.name}">${SK.filter(k=>k.u===u.id).map(k=>`<option value="${k.id}" ${draft.s===k.id?'selected':''}>${k.name}</option>`).join('')}</optgroup>`).join('')}</select>
     <h3>名前と声</h3><div class="row"><label>送る人 <input id="mfrom" value="${esc(fromName())}" maxlength="10" style="font:inherit;font-size:16px;padding:8px 12px;border:3px solid var(--line);border-radius:12px;width:8em;background:var(--card);color:var(--ink)"></label></div>
     <div class="seg" style="margin-top:8px">${useDev()?JV.map(v=>`<button data-act="pjvoice" data-n="${esc(v.name)}" aria-pressed="${pickJV(PAR.jv,'papa')===v}">${esc(jvName(v))}</button>`).join(''):VOICES.map(([v,n])=>`<button data-act="pvoice" data-n="${v}" aria-pressed="${(PAR.v||'buttery')===v}">${n}</button>`).join('')}</div>${useDev()?'<p class="note">この端末に入っている日本語の声です。お子さんのiPadでも同じ名前の声があればその声で、なければ近い声で読みます。</p>':''}
     <div class="row" style="margin-top:14px"><button class="btn sub" data-act="ptest">この声で聞いてみる</button><button class="btn sun big" data-act="msend">送る</button></div><p class="msg" id="mmsg"></p>
@@ -830,6 +835,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
    case'pjvoice':PAR.jv=b.dataset.n;draft.t=$('#mtext')?.value??draft.t;savePar();vParent();speak([{text:'きょうも、よくがんばったね。',role:'papa'}]);break;
    case'suken':startSuken(id);break;
    case'skredo':startSes('redo',lastSk.filter(x=>!x.r.ok).map((x,i)=>({s:x.it.s,l:x.it.l,sd:hashStr('k'+x.it.sd+i+Date.now())})));break;
+   case'psub':parSub=b.dataset.n;if(draft.s&&SKM[draft.s]&&subOf(SKM[draft.s])!==parSub)draft.s='';vParent();break;
    case'subj':ST.set.subj=b.dataset.n;save();drawSubj();if(ses&&ses.mode==='pr'){ses=null}route();break;
    case'hwsub':ST.set.hwSub=b.dataset.n;if(ST.hw&&!Object.keys(ST.hw.ans).length)ST.hw=null;save();vHome();break;
    case'yoko':ST.set.yoko=!ST.set.yoko;save();renderQ();break;
