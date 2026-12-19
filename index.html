@@ -249,7 +249,7 @@ u.kmark,.psg u,.qt u{text-decoration:underline;text-decoration-thickness:3px;tex
 </head>
 <body>
 <header>
-  <div class="top"><span id="hm"></span><h1>まなびの土台づくり</h1><div class="hr"><span class="who save" id="saveSt">読みこみ中…</span><span class="ver">ver 2.3.1（2026/12/19）</span></div></div>
+  <div class="top"><span id="hm"></span><h1>まなびの土台づくり</h1><div class="hr"><span class="who save" id="saveSt">読みこみ中…</span><span class="ver">ver 2.4.0（2026/12/19）</span></div></div>
   <nav id="nav">
     <a href="#home">きょう</a><a href="#practice">練習</a><a href="#suken">テスト</a><a href="#goal">目標</a><a href="#map">お花畑</a><a href="#stickers">シール帳</a><a href="#library">しくみ辞典</a><a href="#notes">まちがいノート</a><a href="#settings">せってい</a><a href="#parent">おうちの人</a>
   </nav>
@@ -258,28 +258,30 @@ u.kmark,.psg u,.qt u{text-decoration:underline;text-decoration-thickness:3px;tex
 <main id="app"><p>読みこみ中…</p><noscript><section class="card"><h2>JavaScript がオフになっています</h2><p>iPad の「設定」→「アプリ」→「Safari」→「詳細」で「JavaScript」をオンにしてから、もう一度開いてください。</p></section></noscript></main>
 <dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
 
-<script src="core.js?v=mxtq1hxg"></script>
-<script src="skills/keisan.js?v=mxtq1hxg"></script>
-<script src="skills/zukei.js?v=mxtq1hxg"></script>
-<script src="skills/rittai-data.js?v=mxtq1hxg"></script>
-<script src="skills/hirei.js?v=mxtq1hxg"></script>
-<script src="skills/hayasa-kisoku.js?v=mxtq1hxg"></script>
-<script src="skills/tokushu.js?v=mxtq1hxg"></script>
-<script src="skills/kiso.js?v=mxtq1hxg"></script>
-<script src="skills/kanji12.js?v=mxtq1hxg"></script>
-<script src="skills/kanji34.js?v=mxtq1hxg"></script>
-<script src="skills/kanji56.js?v=mxtq1hxg"></script>
-<script src="skills/kotoba.js?v=mxtq1hxg"></script>
-<script src="skills/bunpo.js?v=mxtq1hxg"></script>
-<script src="skills/setsumei.js?v=mxtq1hxg"></script>
-<script src="skills/monogatari.js?v=mxtq1hxg"></script>
-<script src="skills/oyo.js?v=mxtq1hxg"></script>
-<script src="skills/taimon-zukei.js?v=mxtq1hxg"></script>
-<script src="skills/taimon-bunsho.js?v=mxtq1hxg"></script>
-<script src="skills/taimon-hayasa.js?v=mxtq1hxg"></script>
-<script src="skills/taimon-rittai.js?v=mxtq1hxg"></script>
-<script src="skills/choubun-setsumei.js?v=mxtq1hxg"></script>
-<script src="skills/choubun-monogatari.js?v=mxtq1hxg"></script>
+<script src="core.js?v=mxtq8pod"></script>
+<script src="skills/keisan.js?v=mxtq8pod"></script>
+<script src="skills/zukei.js?v=mxtq8pod"></script>
+<script src="skills/rittai-data.js?v=mxtq8pod"></script>
+<script src="skills/hirei.js?v=mxtq8pod"></script>
+<script src="skills/hayasa-kisoku.js?v=mxtq8pod"></script>
+<script src="skills/tokushu.js?v=mxtq8pod"></script>
+<script src="skills/kiso.js?v=mxtq8pod"></script>
+<script src="skills/kanji12.js?v=mxtq8pod"></script>
+<script src="skills/kanji34.js?v=mxtq8pod"></script>
+<script src="skills/kanji56.js?v=mxtq8pod"></script>
+<script src="skills/kotoba.js?v=mxtq8pod"></script>
+<script src="skills/bunpo.js?v=mxtq8pod"></script>
+<script src="skills/setsumei.js?v=mxtq8pod"></script>
+<script src="skills/monogatari.js?v=mxtq8pod"></script>
+<script src="skills/oyo.js?v=mxtq8pod"></script>
+<script src="skills/taimon-zukei.js?v=mxtq8pod"></script>
+<script src="skills/taimon-bunsho.js?v=mxtq8pod"></script>
+<script src="skills/taimon-hayasa.js?v=mxtq8pod"></script>
+<script src="skills/taimon-rittai.js?v=mxtq8pod"></script>
+<script src="skills/shiryo.js?v=mxtq8pod"></script>
+<script src="skills/joho.js?v=mxtq8pod"></script>
+<script src="skills/choubun-setsumei.js?v=mxtq8pod"></script>
+<script src="skills/choubun-monogatari.js?v=mxtq8pod"></script>
 <script>
 (function(){'use strict';
 SK.forEach(k=>{SKM[k.id]=k});
@@ -995,7 +997,7 @@ const FREQ=(()=>{const F={};const put=(ids,o)=>ids.split(' ').forEach(id=>{F[id]
  put('kg1 kg2 kg3',{otm:2,nd:2});put('kg4',{nd:1});put('kg7',{otm:1,nd:1,ks:1});
  put('kb6 kb3',{nd:1});put('kc1 kc2',{nd:1,ks:1});put('kc4',{nd:1});
  put('kd4 kd7 kd5 kd6',{otm:2,nd:2,ks:2});
- put('kd8 kd9',{otm:2,nd:2,ks:2});put('s6',{nd:2,ks:2});put('x10',{otm:1,ks:1});put('n6',{otm:1,nd:1});
+ put('kd8 kd9',{otm:2,nd:2,ks:2});put('n7',{otm:1,nd:1,ks:1});put('j3',{otm:1,nd:1});put('ke8',{otm:2,nd:1});put('ke3 ke2',{ks:1});put('s6',{nd:2,ks:2});put('x10',{otm:1,ks:1});put('n6',{otm:1,nd:1});
  put('tz1',{otm:1,ks:2});put('tz2',{ks:2});put('tz3 tz4',{nd:2});put('tz5',{otm:2,nd:2});put('tz6',{otm:2,nd:1});put('tz7',{nd:1,ks:1});put('tz8',{otm:2,ks:1});put('tz9',{otm:1,nd:2,ks:1});put('tz10',{otm:2,nd:2});
  put('th1',{otm:2});put('th2',{otm:2,nd:1});put('th3 th4',{nd:2});put('th5 th7',{ks:2});put('th6 th8',{otm:1,ks:1});put('th9',{otm:1});put('th10',{nd:1,ks:2});put('kd1',{otm:1,nd:1});
  return F})();
@@ -1174,7 +1176,7 @@ function route(){saveSes();const h=(location.hash||'#home').slice(1);const v=VIE
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!=='parent')parentOK=false;if(h!=='practice'&&ses&&ses.mode==='pr')ses=null;route()});
 
 /* ===== 新しい版があるか確かめる（ホーム画面のアプリは古いページを持ち続けるため） ===== */
-const BID='mxtq1hxg';let updShown=false;
+const BID='mxtq8pod';let updShown=false;
 function goNew(b){try{location.replace(location.pathname+'?u='+encodeURIComponent(b)+location.hash)}catch(e){location.reload()}}
 function checkUpdate(manual){if(BID.indexOf('__')===0||!window.fetch){if(manual)alert('この画面では確かめられません。');return}
   fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
