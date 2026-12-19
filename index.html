@@ -249,7 +249,7 @@ u.kmark,.psg u,.qt u{text-decoration:underline;text-decoration-thickness:3px;tex
 </head>
 <body>
 <header>
-  <div class="top"><span id="hm"></span><h1>まなびの土台づくり</h1><div class="hr"><span class="who save" id="saveSt">読みこみ中…</span><span class="ver">ver 2.3.0（2026/12/19）</span></div></div>
+  <div class="top"><span id="hm"></span><h1>まなびの土台づくり</h1><div class="hr"><span class="who save" id="saveSt">読みこみ中…</span><span class="ver">ver 2.3.1（2026/12/19）</span></div></div>
   <nav id="nav">
     <a href="#home">きょう</a><a href="#practice">練習</a><a href="#suken">テスト</a><a href="#goal">目標</a><a href="#map">お花畑</a><a href="#stickers">シール帳</a><a href="#library">しくみ辞典</a><a href="#notes">まちがいノート</a><a href="#settings">せってい</a><a href="#parent">おうちの人</a>
   </nav>
@@ -258,26 +258,28 @@ u.kmark,.psg u,.qt u{text-decoration:underline;text-decoration-thickness:3px;tex
 <main id="app"><p>読みこみ中…</p><noscript><section class="card"><h2>JavaScript がオフになっています</h2><p>iPad の「設定」→「アプリ」→「Safari」→「詳細」で「JavaScript」をオンにしてから、もう一度開いてください。</p></section></noscript></main>
 <dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
 
-<script src="core.js?v=mxtpwg1m"></script>
-<script src="skills/keisan.js?v=mxtpwg1m"></script>
-<script src="skills/zukei.js?v=mxtpwg1m"></script>
-<script src="skills/rittai-data.js?v=mxtpwg1m"></script>
-<script src="skills/hirei.js?v=mxtpwg1m"></script>
-<script src="skills/hayasa-kisoku.js?v=mxtpwg1m"></script>
-<script src="skills/tokushu.js?v=mxtpwg1m"></script>
-<script src="skills/kiso.js?v=mxtpwg1m"></script>
-<script src="skills/kanji12.js?v=mxtpwg1m"></script>
-<script src="skills/kanji34.js?v=mxtpwg1m"></script>
-<script src="skills/kanji56.js?v=mxtpwg1m"></script>
-<script src="skills/kotoba.js?v=mxtpwg1m"></script>
-<script src="skills/bunpo.js?v=mxtpwg1m"></script>
-<script src="skills/setsumei.js?v=mxtpwg1m"></script>
-<script src="skills/monogatari.js?v=mxtpwg1m"></script>
-<script src="skills/oyo.js?v=mxtpwg1m"></script>
-<script src="skills/taimon-zukei.js?v=mxtpwg1m"></script>
-<script src="skills/taimon-bunsho.js?v=mxtpwg1m"></script>
-<script src="skills/choubun-setsumei.js?v=mxtpwg1m"></script>
-<script src="skills/choubun-monogatari.js?v=mxtpwg1m"></script>
+<script src="core.js?v=mxtpyj4e"></script>
+<script src="skills/keisan.js?v=mxtpyj4e"></script>
+<script src="skills/zukei.js?v=mxtpyj4e"></script>
+<script src="skills/rittai-data.js?v=mxtpyj4e"></script>
+<script src="skills/hirei.js?v=mxtpyj4e"></script>
+<script src="skills/hayasa-kisoku.js?v=mxtpyj4e"></script>
+<script src="skills/tokushu.js?v=mxtpyj4e"></script>
+<script src="skills/kiso.js?v=mxtpyj4e"></script>
+<script src="skills/kanji12.js?v=mxtpyj4e"></script>
+<script src="skills/kanji34.js?v=mxtpyj4e"></script>
+<script src="skills/kanji56.js?v=mxtpyj4e"></script>
+<script src="skills/kotoba.js?v=mxtpyj4e"></script>
+<script src="skills/bunpo.js?v=mxtpyj4e"></script>
+<script src="skills/setsumei.js?v=mxtpyj4e"></script>
+<script src="skills/monogatari.js?v=mxtpyj4e"></script>
+<script src="skills/oyo.js?v=mxtpyj4e"></script>
+<script src="skills/taimon-zukei.js?v=mxtpyj4e"></script>
+<script src="skills/taimon-bunsho.js?v=mxtpyj4e"></script>
+<script src="skills/taimon-hayasa.js?v=mxtpyj4e"></script>
+<script src="skills/taimon-rittai.js?v=mxtpyj4e"></script>
+<script src="skills/choubun-setsumei.js?v=mxtpyj4e"></script>
+<script src="skills/choubun-monogatari.js?v=mxtpyj4e"></script>
 <script>
 (function(){'use strict';
 SK.forEach(k=>{SKM[k.id]=k});
@@ -832,7 +834,7 @@ const VOICES=[['airy','ふんわり'],['rounded','まろやか'],['buttery','や
 /* 算数の記号を読み方に直す */
 /* 端末の声が読みまちがえやすい言葉（見つけたらここに足す） */
 const YOMI=[['何分の','なんぶんの'],['何個','なんこ'],['何こ','なんこ'],['何人','なんにん'],['何本','なんぼん'],['何枚','なんまい'],['何倍','なんばい'],['何円','なんえん'],['何回','なんかい'],['何通り','なんとおり'],['何番目','なんばんめ'],['何秒','なんびょう'],['何時間','なんじかん'],['何時','なんじ'],['何分','なんぷん'],['何度','なんど'],['何年','なんねん'],['何才','なんさい'],['何歳','なんさい'],['何日','なんにち'],['何週','なんしゅう'],['何さつ','なんさつ'],['何km','なんキロメートル'],['何cm','なんセンチメートル'],['何mm','なんミリメートル'],['何m','なんメートル'],['何kg','なんキログラム'],['何g','なんグラム'],['何L','なんリットル'],['何dL','なんデシリットル'],['何mL','なんミリリットル'],['何％','なんパーセント'],['何%','なんパーセント'],['何cm2','なんへいほうセンチメートル'],['何m2','なんへいほうメートル'],['何cm3','なんりっぽうセンチメートル'],['上手','じょうず'],['下手','へた'],['一日中','いちにちじゅう'],['大人','おとな'],['今日','きょう'],['明日','あした'],['昨日','きのう'],['一人','ひとり'],['二人','ふたり'],['お母さん','おかあさん'],['お父さん','おとうさん'],['間の数','あいだのかず'],['等分','とうぶん'],['速さ','はやさ'],['道のり','みちのり'],['分速','ふんそく'],['時速','じそく'],['秒速','びょうそく'],['底辺','ていへん'],['定価','ていか'],['原価','げんか'],['売り値','うりね'],['仕入れ値','しいれね'],['平均','へいきん'],['約分','やくぶん'],['通分','つうぶん'],['公倍数','こうばいすう'],['公約数','こうやくすう'],['線対称','せんたいしょう'],['点対称','てんたいしょう']].sort((a,b)=>b[0].length-a[0].length);
-function jp(h){let s=String(h).replace(/<ruby>(?:<rb>)?([^<]*?)(?:<\/rb>)?(?:<rp>[^<]*<\/rp>)?<rt>([^<]*)<\/rt>(?:<rp>[^<]*<\/rp>)?<\/ruby>/g,'$2').replace(/<rt>.*?<\/rt>/g,'').replace(/<rp>.*?<\/rp>/g,'').replace(/（＝/g,'、つまり ').replace(/(\d)\s*[：:]\s*(\d)/g,'$1 たい $2').replace(/[（）]/g,'、').replace(/：/g,'、').replace(/<br\s*\/?>/gi,'。').replace(/<\/li>/gi,'。').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
+function jp(h){let s=String(h).replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<ruby>(?:<rb>)?([^<]*?)(?:<\/rb>)?(?:<rp>[^<]*<\/rp>)?<rt>([^<]*)<\/rt>(?:<rp>[^<]*<\/rp>)?<\/ruby>/g,'$2').replace(/<rt>.*?<\/rt>/g,'').replace(/<rp>.*?<\/rp>/g,'').replace(/（＝/g,'、つまり ').replace(/(\d)\s*[：:]\s*(\d)/g,'$1 たい $2').replace(/[（）]/g,'、').replace(/：/g,'、').replace(/<br\s*\/?>/gi,'。').replace(/<\/li>/gi,'。').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
   for(const[a,b]of YOMI)if(s.includes(a))s=s.split(a).join(b);
   s=s.normalize('NFKC');
   s=s.replace(/(\d+)と(\d+)\/(\d+)/g,'$1と$3分の$2').replace(/(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)/g,'$2分の$1')
@@ -1172,7 +1174,7 @@ function route(){saveSes();const h=(location.hash||'#home').slice(1);const v=VIE
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!=='parent')parentOK=false;if(h!=='practice'&&ses&&ses.mode==='pr')ses=null;route()});
 
 /* ===== 新しい版があるか確かめる（ホーム画面のアプリは古いページを持ち続けるため） ===== */
-const BID='mxtpwg1m';let updShown=false;
+const BID='mxtpyj4e';let updShown=false;
 function goNew(b){try{location.replace(location.pathname+'?u='+encodeURIComponent(b)+location.hash)}catch(e){location.reload()}}
 function checkUpdate(manual){if(BID.indexOf('__')===0||!window.fetch){if(manual)alert('この画面では確かめられません。');return}
   fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{

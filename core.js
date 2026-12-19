@@ -445,7 +445,7 @@ const SK=[
 ];
 const SKM={};
 /* 学年（小学校で習う学年。J は受験で必要な内容） */
-const GRADE={a1:1,a2:1,a3:2,m1:2,m2:3,m3:4,d1:3,d2:3,d3:3,f1:4,f2:5,av1:5,av2:5,u1:5,u2:5,r1:5,r2:5,r3:5,ar1:4,ar2:5,ar3:5};
+const GRADE={a1:1,a2:1,a3:2,m1:2,m2:3,m3:4,d1:3,d2:3,d3:3,f1:3,f2:5,av1:5,av2:5,u1:5,u2:5,r1:5,r2:5,r3:5,ar1:4,ar2:5,ar3:5};
 SK.forEach(k=>{if(k.g==null)k.g=GRADE[k.id]});
 function make(sid,lv,seed){const k=SKM[sid];const gg=mk(seed);gg.seed=seed>>>0;const p=k.gen(lv,gg);p.sid=sid;p.lv=lv;p.seed=seed;
   p.showFig=p.showFig||k.u==='men';p.type=p.fields?'fields':p.pick?'pick':p.text?'text':p.self?'self':p.ans!==undefined?'num':'none';
