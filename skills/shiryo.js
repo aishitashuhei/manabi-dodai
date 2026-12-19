@@ -18,7 +18,7 @@ const bandS=rows=>{const L=rows.some(r=>r.name)?96:60,W=420;let y=10,s='';
    r.items.forEach((it,i)=>{const w=W*it.p/100;s+=`<rect x="${r1(x)}" y="${y}" width="${r1(w)}" height="44" class="${i===r.hi?'s2':'s1'}"/>`;
     s+=it.lab?T(r1(x+w/2),y+19,it.n)+T(r1(x+w/2),y+38,it.lab):T(r1(x+w/2),y+28,it.n);x+=w});y+=56}
   for(let i=0;i<=20;i++){const x=L+W*i/20;s+=ln(x,y-2,x,y+(i%2?4:9));if(i%2===0)s+=T(r1(x),y+28,i*5)}
-  return svg(540,y+40,s+ln(L,y-2,L+W,y-2)+T(L+W+10,y+48,'（％）','','end'))};
+  return svg(540,y+60,s+ln(L,y-2,L+W,y-2)+T(L+W+10,y+54,'（％）','','end'))};
 /* 円グラフ（まわりに5％ごとのめもり）。上から右回り */
 const pieS=(items,hi,labf)=>{const cx=270,cy=150,r=110,P=(d,rr)=>[r1(cx+rr*Math.sin(d*Math.PI/180)),r1(cy-rr*Math.cos(d*Math.PI/180))];let s='',t='',a=0;
   items.forEach((it,i)=>{const a2=a+it.p*3.6,p1=P(a,r),p2=P(a2,r),q=P((a+a2)/2,r*.6),lb=labf(it,i);
@@ -59,7 +59,8 @@ const polyF=(n,mode,lab)=>{const cx=270,cy=128,R=105,A=i=>-Math.PI/2+2*Math.PI*i
   let s=`<polygon points="${pts(V)}" class="sh"/>`;const C=[cx,cy],v0=V[0],v1=V[1];
   if(mode!=='i'){s+=ln(cx,cy,v0[0],v0[1],'hg')+ln(cx,cy,v1[0],v1[1],'hg');for(let i=2;i<n;i++)s+=ln(cx,cy,V[i][0],V[i][1],'tk')}
   const at=(P,Q,d)=>{const dx=Q[0]-P[0],dy=Q[1]-P[1],l=Math.hypot(dx,dy);return[P[0]+dx/l*d,P[1]+dy/l*d]};
-  let q;if(mode==='c')q=at(C,[(v0[0]+v1[0])/2,(v0[1]+v1[1])/2],30);else if(mode==='i')q=at(v1,C,34);else q=at(v0,[(cx+v1[0]+v0[0])/3,(cy+v1[1]+v0[1])/3],30);
+  const arc=(P,X,Y,r)=>{const a=at(P,X,r),b=at(P,Y,r),cr=(a[0]-P[0])*(b[1]-P[1])-(a[1]-P[1])*(b[0]-P[0]);return`<path d="M${r1(a[0])} ${r1(a[1])}A${r} ${r} 0 0 ${cr>0?1:0} ${r1(b[0])} ${r1(b[1])}" class="br"/>`};
+  let q;if(mode==='c'){q=at(C,[(v0[0]+v1[0])/2,(v0[1]+v1[1])/2],40);s+=arc(C,v0,v1,18)}else if(mode==='i'){q=at(v1,C,40);s+=arc(v1,v0,V[2],18)}else{q=at(v0,[(cx+v1[0]+v0[0])/3,(cy+v1[1]+v0[1])/3],40);s+=arc(v0,C,v1,18)}
   return svg(540,262,s+`<circle cx="${cx}" cy="${cy}" r="3" class="s2"/>`+T(r1(q[0]),r1(q[1]+6),lab))};
 /* 「□cm進む → 左に a 度回る」を m 回。solid 本目までは実線、あとは点線。turn にラベルを書くと1つ目の角に印 */
 const turtleF=(a,m,o={})=>{let x=0,y=0,h=0;const P=[[0,0]];for(let i=0;i<m;i++){x+=Math.cos(h*Math.PI/180);y+=Math.sin(h*Math.PI/180);P.push([x,y]);h+=a}
@@ -78,7 +79,7 @@ const mini=(ox,oy,P,xm,ym,yt,lab)=>{const W=190,H=100,X0=ox+56,Y0=oy+H+30,sx=v=>
   return s+pl(P.map(([x,y])=>[sx(x),sy(y)]))};
 
 /* ---------- データ（帯グラフ・円グラフ） ---------- */
-const TH=[{t:'すきな給食',c:['カレー','あげパン','うどん','シチュー'],u:'人',w:N=>`${N}人に、すきな給食を1つずつ聞きました。`},
+const TH=[{t:'すきな給食',c:['カレー','パン','うどん','そば'],u:'人',w:N=>`${N}人に、すきな給食を1つずつ聞きました。`},
  {t:'すきな季節',c:['春','夏','秋','冬'],u:'人',w:N=>`${N}人に、すきな季節を1つずつ聞きました。`},
  {t:'すきな動物',c:['犬','ねこ','うさぎ','小鳥','金魚'],u:'人',w:N=>`${N}人に、すきな動物を1つずつ聞きました。`},
  {t:'すきな教科',c:['体育','算数','図工','音楽','国語'],u:'人',w:N=>`${N}人に、すきな教科を1つずつ聞きました。`},
@@ -448,13 +449,13 @@ SK.push(
   const part=()=>{for(let tr=0;tr<3000;tr++){const A1=100*g.i(2,8),A2=100*g.i(2,10),hp=g.i(5,20),H=hp+g.i(5,20),q=g.p([100,200,250,300,400,500,600,800]);
     const t1=A1*hp/q,t2=(A1+A2)*hp/q,t3=(A1+A2)*H/q;if([t1,t2,t3].every(Number.isInteger)&&t1>=2&&t2-t1>=2&&t3-t2>=2&&t3<=60)return{A1,A2,hp,H,q,t1,t2,t3}}
     return{A1:200,A2:300,hp:12,H:30,q:300,t1:8,t2:20,t3:50}};
-  const partFig=(o,X0,Y0)=>{const w=110,th=150,xp=X0+w*o.A1/(o.A1+o.A2),yh=Y0-th*o.hp/o.H;return pl([[X0,Y0-th],[X0,Y0],[X0+w,Y0],[X0+w,Y0-th]])+ln(xp,Y0,xp,yh)+T(r1((X0+xp)/2),Y0+24,'ア')+T(r1((xp+X0+w)/2),Y0+24,'イ')+T(r1((X0+xp)/2),Y0-th-8,'↓')};
-  const partQ=o=>`下の図の右のような、しきりのある直方体の水そうがあります。しきりの左（ア）の底面積は${o.A1}㎠、右（イ）の底面積は${o.A2}㎠、しきりの高さは${o.hp}cm、水そうの高さは${o.H}cmです。アに毎分${o.q}㎤ずつ水を入れます。グラフは、アの水の深さをとちゅうまでかいたものです。`;
+  const partFig=(o,X0,Y0)=>{const w=110,th=150,xp=X0+w*o.A1/(o.A1+o.A2),yh=Y0-th*o.hp/o.H;return pl([[X0,Y0-th],[X0,Y0],[X0+w,Y0],[X0+w,Y0-th]])+ln(xp,Y0,xp,yh)+T(r1((X0+xp)/2),Y0+24,'A')+T(r1((xp+X0+w)/2),Y0+24,'B')+T(r1((X0+xp)/2),Y0-th-8,'↓')};
+  const partQ=o=>`下の図の右のような、しきりのある直方体の水そうがあります。しきりの左（A）の底面積は${o.A1}㎠、右（B）の底面積は${o.A2}㎠、しきりの高さは${o.hp}cm、水そうの高さは${o.H}cmです。Aに毎分${o.q}㎤ずつ水を入れます。グラフは、Aの水の深さをとちゅうまでかいたものです。`;
   if(l===2){const t=g.p(['p2','p3','blk','two']);
    if(t==='p2'||t==='p3'){const o=part(),fin=t==='p3';
-    return{q:partQ(o)+(fin?'アの水の深さが水そうの高さ（いっぱい）になるのは、何分後ですか。グラフのさいごの変わり目の点を答えましょう。':'グラフの次の変わり目の点を答えましょう。'),fields:fin?[{u:'分後',a:o.t3},{u:'cm',a:o.H}]:[{u:'分後',a:o.t2},{u:'cm',a:o.hp}],
-     fig:grf({Wd:290,xm:o.t3*1.1,ym:o.H*1.15,xl:'時間（分）',yl:'アの深さ（cm）',xt:[[o.t1,o.t1]],yt:[[o.hp,o.hp],[o.H,o.H]],gd:[[o.t1,o.hp]],ls:[[[0,0],[o.t1,o.hp]]],extra:partFig(o,410,230)}),showFig:1,hint:'アがしきりの高さになったあと、水はどこへ入る？',
-     ex:[`${o.t1}分後にアがしきりの高さ${o.hp}cmになると、水はイへ流れこみ、イがしきりの高さになるまで<b>アの深さはかわりません</b>（横ばい）。`,`イをしきりの高さまで入れるには ${o.A2} × ${o.hp} ÷ ${o.q} ＝ ${o.t2-o.t1}分。だから横ばいが終わるのは ${o.t1} ＋ ${o.t2-o.t1} ＝ ${o.t2}分後（${o.hp}cm）。`,fin?`そのあとは全体（${o.A1+o.A2}㎠）で上がるので、のこり${o.H-o.hp}cmに ${o.A1+o.A2} × ${o.H-o.hp} ÷ ${o.q} ＝ ${o.t3-o.t2}分。いっぱいになるのは ${o.t3}分後（${o.H}cm）。`:`そのあとはアとイがいっしょに上がるので、上がり方は${o.t1}分までよりゆるやかになります。`]}}
+    return{q:partQ(o)+(fin?'Aの水の深さが水そうの高さ（いっぱい）になるのは、何分後ですか。グラフのさいごの変わり目の点を答えましょう。':'グラフの次の変わり目の点を答えましょう。'),fields:fin?[{u:'分後',a:o.t3},{u:'cm',a:o.H}]:[{u:'分後',a:o.t2},{u:'cm',a:o.hp}],
+     fig:grf({Wd:290,xm:o.t3*1.1,ym:o.H*1.15,xl:'時間（分）',yl:'Aの深さ（cm）',xt:[[o.t1,o.t1]],yt:[[o.hp,o.hp],[o.H,o.H]],gd:[[o.t1,o.hp]],ls:[[[0,0],[o.t1,o.hp]]],extra:partFig(o,410,230)}),showFig:1,hint:'Aがしきりの高さになったあと、水はどこへ入る？',
+     ex:[`${o.t1}分後にAがしきりの高さ${o.hp}cmになると、水はBへ流れこみ、Bがしきりの高さになるまで<b>Aの深さはかわりません</b>（横ばい）。`,`Bをしきりの高さまで入れるには ${o.A2} × ${o.hp} ÷ ${o.q} ＝ ${o.t2-o.t1}分。だから横ばいが終わるのは ${o.t1} ＋ ${o.t2-o.t1} ＝ ${o.t2}分後（${o.hp}cm）。`,fin?`そのあとは全体（${o.A1+o.A2}㎠）で上がるので、のこり${o.H-o.hp}cmに ${o.A1+o.A2} × ${o.H-o.hp} ÷ ${o.q} ＝ ${o.t3-o.t2}分。いっぱいになるのは ${o.t3}分後（${o.H}cm）。`:`そのあとはAとBがいっしょに上がるので、上がり方は${o.t1}分までよりゆるやかになります。`]}}
    if(t==='blk'){let B,bb,hb,H,q,t1,t3,tr=0;do{B=100*g.i(4,12);bb=100*g.i(1,Math.floor(B/200));hb=g.i(4,12);H=hb+g.i(5,20);q=g.p([200,250,300,400,500,600]);t1=(B-bb)*hb/q;t3=t1+B*(H-hb)/q;tr++}while((!Number.isInteger(t1)||!Number.isInteger(t3)||t1<2||t3>60||t3-t1<3)&&tr<3000);
     if(tr>=3000){B=600;bb=200;hb=6;H=20;q=400;t1=6;t3=27}
     const X0=410,Y0=230,w=110,th=150,blk=`<rect x="${X0}" y="${r1(Y0-th*hb/H)}" width="${r1(w*bb/B)}" height="${r1(th*hb/H)}" class="s2"/>`+pl([[X0,Y0-th],[X0,Y0],[X0+w,Y0],[X0+w,Y0-th]]);
@@ -466,17 +467,17 @@ SK.push(
     fig:grf({xm:TT*1.2,ym:V*1.15,xl:'時間（分）',yl:'水の量（L）',xt:[[t1,t1]],yt:[[p*t1,p*t1],[V,V]],gd:[[t1,p*t1]],ls:[[[0,0],[t1,p*t1]]]}),showFig:1,hint:`${t1}分後からは、1分に何L入る？`,
     ex:[`${t1}分で ${p} × ${t1} ＝ ${p*t1}L 入り、のこりは ${V} − ${p*t1} ＝ ${V-p*t1}L。`,`そのあとは1分に ${p} ＋ ${q} ＝ ${p+q}L ずつ入るので　${V-p*t1} ÷ ${p+q} ＝ ${m}分`,`いっぱいになるのは ${t1} ＋ ${m} ＝ ${TT}分後（${V}L）。かたむきは急になります。`]}}
   /* ★3 */
-  if(g.r()<.55){const o=part(),side=g.r()<.6?'ア':'イ',sl=o.q/(o.A1+o.A2);
+  if(g.r()<.55){const o=part(),side=g.r()<.6?'A':'B',sl=o.q/(o.A1+o.A2);
    const Ga=[[0,0],[o.t1,o.hp],[o.t2,o.hp],[o.t3,o.H]],Gb=[[0,0],[o.t1,0],[o.t2,o.hp],[o.t3,o.H]];
    const fast=(P,x0,y0)=>[...P,[x0+(o.H-y0)/(o.hp/o.t1)*.6,o.H]];
-   const cand=side==='ア'?[Ga,[[0,0],[o.t1,o.hp],[o.t3-(o.t2-o.t1),o.H]],fast([[0,0],[o.t1,o.hp],[o.t2,o.hp]],o.t2,o.hp),Gb]
+   const cand=side==='A'?[Ga,[[0,0],[o.t1,o.hp],[o.t3-(o.t2-o.t1),o.H]],fast([[0,0],[o.t1,o.hp],[o.t2,o.hp]],o.t2,o.hp),Gb]
     :[Gb,Ga,[[0,0],[o.t2-o.t1,o.hp],[o.t3-o.t1,o.H]],fast([[0,0],[o.t1,0],[o.t2,o.hp]],o.t2,o.hp)];
    const pos=g.sh([0,1,2,3]),xm=o.t3*1.08,ym=o.H*1.15;let s='';
    pos.forEach((ci,i)=>{s+=mini(i%2*270,Math.floor(i/2)*150,cand[ci],xm,ym,[[o.hp,o.hp],[o.H,o.H]],KANA[i])});
-   return{q:partQ(o).replace('グラフは、アの水の深さをとちゅうまでかいたものです。','')+`水を入れ始めてからの時間と、<b>${side}</b>の水の深さの関係を表すグラフは、下のア〜エのどれですか。（たてのめもりは、しきりの高さ${o.hp}cmと水そうの高さ${o.H}cm）`,
-    pick:{opts:KANA.slice(),a:pos.indexOf(0)},fig:svg(540,300,s),showFig:1,hint:side==='ア'?'アがしきりの高さになったあと、アの深さはどうなる？':'イに水が入りはじめるのはいつ？',
-    ex:[side==='ア'?`アは${o.t1}分後にしきりの高さ${o.hp}cmになり、そのあとイに水が流れこむ間（${o.t2}分後まで）は<b>横ばい</b>。`:`イには、アがしきりの高さになる${o.t1}分後まで水が入らないので、深さは0のまま。そのあと${o.t2}分後に${o.hp}cmになります。`,
-     `${o.t2}分後からは、アとイがいっしょに上がり、底面積が ${o.A1+o.A2}㎠と大きいので上がり方は<b>ゆるやか</b>になり、${o.t3}分後に${o.H}cmでいっぱい。`,
+   return{q:partQ(o).replace('グラフは、Aの水の深さをとちゅうまでかいたものです。','').replace('下の図の右のような、','')+`水を入れ始めてからの時間と、<b>${side}</b>の水の深さの関係を表すグラフは、下のア〜エのどれですか。（たてのめもりは、しきりの高さ${o.hp}cmと水そうの高さ${o.H}cm）`,
+    pick:{opts:KANA.slice(),a:pos.indexOf(0)},fig:svg(540,300,s),showFig:1,hint:side==='A'?'Aがしきりの高さになったあと、Aの深さはどうなる？':'Bに水が入りはじめるのはいつ？',
+    ex:[side==='A'?`Aは${o.t1}分後にしきりの高さ${o.hp}cmになり、そのあとBに水が流れこむ間（${o.t2}分後まで）は<b>横ばい</b>。`:`Bには、Aがしきりの高さになる${o.t1}分後まで水が入らないので、深さは0のまま。そのあと${o.t2}分後に${o.hp}cmになります。`,
+     `${o.t2}分後からは、AとBがいっしょに上がり、底面積が ${o.A1+o.A2}㎠と大きいので上がり方は<b>ゆるやか</b>になり、${o.t3}分後に${o.H}cmでいっぱい。`,
      `だから正しいグラフは「${KANA[pos.indexOf(0)]}」。横ばい（または0のまま）の部分があるか、さいごの上がり方がゆるやかか、を見ます。`]}}
   let a,b,k,m,D,TT;do{a=g.p([60,70,80,90,100]);b=g.p([50,60,70,80,90]);k=g.i(2,8);m=g.i(3,15);D=a*k+(a+b)*m;TT=k+m}while(D/a>60);const nm=g.p(['ゆい','そうた','はるか']),nm2=g.p(['お兄さん','お姉さん','お父さん']),X=a*TT;
   return{q:`${nm}さんは家から駅へ分速${a}mで歩きます。${nm2}は、${nm}さんが家を出てから${k}分後に駅を出て、同じ道を分速${b}mで家へ向かいます。家から駅までは${D}mです。グラフは、${nm}さんのようすだけをかいたものです。${nm2}のグラフをかき足したとき、2本のグラフが交わる点（出会う点）は、何分後で、家から何mのところですか。`,fields:[{u:'分後',a:TT},{u:'m',a:X}],
