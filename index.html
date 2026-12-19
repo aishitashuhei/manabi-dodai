@@ -48,7 +48,9 @@ header{background:var(--main);color:#fff;padding:12px max(4vw,16px) 4px}
 header .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:1240px;margin:auto}
 header .top svg{width:48px;height:52px;flex:none}
 header h1{margin:0;font-size:clamp(26px,4vw,38px);line-height:1.05;font-weight:900;letter-spacing:.02em}
-header .who{font-size:13px;opacity:.95;margin-left:auto}
+header .who{font-size:13px;opacity:.95}
+header .hr{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+header .ver{font-size:12px;opacity:.85;letter-spacing:.02em}
 nav{display:flex;flex-wrap:wrap;gap:3px;max-width:1240px;margin:8px auto 6px;padding-bottom:4px}
 nav a{flex:none;color:#fff;text-decoration:none;padding:6px 7px;border-radius:999px;font-weight:700;font-size:13.5px;letter-spacing:0;min-height:40px;display:inline-flex;align-items:center;background:rgba(255,255,255,.18)}
 .subjbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
@@ -246,7 +248,7 @@ u.kmark,.psg u,.qt u{text-decoration:underline;text-decoration-thickness:3px;tex
 </head>
 <body>
 <header>
-  <div class="top"><span id="hm"></span><h1>まなびの土台づくり</h1><span class="who save" id="saveSt">読みこみ中…</span></div>
+  <div class="top"><span id="hm"></span><h1>まなびの土台づくり</h1><div class="hr"><span class="who save" id="saveSt">読みこみ中…</span><span class="ver">ver 2.1.0（2026/12/19 09:17）</span></div></div>
   <nav id="nav">
     <a href="#home">きょう</a><a href="#practice">練習</a><a href="#suken">テスト</a><a href="#goal">目標</a><a href="#map">お花畑</a><a href="#stickers">シール帳</a><a href="#library">しくみ辞典</a><a href="#notes">まちがいノート</a><a href="#settings">せってい</a><a href="#parent">おうちの人</a>
   </nav>
@@ -255,21 +257,21 @@ u.kmark,.psg u,.qt u{text-decoration:underline;text-decoration-thickness:3px;tex
 <main id="app"><p>読みこみ中…</p><noscript><section class="card"><h2>JavaScript がオフになっています</h2><p>iPad の「設定」→「アプリ」→「Safari」→「詳細」で「JavaScript」をオンにしてから、もう一度開いてください。</p></section></noscript></main>
 <dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
 
-<script src="core.js?v=mxtnvihc"></script>
-<script src="skills/keisan.js?v=mxtnvihc"></script>
-<script src="skills/zukei.js?v=mxtnvihc"></script>
-<script src="skills/rittai-data.js?v=mxtnvihc"></script>
-<script src="skills/hirei.js?v=mxtnvihc"></script>
-<script src="skills/hayasa-kisoku.js?v=mxtnvihc"></script>
-<script src="skills/tokushu.js?v=mxtnvihc"></script>
-<script src="skills/kiso.js?v=mxtnvihc"></script>
-<script src="skills/kanji12.js?v=mxtnvihc"></script>
-<script src="skills/kanji34.js?v=mxtnvihc"></script>
-<script src="skills/kanji56.js?v=mxtnvihc"></script>
-<script src="skills/kotoba.js?v=mxtnvihc"></script>
-<script src="skills/bunpo.js?v=mxtnvihc"></script>
-<script src="skills/setsumei.js?v=mxtnvihc"></script>
-<script src="skills/monogatari.js?v=mxtnvihc"></script>
+<script src="core.js?v=mxto3qjv"></script>
+<script src="skills/keisan.js?v=mxto3qjv"></script>
+<script src="skills/zukei.js?v=mxto3qjv"></script>
+<script src="skills/rittai-data.js?v=mxto3qjv"></script>
+<script src="skills/hirei.js?v=mxto3qjv"></script>
+<script src="skills/hayasa-kisoku.js?v=mxto3qjv"></script>
+<script src="skills/tokushu.js?v=mxto3qjv"></script>
+<script src="skills/kiso.js?v=mxto3qjv"></script>
+<script src="skills/kanji12.js?v=mxto3qjv"></script>
+<script src="skills/kanji34.js?v=mxto3qjv"></script>
+<script src="skills/kanji56.js?v=mxto3qjv"></script>
+<script src="skills/kotoba.js?v=mxto3qjv"></script>
+<script src="skills/bunpo.js?v=mxto3qjv"></script>
+<script src="skills/setsumei.js?v=mxto3qjv"></script>
+<script src="skills/monogatari.js?v=mxto3qjv"></script>
 <script>
 (function(){'use strict';
 SK.forEach(k=>{SKM[k.id]=k});
