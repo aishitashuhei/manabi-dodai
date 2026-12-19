@@ -110,6 +110,7 @@ const UNITS=[
  {id:'kotoba',sub:'kokugo',name:'ことば（ことわざ・慣用句・熟語）',short:'ことば',col:'#ff9f1c',dx:'kg2'},
  {id:'bunpo',sub:'kokugo',name:'文法・言葉のきまり',short:'文法',col:'#18b892',dx:'kb1'},
  {id:'koten',sub:'kokugo',name:'詩・俳句・短歌・古典',short:'古典・詩',col:'#9b6cf0',dx:'kc1'},
+ {id:'taimon',name:'入試の大問（つながった問題）',short:'大問',col:'#6b4fd8',dx:'tz1'},
  {id:'setsumei',sub:'kokugo',name:'読解（説明文・随筆）',short:'説明文',col:'#2f86ff',dx:'kd1'},
  {id:'monogatari',sub:'kokugo',name:'読解（物語文）',short:'物語文',col:'#f0467a',dx:'kd5'}];
 const subOf=k=>(UNITS.find(u=>u.id===k.u)||{}).sub||'math';

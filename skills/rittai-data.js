@@ -191,9 +191,27 @@ SK.push(
    ...choose(g,`(${w1} × ${w1} × ${h1} + ${w2} × ${w2} × ${h2}) × 3.14`,[`${w1} × ${w1} × 3.14 × ${h1+h2}`,`(${w1} × ${h1} + ${w2} × ${h2}) × 3.14`,`(${w1} + ${w2}) × (${w1} + ${w2}) × 3.14 × ${h1+h2}`]),ans:V,unit:'㎤',showFig:1,
    fig:rotFig([{x:0,y:0,w:w1,h:h1},{x:0,y:h1,w:w2,h:h2}],[[w1/2,0,w1+'cm','middle',0,24],[w1,h1/2,h1+'cm','start',8,6],[w2/2,h1+h2,w2+'cm','middle',0,-8],[w2,h1+h2/2,h2+'cm','start',8,6]]),hint:'回すと、2つの円柱が重なった形になるよ。',
    ex:[`回すと、大きい円柱（半径${w1}cm・高さ${h1}cm）の上に、小さい円柱（半径${w2}cm・高さ${h2}cm）がのった形になります。`,`大きい円柱 ${w1} × ${w1} × 3.14 × ${h1} ＝ ${fmt(w1*w1*3.14*h1)}㎤、小さい円柱 ${w2} × ${w2} × 3.14 × ${h2} ＝ ${fmt(w2*w2*3.14*h2)}㎤`,`合わせて ${fmt(V)}㎤。3.14 でまとめて (${w1*w1*h1} + ${w2*w2*h2}) × 3.14 と計算すると楽です。`]}}},
-{id:'s3',u:'rittai',g:'J',short:'表面積',name:'表面積（直方体・円柱・くっつけた立体）',pre:['s1'],motto:'表面積は 展開図の面積の合計',
+{id:'s3',max:4,u:'rittai',g:'J',short:'表面積',name:'表面積（直方体・円柱・くっつけた立体）',pre:['s1'],motto:'表面積は 展開図の面積の合計',
  lib:['表面積は、立体のすべての面の面積の合計です。展開図にして、面を1つずつ数えるとまちがえません。','直方体は、同じ形の面が<b>2まいずつ3組</b>あります。（たて × 横 ＋ 横 × 高さ ＋ たて × 高さ）× 2。立方体は 1辺 × 1辺 × 6。','円柱の展開図は、底面の円2つと側面の長方形1つ。側面の長方形の横の長さは、底面の<b>円周</b>と同じです。','立体をくっつけると、くっついた面は見えなくなるので、その分をひきます。切り分けると、切り口の面が2つふえます。'],
  gen(l,g){
+  if(l===4){/* ★4 階段・ピラミッド形に積んだ立方体、穴をあけた立方体 */const t=g.p(['stair','pyr','hole']);
+   if(t==='stair'){const a=g.i(1,4),n=g.i(3,6),N=n*(n+1)/2,fb=n*(n+1),ans=a*a*(fb+4*n),poly=[[0,0],[n*a,0]];for(let k=n;k>=1;k--){poly.push([k*a,(n-k+1)*a]);if(k>1)poly.push([(k-1)*a,(n-k+1)*a])}poly.push([0,n*a]);
+    return{q:`1辺${a}cmの立方体${N}こを、図のように階段の形に積み上げて、すきまなくくっつけました（おくゆきは立方体1こ分）。この立体の表面積は何㎠ですか。`,ans,unit:'㎠',showFig:1,
+     fig:fig3([[0,0,0],[n*a,n*a,a]],P=>{let s=prism(poly,a,P);for(let i=1;i<n;i++){s+=L2(P(i*a,0,0),P(i*a,(n-i)*a,0),'ln')+L2(P(0,i*a,0),P((n-i)*a,i*a,0),'ln')}return s},[[a/2,0,0,a+'cm','middle',0,26]],{mh:170}),
+     hint:'前・後ろ・上・下・左・右の6つの方向から見て、見える正方形を数えよう。',
+     ex:[`6つの方向から見た正方形の数を数えます。<b>前と後ろ</b>からは、立方体の数と同じ ${N}こずつ見えるので ${N} × 2 ＝ ${fb}こ`,`<b>上と下・左と右</b>からは、それぞれ ${n}こずつ見えます（上から見ると、階段の段の面がちょうど${n}こならぶ）。${n} × 4 ＝ ${4*n}こ`,`正方形は全部で ${fb} ＋ ${4*n} ＝ ${fb+4*n}こ。1こは ${a} × ${a} ＝ ${a*a}㎠ なので　${a*a} × ${fb+4*n} ＝ ${ans}㎠`]}}
+   if(t==='pyr'){const a=g.i(1,3),n=g.i(2,4),N=n*(n+1)*(2*n+1)/6,tb=2*n*n,sd=4*n*(n+1)/2,ans=a*a*(tb+sd);
+    const fig=fig3([[0,0,0],[n*a,n*a,n*a]],P=>{let s='';for(let k=n;k>=1;k--){const o=(n-k)*a/2,y0=(n-k)*a;s+=prism(RC(o,y0,k*a,a),k*a,P,'sh',o);for(let i=1;i<k;i++)s+=L2(P(o+i*a,y0,o),P(o+i*a,y0+a,o),'ln')}return s},[[n*a/2,0,0,`${a}cmの立方体`,'middle',0,26]],{mh:180});
+    return{q:`1辺${a}cmの立方体を、上から1こ、${[...Array(n-1)].map((_,i)=>`${(i+2)*(i+2)}こ`).join('、')}と、図のように${n}だんに積み上げて、すきまなくくっつけました（どの段も正方形の形で、まん中にそろえて積む）。この立体の表面積は何㎠ですか。`,ans,unit:'㎠',showFig:1,fig,
+     hint:'上と下から見える広さ、前・後ろ・左・右から見える広さに分けて考えよう。',
+     ex:[`<b>上と下</b>から見ると、どちらもいちばん下の段と同じ ${n} × ${n} ＝ ${n*n}こ分の正方形に見えます（上から見える段の面をつなぐと、下の段の正方形になる）。${n*n} × 2 ＝ ${tb}こ`,`<b>前・後ろ・左・右</b>からは、どれも ${[...Array(n)].map((_,i)=>i+1).join(' ＋ ')} ＝ ${n*(n+1)/2}こずつ見えます。${n*(n+1)/2} × 4 ＝ ${sd}こ`,`全部で ${tb} ＋ ${sd} ＝ ${tb+sd}こ。${a} × ${a} × ${tb+sd} ＝ ${ans}㎠（立方体は全部で${N}こですが、1こずつ数えるより、方向ごとに数えるほうが速い）`]}}
+   const A=g.i(5,10);let b,c;do{b=g.i(1,A-3);c=g.i(1,A-3)}while(b*c<2);const sq=b===c,ans=6*A*A-2*b*c+2*(b+c)*A;
+   const fig=fig3([[0,0,0],[A,A,A]],P=>{const hx=(A-b)/2,hy=(A-c)/2,pp=[[hx,hy],[hx+b,hy],[hx+b,hy+c],[hx,hy+c]].map(([x,y])=>P(x,y,0).join(','));return prism(RC(0,0,A,A),A,P)+`<polygon points="${pp.join(' ')}" class="gh"/>`+L2(P(hx,hy+c,0),P(hx,hy+c,A*.35))+L2(P(hx,hy,0),P(hx,hy,A*.35))},
+    [[A/2,0,0,A+'cm','middle',0,26],[(A+b)/2,A/2,0,'','start',6,6]],{mh:180});
+   const hs=sq?`1辺${b}cmの正方形`:`たて${c}cm・横${b}cmの長方形`;
+   return{q:`1辺${A}cmの立方体に、前の面のまん中から後ろの面まで、${hs}の形の穴を、まっすぐにくりぬきました。のこった立体の表面積は何㎠ですか（穴の内がわの面もふくめます）。`,ans,unit:'㎠',showFig:1,fig,
+    hint:'へった面と、新しくできた面（穴の内がわ）の両方を考えよう。',
+    ex:[`もとの立方体の表面積は ${A} × ${A} × 6 ＝ ${6*A*A}㎠。前と後ろの面からは、穴の分 ${b} × ${c} ＝ ${b*c}㎠ ずつへります（${b*c*2}㎠）。`,`穴の内がわには、長さ${A}cm（立方体のおくゆき）の長方形が4まいできます。${sq?`${b} × ${A} × 4`:`(${b} ＋ ${c}) × 2 × ${A}`} ＝ ${2*(b+c)*A}㎠（穴のまわりの長さ × ${A}）`,`${6*A*A} − ${b*c*2} ＋ ${2*(b+c)*A} ＝ ${ans}㎠。くりぬくと体積はへりますが、表面積は<b>ふえる</b>ことが多いです。`]}}
   if(l===1){
    if(g.r()<.3){const a=g.i(2,12);return{q:`1辺が${a}cmの立方体の表面積は何㎠ですか。`,...choose(g,`${a} × ${a} × 6`,[`${a} × ${a} × ${a}`,`${a} × 6`,`${a} × ${a} × 4`,`${a} × 12`]),ans:a*a*6,unit:'㎠',
     fig:boxFig(a,a,a,a+'cm',a+'cm',a+'cm'),hint:'立方体には、同じ正方形の面がいくつある？',
@@ -227,9 +245,52 @@ SK.push(
    ...choose(g,`${b} × ${c} × 2`,[`${b} × ${c}`,`${a} × ${b} × 2`,`${a} × ${c} × 2`]),ans:b*c*2,unit:'㎠',
    fig:boxFig(a,c,b,a+'cm',c+'cm',b+'cm'),hint:'切ると、新しい面（切り口）がいくつできる？',
    ex:[`切ると、切り口の面が<b>2つ</b>（切った両がわに1つずつ）新しくできます。ほかの面の合計は変わりません。`,`切り口は、たて${b}cm・高さ${c}cmの長方形です。　${b} × ${c} ＝ ${b*c}㎠`,`ふえた分は　${b*c} × 2 ＝ ${b*c*2}㎠`]}}},
-{id:'s4',u:'rittai',g:'J',short:'水の深さ',name:'水の深さ・容積',pre:['s1'],motto:'水の体積は形が変わっても同じ。深さ ＝ 体積 ÷ 底面積',
+{id:'s4',max:4,u:'rittai',g:'J',short:'水の深さ',name:'水の深さ・容積',pre:['s1'],motto:'水の体積は形が変わっても同じ。深さ ＝ 体積 ÷ 底面積',
  lib:['入れ物に入る水の体積を「容積」といいます。内のり（内がわの長さ）で計算します。1L ＝ 1000㎤。','水の体積 ＝ 底面積 × 深さ なので、<b>深さ ＝ 水の体積 ÷ 底面積</b>。','石を全部しずめると、石の体積の分だけ水面が上がります。上がった高さ ＝ 石の体積 ÷ 水そうの底面積。','入れ物をかたむけたり、ほかの入れ物にうつしたりしても、<b>水の体積は変わりません</b>。まず水の体積を出してから考えます。棒を立てたときは、水が入れる底面積がへります。'],
  gen(l,g){
+  if(l===4){/* ★4 水がこぼれるまでかたむける・しきりのある水そう */
+   const dec=v=>(String(+fmt(v)).split('.')[1]||'').length;
+   if(g.r()<.55){/* かたむける（正面から見た図。左のふちから水がこぼれる） */
+    const Lc=g.p([20,24,30,40]),H=g.p([16,20,24,30]),D=g.p([10,12,15,20]),k=g.i(0,2);
+    const tilt=(poly,yR,labs)=>{const al=Math.atan2(H-yR,Lc),co=Math.cos(al),si=Math.sin(al),rot=([u,v])=>[u*co-v*si,u*si+v*co];
+     const box=[[0,0],[Lc,0],[Lc,H],[0,H]].map(rot),xs=box.map(p=>p[0]),ys=box.map(p=>p[1]),mnx=Math.min(...xs),mxx=Math.max(...xs),mny=Math.min(...ys),mxy=Math.max(...ys);
+     const s=Math.min(300/(mxx-mnx),190/(mxy-mny)),ox=(540-(mxx-mnx)*s)/2-mnx*s,oy=24+mxy*s,S=p=>{const q=rot(p);return[R1(ox+q[0]*s),R1(oy-q[1]*s)]};
+     const pp=a=>a.map(p=>S(p).join(',')).join(' ');let o=L2([R1(ox+mnx*s-30),R1(oy-mny*s)],[R1(ox+mxx*s+30),R1(oy-mny*s)],'tk')+`<polygon points="${pp(poly)}" class="s1"/><polygon points="${pp([[0,0],[Lc,0],[Lc,H],[0,H]])}" class="br"/>`;
+     for(const[p,t,dx,dy,an]of labs){const q=S(p);o+=T(R1(q[0]+dx),R1(q[1]+dy),t,'',an||'middle')}
+     return svg(540,R1(oy-mny*s+40),o)};
+    if(k<2){let d;do{d=g.i(Math.floor(H/2)+2,H-2)}while(2*d-H<=1);const y=2*d-H,V=Lc*d*D;
+     const labs=[[[Lc/2,0],Lc+'cm',14,24],[[0,H/2],H+'cm',-12,6,'end'],[[Lc,y/2],k===0?'？cm':y+'cm',12,6,'start'],[[0,H],'こぼれる所',-8,-8,'end']];
+     if(k===0)return{q:`横${Lc}cm・高さ${H}cm・おくゆき${D}cmの直方体の入れ物に、深さ${d}cmまで水が入っています。底の左がわの辺を床につけたまま、右がわを持ち上げて入れ物をかたむけていくと、図のように、水面が左のふちにとどいて、水がこぼれる直前になりました（正面から見た図）。このとき、右がわの辺のところの水の深さ（図の？）は何cmですか。`,
+      ans:y,unit:'cm',showFig:1,fig:tilt([[0,0],[Lc,0],[Lc,y],[0,H]],y,labs),hint:'水の体積は変わらない。正面から見た水の形は台形だね。',
+      ex:[`水の体積は　${Lc} × ${d} × ${D} ＝ ${V}㎤（かたむけても変わらない）`,`かたむけたとき、正面から見た水の形は、上底${H}cm・下底？cm・高さ${Lc}cmの<b>台形</b>（左の辺が${H}cm、右の辺が？cm）。おくゆきは${D}cmなので　(${H} ＋ ？) × ${Lc} ÷ 2 × ${D} ＝ ${V}`,`(${H} ＋ ？) ＝ ${V} ÷ ${D} × 2 ÷ ${Lc} ＝ ${2*d} なので　？ ＝ ${2*d} − ${H} ＝ ${y}cm（「深さの2倍 − 高さ」と覚えてもよい）`]};
+     const y2=g.i(0,y-1),out=(y-y2)*Lc/2*D;
+     return{q:`横${Lc}cm・高さ${H}cm・おくゆき${D}cmの直方体の入れ物に、深さ${d}cmまで水が入っています。底の左がわの辺を床につけたまま、右がわを持ち上げてかたむけると、図のように右がわの辺のところの水の深さが${y}cmになり、水がこぼれる直前になりました。さらにかたむけて、右がわの辺のところの水の深さを${y2}cmにしました。こぼれた水は何㎤ですか。`,
+      ans:out,unit:'㎤',showFig:1,fig:tilt([[0,0],[Lc,0],[Lc,y],[0,H]],y,labs),hint:'こぼれる直前からさらにかたむけると、左のふちはいつも水面。へった部分の形を考えよう。',
+      ex:[`さらにかたむけても、水面は左のふち（こぼれる所）を通ります。だから、へった水は、正面から見ると、右がわの辺の${y}cmと${y2}cmの差 ${y-y2}cmを底辺、横${Lc}cmを高さとする<b>三角形</b>の部分です。`,`三角形の面積は　${y-y2} × ${Lc} ÷ 2 ＝ ${(y-y2)*Lc/2}㎠`,`おくゆきをかけて　${(y-y2)*Lc/2} × ${D} ＝ ${out}㎤（はじめの水 ${V}㎤ から計算しなくても、へった部分だけで求められる）`]}}
+    let d,z,t=0;do{d=g.i(2,Math.floor(H/2)-1);z=2*d*Lc/H;t++}while(!Number.isInteger(z*2)&&t<100);if(!Number.isInteger(z*2)){d=H/4;z=Lc/2}
+    const V=Lc*d*D,al=Math.atan2(H,z);
+    const labs=[[[Lc/2,0],Lc+'cm',14,24],[[0,H/2],H+'cm',-12,6,'end'],[[z/2,0],'？cm',0,-10]];
+    return{q:`横${Lc}cm・高さ${H}cm・おくゆき${D}cmの直方体の入れ物に、深さ${d}cmまで水が入っています。底の左がわの辺を床につけたまま、右がわを持ち上げてかたむけて、水面が左のふちにとどいたとき、水は図のように、底面の一部だけにふれていました（正面から見た図）。底面のうち、水にふれている部分の横の長さ（図の？）は何cmですか。`,
+     ans:+fmt(z),unit:'cm',showFig:1,fig:(()=>{const co=Math.cos(Math.atan2(H,z)),si=Math.sin(Math.atan2(H,z));const rot=([u,v])=>[u*co-v*si,u*si+v*co];const box=[[0,0],[Lc,0],[Lc,H],[0,H]].map(rot),xs=box.map(p=>p[0]),ys=box.map(p=>p[1]),mnx=Math.min(...xs),mxx=Math.max(...xs),mny=Math.min(...ys),mxy=Math.max(...ys);
+      const s=Math.min(300/(mxx-mnx),200/(mxy-mny)),ox=(540-(mxx-mnx)*s)/2-mnx*s,oy=24+mxy*s,S=p=>{const q=rot(p);return[R1(ox+q[0]*s),R1(oy-q[1]*s)]},pp=a=>a.map(p=>S(p).join(',')).join(' ');
+      let o=`<polygon points="${pp([[0,0],[z,0],[0,H]])}" class="s1"/><polygon points="${pp([[0,0],[Lc,0],[Lc,H],[0,H]])}" class="br"/>`;for(const[p,tx,dx,dy,an]of labs){const q=S(p);o+=T(R1(q[0]+dx),R1(q[1]+dy),tx,'',an||'middle')}return svg(540,R1(oy-mny*s+40),o)})(),
+     hint:`深さ${d}cmは、高さ${H}cmの半分より少ない。水の形は台形？ 三角形？`,
+     ex:[`水の体積は　${Lc} × ${d} × ${D} ＝ ${V}㎤。深さ${d}cmは高さの半分（${H/2}cm）より少ないので、水面が左のふちにとどいたとき、水は右の辺までとどかず、正面から見た形は<b>直角三角形</b>になります。`,`三角形の、たての辺は${H}cm（左の辺全体）、横の辺が？cm。　${H} × ？ ÷ 2 × ${D} ＝ ${V}`,`？ ＝ ${V} ÷ ${D} × 2 ÷ ${H} ＝ ${fmt(z)}cm`]}}
+   /* しきりのある水そう */
+   let a1,a2,D,p,H,Q,t=0;do{a1=g.p([20,30,40,50]);a2=g.p([20,30,40,50]);D=g.p([10,20,25,30]);p=g.p([10,12,15,20]);H=p+g.p([10,15,20]);Q=g.p([400,500,600,800,1000,1200,1500,2000]);t++}while((a1*D*p%Q||a2*D*p%Q)&&t<300);
+   const t1=a1*D*p/Q,t2=t1+a2*D*p/Q,k=g.i(0,2);
+   const fig=(()=>{const s=Math.min(320/(a1+a2),190/H),x0=R1((540-(a1+a2)*s)/2),y0=30,W=R1((a1+a2)*s),Hh=R1(H*s),px=R1(x0+a1*s),ph=R1(p*s);
+    return svg(540,R1(y0+Hh+40),`<rect x="${x0}" y="${y0}" width="${W}" height="${Hh}" class="br"/><line x1="${px}" y1="${R1(y0+Hh)}" x2="${px}" y2="${R1(y0+Hh-ph)}" class="ln"/><path d="M${R1(x0+a1*s/2)} 4V${y0+18}" class="hg"/>`
+     +T(R1(x0+a1*s/2),R1(y0+Hh+24),'A '+a1+'cm')+T(R1(px+a2*s/2),R1(y0+Hh+24),'B '+a2+'cm')+T(R1(px+6),R1(y0+Hh-ph/2+6),p+'cm','','start')+T(R1(x0-10),R1(y0+Hh/2+6),H+'cm','','end')+T(R1(x0+a1*s/2+10),20,'水','','start'))})();
+   const intro=`図のように、おくゆき${D}cm・高さ${H}cmの水そうが、高さ${p}cmのしきりで、横${a1}cmのAと横${a2}cmのBに分けられています。Aの上から、毎分${Q}㎤の水を入れます（しきりのあつさは考えません）。`;
+   if(k===0){let tm;do{tm=g.i(Math.floor(t1)+1,Math.ceil(t2)-1)}while(false);if(!(tm>t1&&tm<t2))return this.gen(4,g);const dep=+fmt((Q*tm-a1*D*p)/(a2*D));if(dec(dep)>2)return this.gen(4,g);
+    return{q:intro+`水を入れ始めてから${tm}分後に、Bの水の深さは何cmになっていますか。`,ans:dep,unit:'cm',showFig:1,fig,hint:'Aがしきりの高さまでいっぱいになってから、Bに水が流れこむよ。',
+     ex:[`まずAだけに水がたまります。Aがしきりの高さ${p}cmになるのは　${a1} × ${D} × ${p} ÷ ${Q} ＝ ${fmt(t1)}分後`,`そのあとはBに流れこみます（Aの深さは${p}cmのまま）。${tm}分後までにBに入った水は　${Q} × (${tm} − ${fmt(t1)}) ＝ ${fmt(Q*(tm-t1))}㎤`,`Bの底面積は ${a2} × ${D} ＝ ${a2*D}㎠ なので　${fmt(Q*(tm-t1))} ÷ ${a2*D} ＝ ${dep}cm`]}}
+   if(k===1){const h=g.i(p+1,H),tm=+fmt((a1+a2)*D*h/Q);if(dec(tm)>0)return this.gen(4,g);
+    return{q:intro+`水そう全体の水の深さが${h}cmになるのは、水を入れ始めてから何分後ですか。`,ans:tm,unit:'分後',showFig:1,fig,hint:'しきりより上まで水が来たら、入っている水の量はどうなっている？',
+     ex:[`深さ${h}cmはしきり（${p}cm）より高いので、そのときはAもBも水でうまって、水そう全体に<b>深さ${h}cmの水</b>が入っています。`,`その水の量は　(${a1} ＋ ${a2}) × ${D} × ${h} ＝ ${(a1+a2)*D*h}㎤。入れる順番（Aが先、Bがあと）は、合計の量には関係ありません。`,`${(a1+a2)*D*h} ÷ ${Q} ＝ ${tm}分後`]}}
+   return{q:intro+`Aの水の深さが${p}cmになってから、Bの水の深さが${p}cmになるまでの間、Aの水の深さは変わりません。この間は何分ですか。`,ans:+fmt(t2-t1),unit:'分',showFig:1,fig,hint:'この間に入った水は、全部Bにたまっていくね。',
+    ex:[`Aがしきりの高さまでいっぱいになると、あふれた水は全部Bに流れこみます。だからこの間、Aの深さは${p}cmのまま。`,`この間にBにたまる水は、Bをしきりの高さまでうめる量で　${a2} × ${D} × ${p} ＝ ${a2*D*p}㎤`,`${a2*D*p} ÷ ${Q} ＝ ${fmt(t2-t1)}分`]}}
   if(l===1){const a=g.p([20,25,30,40,50,60]),b=g.p([10,15,20,25,30]),c=g.p([20,25,30,40]),d=g.i(5,c-3),x=+fmt(a*b*d/1000),labs=[[a/2,0,0,a+'cm','middle',0,26],[0,c/2,0,c+'cm','end',-10,6],[a,c,b/2,b+'cm','start',10,4]];
    if(g.r()<.55)return{q:`内のりが たて${b}cm、横${a}cm、深さ${c}cmの水そうに、水を${x}L入れました。水の深さは何cmになりますか。`,
     ...choose(g,`${x} × 1000 ÷ (${b} × ${a})`,[`${x} ÷ (${b} × ${a})`,`${x} × 1000 ÷ (${b} + ${a})`,`${x} × 1000 ÷ (${b} × ${a} × ${c})`]),ans:d,unit:'cm',
@@ -448,9 +509,26 @@ SK.push(
   const n=g.i(4,5);let ds;do{ds=g.sh([1,2,3,4,5,6,7,8,9]).slice(0,n).sort((a,b)=>a-b)}while(!ds.some(d=>d%2===0));const e=ds.filter(d=>d%2===0).length;
   return{q:`${ds.join('、')}の${n}まいのカードがあります。このうち3まいをならべて3けたの整数をつくるとき、偶数は何こできますか。`,...choose(g,`${e} × ${n-1} × ${n-2}`,[`${n} × ${n-1} × ${n-2} ÷ 2`,`${n} × ${n-1} × ${n-2}`,`${e} × ${n} × ${n}`]),ans:e*(n-1)*(n-2),unit:'こ',fig:cardFig(ds),hint:'偶数かどうかは、どの位で決まる？ その位から決めよう。',
    ex:[`偶数かどうかは<b>一の位</b>で決まるので、一の位から決めます。一の位は偶数のカード（${ds.filter(d=>d%2===0).join('、')}）の${e}通り。`,`百の位はのこりの${n-1}通り、十の位はさらにのこりの${n-2}通り。`,`${e} × ${n-1} × ${n-2} ＝ ${e*(n-1)*(n-2)}こ`]}}},
-{id:'t4',u:'data',g:'J',short:'入試場合',name:'入試の場合の数（道順・硬貨・ぬり分け）',pre:['t3'],motto:'書きこんで数える・場合分けして数える',
+{id:'t4',max:4,u:'data',g:'J',short:'入試場合',name:'入試の場合の数（道順・硬貨・ぬり分け）',pre:['t3'],motto:'書きこんで数える・場合分けして数える',
  lib:['<b>最短の道順</b>：A からの行き方の数を、交差点ごとに書きこみます。それぞれの交差点は「左から来る数 ＋ 下から来る数」。通れない所は0にします。','Pを通る道順は、（AからPまで）×（PからBまで）。それぞれの行き方に、それぞれの行き方がつながるのでかけ算です。','<b>硬貨の出し方</b>：大きい硬貨から、何まい使うかを決めて表にします。','<b>ぬり分け</b>：となり合う所の多い所から先にぬります。同じ色を使ってよいかどうかで場合分けします。'],
  gen(l,g){
+  if(l===4){/* ★4 0をふくむカードと3の倍数・となり合う ならび方・□番目の数 */const t=g.p(['mul3','adj','rank']),fa=n=>n<=1?1:n*fa(n-1);
+   if(t==='mul3'){let ds,sets;do{ds=[0,...g.sh([1,2,3,4,5,6,7,8,9]).slice(0,4)].sort((a,b)=>a-b);sets=[];for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)for(let k=j+1;k<5;k++){const s=[ds[i],ds[j],ds[k]];if((s[0]+s[1]+s[2])%3===0)sets.push(s)}}while(sets.length<2||!sets.some(s=>s[0]===0)||!sets.some(s=>s[0]!==0));
+    const w0=sets.filter(s=>s[0]===0),w1=sets.filter(s=>s[0]!==0),ans=w0.length*4+w1.length*6,J=s=>`{${s.join(',')}}`;
+    return{q:`${ds.join('、')}の5まいのカードから3まいをえらんでならべ、3けたの整数をつくります。3の倍数は何こできますか。`,ans,unit:'こ',fig:cardFig(ds),hint:'3の倍数は、各位の数の和が3の倍数。まず、和が3の倍数になる3まいの組をさがそう。',
+     ex:[`3の倍数は、<b>各位の数の和が3の倍数</b>になる数です。和が3の倍数になる3まいの組は　${sets.map(J).join('、')}`,`0をふくまない組（${w1.map(J).join('、')}）は、ならべ方が 3 × 2 × 1 ＝ 6こずつ → ${w1.length} × 6 ＝ ${w1.length*6}こ`,`0をふくむ組（${w0.map(J).join('、')}）は、百の位に0を使えないので 2 × 2 × 1 ＝ 4こずつ → ${w0.length} × 4 ＝ ${w0.length*4}こ`,`合わせて ${w1.length*6} ＋ ${w0.length*4} ＝ ${ans}こ`]}}
+   if(t==='adj'){const n=g.i(4,6),ty=g.p(['next','not','ends','three']),nm=NAMES.slice(0,n),all=fa(n);let q,ans,ex;
+    if(ty==='next'){ans=2*fa(n-1);q='AとBがとなり合うならび方';ex=[`AとBを<b>ひもでつないで1人</b>とみると、${n-1}人のならび方で　${[...Array(n-1)].map((_,i)=>n-1-i).join(' × ')} ＝ ${fa(n-1)}通り`,`それぞれについて、ひもの中が「AB」と「BA」の2通りあります。`,`${fa(n-1)} × 2 ＝ ${ans}通り`]}
+    else if(ty==='not'){ans=all-2*fa(n-1);q='AとBがとなり合わないならび方';ex=[`全部のならび方は　${[...Array(n)].map((_,i)=>n-i).join(' × ')} ＝ ${all}通り`,`AとBがとなり合うならび方は、AとBを1人とみて ${fa(n-1)}通り、AB・BAの2通りで　${fa(n-1)} × 2 ＝ ${2*fa(n-1)}通り`,`となり合わないのは、全部からひいて　${all} − ${2*fa(n-1)} ＝ ${ans}通り`]}
+    else if(ty==='ends'){ans=2*fa(n-2);q='AとBが両はしにくるならび方';ex=[`両はしは、左がA・右がB か、左がB・右がA の2通り。`,`まん中の${n-2}人のならび方は　${n-2>1?[...Array(n-2)].map((_,i)=>n-2-i).join(' × ')+' ＝ ':''}${fa(n-2)}通り`,`${fa(n-2)} × 2 ＝ ${ans}通り`]}
+    else{ans=6*fa(n-2);q='A・B・Cの3人が続けてならぶならび方';ex=[`A・B・Cの3人を<b>1つのかたまり</b>とみると、${n-2}つのならび方で ${fa(n-2)}通り`,`かたまりの中の3人のならび方は　3 × 2 × 1 ＝ 6通り`,`${fa(n-2)} × 6 ＝ ${ans}通り`]}
+    return{q:`${nm.join('、')}の${n}人が、横1列にならびます。${q}は何通りありますか。`,ans,unit:'通り',hint:ty==='not'?'となり合うほうが数えやすい。全体からひこう。':'くっついている人たちを、ひとまとまりにして考えよう。',ex}}
+   const ds=[0,...g.sh([1,2,3,4,5,6,7,8,9]).slice(0,4)].sort((a,b)=>a-b),big=g.r()<.4,N=g.i(5,44),cmp=(a,b)=>big?b-a:a-b;
+   const nums=[];for(const h of ds)for(const u of ds)for(const o of ds)if(h&&h!==u&&h!==o&&u!==o)nums.push(h*100+u*10+o);nums.sort(cmp);const ans=nums[N-1];
+   const H=ds.filter(x=>x).sort(cmp),idx=N-1,hb=Math.floor(idx/12),r1=idx%12,h=H[hb],rest=ds.filter(x=>x!==h).sort(cmp),tn=rest[Math.floor(r1/3)],r2=r1%3,rest2=rest.filter(x=>x!==tn);
+   const w=big?'大きい':'小さい';
+   return{q:`${ds.join('、')}の5まいのカードから3まいをえらんでならべ、3けたの整数をつくります。できる整数を${w}ほうから順にならべたとき、${N}番目の数は何ですか。`,ans,unit:'',fig:cardFig(ds),hint:'百の位を1つ決めると、何こずつできるかな？',
+    ex:[`百の位を決めると、十の位はのこり4まい、一の位はのこり3まいから選ぶので、百の位が同じ数は 4 × 3 ＝ <b>12こずつ</b>。（百の位に0は使えません）`,`${w}ほうから、百の位が ${H.join('、')} の順に12こずつ。${N}番目は ${12*hb+1}〜${12*hb+12}番目の組で、百の位が <b>${h}</b> の数の中の ${r1+1}番目。`,`百の位が${h}のとき、十の位は ${rest.join('、')} の順に3こずつなので、${r1+1}番目は十の位が <b>${tn}</b> の数の中の ${r2+1}番目。一の位は ${rest2.join('、')} の順。`,`答えは ${ans}`]}}
   if(l===1){let m,n;do{m=g.i(2,5);n=g.i(2,4)}while(m+n<5);const c=pathDP(m,n),toP=g.r()<.5;let p=[m,n];if(toP)do{p=[g.i(1,m),g.i(1,n)]}while(p[0]+p[1]<3||(p[0]===m&&p[1]===n));
    const ans=c[p[0]][p[1]],to=toP?'P':'B';
    return{q:`下の図のような道があります。Aから${to}まで、遠回りしないで（右か上にだけ進んで）行く道順は何通りありますか。`,ans,unit:'通り',fig:gridFig(m,n,toP?{p}:{}),showFig:1,hint:'交差点ごとに、そこまでの行き方の数を書きこんでいこう。',

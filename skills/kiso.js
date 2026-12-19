@@ -498,7 +498,7 @@ SK.push(
    ex:['上と 下の 面は たて・横が ともに '+a+'cmの 正方形、前・うしろ・右・左の 4つの 面は '+a+'cmと '+c+'cmの 長方形です。',sq?'正方形の 面は 上と 下の 2つ。':'長方形の 面は まわりの 4つ。']}}},
 
 /* ================= 動く点とグラフ ================= */
-{id:'j1',u:'ugoki',g:'J',short:'動く点',name:'動く点と 面積の 変化（グラフ）',pre:['ar2','u2'],motto:'点Pが どの 辺に いるかで 場合分け。底辺と 高さの どちらが かわる？',
+{id:'j1',max:4,u:'ugoki',g:'J',short:'動く点',name:'動く点と 面積の 変化（グラフ）',pre:['ar2','u2'],motto:'点Pが どの 辺に いるかで 場合分け。底辺と 高さの どちらが かわる？',
  lib:['点Pが 辺の 上を 動く 問題では、まず「Pが どの 辺の 上に いるか」で 時間を 区切ります。辺の 長さ ÷ 速さ で、その 辺を 動く 時間が 分かります。','三角形の 面積 ＝ 底辺 × 高さ ÷ 2。Pが 動くと <b>底辺か 高さの どちらかが 一定の 割合で かわる</b>ので、面積も 一定の 割合で ふえたり へったりします（グラフは まっすぐな 線）。','Pが 動いても 底辺と 高さが かわらない 辺では、面積は 一定（グラフは 横に まっすぐ）。','「面積が ○㎠に なるのは 何秒後と 何秒後」は、ふえる とちゅうと へる とちゅうの 2回 あります。それぞれ 高さ（底辺）を 求めてから 時間に なおします。'],
  gen(l,g){
   /* 場面：rect（長方形ABCD：Aが 左上、Bが 左下、Cが 右下、Dが 右上）、tri（直角三角形ABC：Bが 直角） */
@@ -529,6 +529,24 @@ SK.push(
   const desc=(sc,v)=>{const R=sc.route.split(''),nm=sc.kind==='rect'?'長方形ABCD':'直角三角形ABC（角Bが 直角）';
    return`図のような ${nm}が あります。点Pは ${R[0]}を 出発して、辺の 上を ${R.join('→')}の じゅんに 毎秒 ${v}cmの 速さで 動き、${R[R.length-1]}で 止まります。`};
   const pickDims=v=>{let w,h;do{w=v*g.i(2,6);h=v*g.i(2,5)}while(w===h||w>18||h>15);return[w,h]};
+  if(l===4){/* ★4：グラフの 折れ目から 辺の 長さを 読み、とちゅうの 面積・時間・速さを 求める */
+   let k=g.i(0,2);const id=g.p(['S1','S4']),sc=SC[id],v=k===2?g.i(2,3):g.i(1,3),[w,h]=pickDims(v),sg=sc.segs(w,h),R=sg[0],M=sg[1],t1=R/v,t2=(R+M)/v,t3=(2*R+M)/v,Sm=M*R/2,Rt=sc.route.split('');
+   const s1=Rt[0]+Rt[1],s2=Rt[1]+Rt[2],s3=Rt[2]+Rt[3],bn=id==='S1'?'AD':'AB';
+   const ny=[3,4,5,6,8].filter(n=>(2*R)%n===0&&(2*R/n)%v===0&&2*R/n<R);if(k===1&&!ny.length)k=0;
+   const gf=grf({xm:t3*1.15,ym:Sm*1.3,xl:'時間（秒）',yl:'面積（㎠）',xt:[[t1,t1],[t2,t2],[t3,t3]],yt:k===2?[[Sm,fmt(Sm)]]:[],gd:[[t1,Sm],[t2,Sm]],ls:[[[0,0],[t1,Sm],[t2,Sm],[t3,0]]]});
+   const fig=shapeFig(sc,w,h,R*.35).replace(`>${h}cm<`,'>？cm<').replace(`>${w}cm<`,'>？cm<')+gf;
+   const gtxt=`グラフは、点Pが 出発してからの 時間と 三角形${sc.tri}の 面積の 関係を 表しています。`;
+   const e0=`グラフの 折れ目から、Pは ${t1}秒で ${Rt[1]}、${t2}秒で ${Rt[2]}、${t3}秒で ${Rt[3]}に 着きます。${s1} ＝ ${v} × ${t1} = ${R}cm、${s2} ＝ ${v} × (${t2} − ${t1}) = ${M}cm。`;
+   if(k===0){const x=g.i(t2+1,t3-1),ht=v*(t3-x),S=M*ht/2;
+    return{q:desc(sc,v)+gtxt+`出発してから ${x}秒後の 三角形${sc.tri}の 面積は 何㎠ですか。`,ans:S,unit:'㎠',fig,showFig:1,hint:'まず グラフの 折れ目の 時間から、辺の 長さを 求めよう。',
+     ex:[e0,`${x}秒後、Pは 辺${s3}の 上に いて、${Rt[3]}まで あと ${v} × (${t3} − ${x}) = ${ht}cm。`,`三角形${sc.tri}は 底辺${bn} ＝ ${M}cm、高さ ${ht}cm なので　${M} × ${ht} ÷ 2 = ${fmt(S)}（㎠）`]}}
+   if(k===1){const n=g.p(ny),y=2*R/n,ta=y/v,tb=(2*R+M-y)/v,S=M*R/n;
+    return{q:desc(sc,v)+gtxt+`三角形${sc.tri}の 面積が 長方形ABCDの 面積の 1/${n}に なるのは、出発してから 何秒後と 何秒後ですか。（早い じゅんに 答えましょう）`,fields:[{u:'秒後',a:ta},{u:'秒後',a:tb}],fig,showFig:1,hint:'辺の 長さを 求めてから、面積が 1/'+n+'に なるときの 高さを 考えよう。',
+     ex:[e0+`長方形の 面積は ${M} × ${R} = ${M*R}㎠で、その 1/${n}は ${fmt(S)}㎠。`,`底辺${bn}は ${M}cmなので、高さが ${fmt(S)} × 2 ÷ ${M} = ${y}cmの とき。`,
+      `1回目：辺${s1}の 上で ${Rt[0]}から ${y}cm → ${y} ÷ ${v} = ${ta}秒後。2回目：辺${s3}の 上で ${Rt[3]}まで あと ${y}cm → (${2*R+M} − ${y}) ÷ ${v} = ${tb}秒後`]}}
+   return{q:`図のような 長方形ABCDが あります。点Pは ${Rt[0]}を 出発して、辺の 上を ${Rt.join('→')}の じゅんに 一定の 速さで 動き、${Rt[3]}で 止まります。`+gtxt+'点Pの 速さは 毎秒 何cmですか。',ans:v,unit:'cm',fig,showFig:1,hint:'速さを □cmと して、辺の 長さを □で 表そう。',
+    ex:[`速さを 毎秒 □cmと すると、${s1} ＝ □ × ${t1}、${s2} ＝ □ × ${t2-t1}（グラフの 折れ目の 時間から）。`,`面積が いちばん 大きい とき（${t1}秒〜${t2}秒）は、底辺${bn}（${s2}と 同じ 長さ）、高さ ${s1} なので　(□ × ${t2-t1}) × (□ × ${t1}) ÷ 2 = ${fmt(Sm)}`,
+     `□ × □ × ${t1*(t2-t1)} = ${fmt(Sm)} × 2 = ${2*Sm}、□ × □ = ${2*Sm} ÷ ${t1*(t2-t1)} = ${v*v} なので □ ＝ ${v}。毎秒 ${v}cm`]}}
   if(l===1){const id=g.p(['S1','S4','S2','S3','S6']),sc=SC[id],v=g.i(1,3),[w,h]=pickDims(v),sg=sc.segs(w,h),cum=[0];sg.forEach(x=>cum.push(cum[cum.length-1]+x));
    const Tt=cum[cum.length-1]/v;let t,i;do{t=g.i(1,Tt-1);i=cum.findIndex((c,j)=>j>0&&v*t<c)-1}while(cum.includes(v*t)||i<0);
    const [X,Y]=sc.sg(i,w,h,v,t),S=X[2]*Y[2]/2,R=sc.route.split(''),Xt=par(X[1]),Yt=par(Y[1]);
@@ -563,7 +581,7 @@ SK.push(
    ...choose(g,`${fmt(S)} × 2 ÷ (${v} × ${t1})`,[`${fmt(S)} ÷ (${v} × ${t1})`,`${fmt(S)} × 2 ÷ ${t1}`,`${v} × ${t2}`]),ans:h,unit:'cm',fig,showFig:1,hint:'面積が いちばん 大きく なったとき、Pは どこ？',
    ex:[`${t1}秒後に 面積が 止まるので、そのとき Pは Cに 着いた。BC ＝ ${v} × ${t1} = ${w}cm。`,`そのときの 三角形ABPは 底辺AB、高さBC。AB × ${w} ÷ 2 = ${fmt(S)}`,`AB ＝ ${fmt(S)} × 2 ÷ ${w} = ${h}（cm）`]}}},
 
-{id:'j2',u:'ugoki',g:'J',short:'グラフ読み',name:'グラフの 読み取り（とちゅうで 速さが かわる・水そう）',pre:['u2'],motto:'グラフの 折れ目で 区切って、区間ごとに 速さ ＝ 道のり ÷ 時間',
+{id:'j2',max:4,u:'ugoki',g:'J',short:'グラフ読み',name:'グラフの 読み取り（とちゅうで 速さが かわる・水そう）',pre:['u2'],motto:'グラフの 折れ目で 区切って、区間ごとに 速さ ＝ 道のり ÷ 時間',
  lib:['道のりの グラフで、線の かたむきが 急なほど 速い。<b>折れ目</b>は 速さが かわった ところ、横に まっすぐな ところは 止まっている（休けい・修理）ところです。','区間ごとに「速さ ＝ その区間の 道のり ÷ その区間の 時間」。グラフの 目もりの 数を ひき算して 区間の 長さを 求めます。','2人が 向かい合って 進むと、1分に「速さの 和」ずつ 近づきます。出会う 時間 ＝ のこりの 道のり ÷ 速さの 和。','水そうの グラフ：深さの ふえ方が かわるのは、入れる 水の 量が かわったときか、水の 入る ところの 底面積が かわった（おもり・しきりの 上に 出た）とき。<b>入る 水の 体積 ＝ 底面積 × ふえた 深さ</b>。'],
  gen(l,g){const nm=g.p(NAMES);
   const tank=()=>{let B,H,hb,q,dT,bb,t1;for(let tr=0;tr<200;tr++){B=g.p([400,500,600,800,1000,1200]);H=g.i(20,40);hb=g.i(6,H-8);q=g.p([200,250,300,400,500,600,800,1000,1200,1500]);dT=B*(H-hb)/q;
@@ -572,6 +590,28 @@ SK.push(
   const tankQ=o=>`底面積が ${o.B}㎠の 直方体の 水そうの 底に、高さ ${o.hb}cmの 直方体の おもりが おいて あります。この 水そうに 一定の 割合で 水を 入れたところ、水を 入れ始めてからの 時間と 水の 深さの 関係は グラフのように なりました。`;
   const tankFig=o=>grf({xm:(o.t1+o.dT)*1.15,ym:o.H*1.2,xl:'時間（分）',yl:'深さ（cm）',xt:[[o.t1,o.t1],[o.t1+o.dT,o.t1+o.dT]],yt:[[o.hb,o.hb],[o.H,o.H]],gd:[[o.t1,o.hb],[o.t1+o.dT,o.H]],ls:[[[0,0],[o.t1,o.hb],[o.t1+o.dT,o.H]]]});
   const punc=()=>{const a=g.p([180,200,240,250,300]),x1=g.i(4,15),r=g.i(5,15),b=g.p([50,60,75,80]),w=g.i(5,20);return{a,x1,r,b,w,x:a*x1,D:a*x1+b*w,tot:x1+r+w}};
+  if(l===4){/* ★4：2本の グラフから 速さを 読み、出会う（追いつく）時こくを 求める */
+   const B2=g.p(NAMES.filter(x=>x!==nm)),askX=g.r()<.4;let opp=g.r()<.55,o=null;
+   for(let tr=0;tr<4000&&!o;tr++){const a1=g.p([50,60,70,80]),t1=g.i(4,12),r=g.i(3,10),a2=g.p([40,50,60,70,80,90,100]),d1=a1*t1,t2=t1+r,D=d1+a2*g.i(4,15),t3=t2+(D-d1)/a2,b=opp?g.p([50,60,70,75,80,90,100]):g.p([150,180,200,240,250,300]);
+    if(D%b)continue;const dur=D/b,k=opp?g.i(1,t2):g.i(2,t2+2),kE=k+dur;if(!opp&&kE>=t3)continue;
+    const P=[[0,0],[t1,d1],[t2,d1],[t3,D]],sB=opp?-b:b,xB=t=>opp?D-b*(t-k):b*(t-k);let hit=null;
+    for(let i=0;i<3&&!hit;i++){const ts=Math.max(P[i][0],k),te=Math.min(P[i+1][0],kE);if(ts>=te)continue;const sA=(P[i+1][1]-P[i][1])/(P[i+1][0]-P[i][0]),xA=t=>P[i][1]+sA*(t-P[i][0]),f0=xB(ts)-xA(ts);
+     if(Math.abs(f0)<1e-9){hit={bad:1};break}const T=ts-f0/(sB-sA);if(T>ts&&T<te)hit={i,ts,T,sA,xa:xA(ts),xb:xB(ts),X:xA(T)}}
+    if(!hit||hit.bad||hit.i<1||!Number.isInteger(hit.T)||!Number.isInteger(hit.X))continue;
+    const xm=Math.max(t3,kE)*1.1,xs=[t1,t2,t3,k,kE].sort((p,q)=>p-q);let okS=true;for(let j=1;j<xs.length;j++)if(xs[j]-xs[j-1]<Math.max(2,xm*.07))okS=false;if(!okS)continue;
+    o={a1,t1,r,a2,d1,t2,D,t3,b,dur,k,kE,P,hit,xm}}
+   if(!o){opp=true;o={a1:60,t1:10,r:5,a2:50,d1:600,t2:15,D:1200,t3:27,b:60,dur:20,k:3,kE:23,P:[[0,0],[10,600],[15,600],[27,1200]],hit:{i:1,ts:10,T:13,sA:0,xa:600,xb:780,X:600},xm:29.7}}
+   const{a1,t1,a2,d1,t2,D,t3,b,dur,k,kE,P,hit,xm}=o,{ts,T,sA,xa,xb,X}=hit,gap=Math.abs(xb-xa),m=T-ts,cl=gap/m;
+   const fig=grf({xm,ym:D*1.15,xl:'時間（分）',yl:'家からの 道のり（m）',xt:[[t1,t1],[t2,t2],[t3,t3],[k,k],[kE,kE]],yt:[[d1,d1],[D,D]],gd:[[t1,d1],[t2,d1],[t3,D],[kE,opp?0:D]],
+    ls:[P,opp?[[k,D],[kE,0]]:[[k,0],[kE,D]]],tx:[[t1/2,d1/2,nm,-30],[(k+kE)/2,D/2,B2,30]]});
+   const head=opp?`${nm}さんは 家から ${D}m はなれた 駅へ 向かって 歩き、とちゅうで 休けいを しました。${B2}さんは、${nm}さんが 家を 出てから ${k}分後に 駅を 出て、同じ 道を 家へ 向かって 一定の 速さで 歩きました。`
+    :`${nm}さんは 家から ${D}m はなれた 図書館へ 向かって 歩き、とちゅうで 休けいを しました。${B2}さんは、${nm}さんが 家を 出てから ${k}分後に 家を 出て、自転車で 同じ 道を 一定の 速さで 図書館へ 向かいました。`;
+   const ask=opp?`2人が 出会うのは、${askX?'家から 何mの ところ':`${nm}さんが 家を 出てから 何分後`}ですか。`:`${B2}さんが ${nm}さんに 追いつくのは、${askX?'家から 何mの ところ':`${nm}さんが 家を 出てから 何分後`}ですか。`;
+   const close=sA===0?`${nm}さんは 休けい中なので、${B2}さんだけが 1分に ${b}m ずつ 近づきます。`:opp?`向かい合って 進むので、1分に ${a2} + ${b} = ${a2+b}m ずつ 近づきます。`:`同じ 向きに 進むので、1分に ${b} − ${a2} = ${b-a2}m ずつ ちぢまります。`;
+   return{q:head+`グラフは、${nm}さんが 家を 出てからの 時間と、2人の 家からの 道のりの 関係を 表しています。`+ask,ans:askX?X:T,unit:askX?'m':'分後',fig,showFig:1,hint:'まず グラフから 2人の 速さを 読もう。',
+    ex:[`グラフから 速さを 読みます。${nm}さん：はじめ ${t1}分で ${d1}m → 分速 ${a1}m、休けいの あと ${t3-t2}分で ${D-d1}m → 分速 ${a2}m。${B2}さん：${dur}分で ${D}m → 分速 ${b}m。`,
+     `${ts}分の とき、${nm}さんは 家から ${xa}m、${B2}さんは 家から ${xb}m の ところに いて、間は ${gap}m。`,
+     close+`${gap} ÷ ${cl} = ${m}分`,`${ts} + ${m} = ${T}分後`+(askX?`。家から ${X}m の ところ`:'')]}}
   if(l===1){
    if(g.r()<.6){let a1,a2,t1,t2,d1,d2;do{a1=g.p([50,60,70,80]);a2=g.p([100,120,150,200,240,40]);t1=g.i(3,12);t2=t1+g.i(3,10);d1=a1*t1;d2=d1+a2*(t2-t1)}while((d2-d1)/d2<.18||d1/d2<.18);
     const dest=g.p(['駅','図書館','公園','おばあさんの 家']),first=g.r()<.5;
