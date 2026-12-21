@@ -256,7 +256,7 @@ u.kmark,.psg u,.qt u{text-decoration:underline;text-decoration-thickness:3px;tex
 </head>
 <body>
 <header>
-  <div class="top"><span id="hm"></span><h1>まなびの土台づくり</h1><div class="hr"><span class="who save" id="saveSt">読みこみ中…</span><span class="ver">ver 2.6.0（2026/12/21）</span></div></div>
+  <div class="top"><span id="hm"></span><h1>まなびの土台づくり</h1><div class="hr"><span class="who save" id="saveSt">読みこみ中…</span><span class="ver">ver 2.7.0（2026/12/21）</span></div></div>
   <nav id="nav">
     <a href="#home">きょう</a><a href="#practice">練習</a><a href="#suken">テスト</a><a href="#goal">目標</a><a href="#map">お花畑</a><a href="#stickers">シール帳</a><a href="#library">しくみ辞典</a><a href="#notes">まちがいノート</a><a href="#settings">せってい</a><a href="#parent">おうちの人</a>
   </nav>
@@ -265,31 +265,32 @@ u.kmark,.psg u,.qt u{text-decoration:underline;text-decoration-thickness:3px;tex
 <main id="app"><p>読みこみ中…</p><noscript><section class="card"><h2>JavaScript がオフになっています</h2><p>iPad の「設定」→「アプリ」→「Safari」→「詳細」で「JavaScript」をオンにしてから、もう一度開いてください。</p></section></noscript></main>
 <dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
 
-<script src="core.js?v=mxxe4r56"></script>
-<script src="skills/keisan.js?v=mxxe4r56"></script>
-<script src="skills/zukei.js?v=mxxe4r56"></script>
-<script src="skills/rittai-data.js?v=mxxe4r56"></script>
-<script src="skills/hirei.js?v=mxxe4r56"></script>
-<script src="skills/hayasa-kisoku.js?v=mxxe4r56"></script>
-<script src="skills/tokushu.js?v=mxxe4r56"></script>
-<script src="skills/kiso.js?v=mxxe4r56"></script>
-<script src="skills/kanji12.js?v=mxxe4r56"></script>
-<script src="skills/kanji34.js?v=mxxe4r56"></script>
-<script src="skills/kanji56.js?v=mxxe4r56"></script>
-<script src="skills/kotoba.js?v=mxxe4r56"></script>
-<script src="skills/bunpo.js?v=mxxe4r56"></script>
-<script src="skills/setsumei.js?v=mxxe4r56"></script>
-<script src="skills/monogatari.js?v=mxxe4r56"></script>
-<script src="skills/oyo.js?v=mxxe4r56"></script>
-<script src="skills/taimon-zukei.js?v=mxxe4r56"></script>
-<script src="skills/taimon-bunsho.js?v=mxxe4r56"></script>
-<script src="skills/taimon-hayasa.js?v=mxxe4r56"></script>
-<script src="skills/taimon-rittai.js?v=mxxe4r56"></script>
-<script src="skills/shiryo.js?v=mxxe4r56"></script>
-<script src="skills/joho.js?v=mxxe4r56"></script>
-<script src="skills/zatsugaku.js?v=mxxe4r56"></script>
-<script src="skills/choubun-setsumei.js?v=mxxe4r56"></script>
-<script src="skills/choubun-monogatari.js?v=mxxe4r56"></script>
+<script src="core.js?v=mxxe9xo3"></script>
+<script src="skills/keisan.js?v=mxxe9xo3"></script>
+<script src="skills/zukei.js?v=mxxe9xo3"></script>
+<script src="skills/rittai-data.js?v=mxxe9xo3"></script>
+<script src="skills/hirei.js?v=mxxe9xo3"></script>
+<script src="skills/hayasa-kisoku.js?v=mxxe9xo3"></script>
+<script src="skills/tokushu.js?v=mxxe9xo3"></script>
+<script src="skills/kiso.js?v=mxxe9xo3"></script>
+<script src="skills/kanji12.js?v=mxxe9xo3"></script>
+<script src="skills/kanji34.js?v=mxxe9xo3"></script>
+<script src="skills/kanji56.js?v=mxxe9xo3"></script>
+<script src="skills/kotoba.js?v=mxxe9xo3"></script>
+<script src="skills/bunpo.js?v=mxxe9xo3"></script>
+<script src="skills/setsumei.js?v=mxxe9xo3"></script>
+<script src="skills/monogatari.js?v=mxxe9xo3"></script>
+<script src="skills/oyo.js?v=mxxe9xo3"></script>
+<script src="skills/taimon-zukei.js?v=mxxe9xo3"></script>
+<script src="skills/taimon-bunsho.js?v=mxxe9xo3"></script>
+<script src="skills/taimon-hayasa.js?v=mxxe9xo3"></script>
+<script src="skills/taimon-rittai.js?v=mxxe9xo3"></script>
+<script src="skills/shiryo.js?v=mxxe9xo3"></script>
+<script src="skills/joho.js?v=mxxe9xo3"></script>
+<script src="skills/zatsugaku.js?v=mxxe9xo3"></script>
+<script src="skills/anime.js?v=mxxe9xo3"></script>
+<script src="skills/choubun-setsumei.js?v=mxxe9xo3"></script>
+<script src="skills/choubun-monogatari.js?v=mxxe9xo3"></script>
 <script>
 (function(){'use strict';
 SK.forEach(k=>{SKM[k.id]=k});
@@ -1230,7 +1231,7 @@ function route(){saveSes();const h=(location.hash||'#home').slice(1);const v=VIE
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!=='parent')parentOK=false;if(h!=='practice'&&ses&&ses.mode==='pr')ses=null;route()});
 
 /* ===== 新しい版があるか確かめる（ホーム画面のアプリは古いページを持ち続けるため） ===== */
-const BID='mxxe4r56';let updShown=false;
+const BID='mxxe9xo3';let updShown=false;
 function goNew(b){try{location.replace(location.pathname+'?u='+encodeURIComponent(b)+location.hash)}catch(e){location.reload()}}
 function checkUpdate(manual){if(BID.indexOf('__')===0||!window.fetch){if(manual)alert('この画面では確かめられません。');return}
   fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
