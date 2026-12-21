@@ -94,6 +94,10 @@ span.kaki.ans{font:min(84px,18vw)/1 "YuKyokasho","Hiragino Mincho ProN","Yu Minc
 .gchip{background:var(--card);cursor:pointer;font:inherit;font-size:14px;font-weight:700;margin:2px 0}
 @media print{header,nav,.wave,.no-print,.spk-btn{display:none!important}body{background:#fff}.card{break-inside:avoid;box-shadow:none}main{padding:0}}
 .updbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#fff;border:3px solid var(--main);border-radius:18px;padding:10px 14px;box-shadow:0 6px 20px rgba(0,0,0,.18);z-index:50;display:flex;gap:10px;align-items:center;font-weight:700}
+.stepfig{max-height:46vh;overflow:auto;margin-bottom:8px}.stepfig svg{max-width:100%;height:auto}
+.stepbox{background:var(--soft);border-radius:18px;padding:14px 16px;font-size:20px;line-height:1.8;min-height:5em}.stepn{display:inline-block;font-size:14px;font-weight:900;color:var(--deep)}
+.animebox svg{width:100%;height:auto;max-height:52vh}.animecap{font-size:20px;font-weight:700;background:var(--soft);border-radius:16px;padding:10px 14px;min-height:2.6em}
+.zcard{background:#eef8ff;border:3px solid #bfe0ff;border-radius:18px;padding:10px 14px;margin:10px 0}
 .sch{display:inline-block;background:#fff1c2;color:#6b4a00;border:2px solid #ffd34d;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:900}
 .sch.lo{background:#f3f0ff;color:#4b3c8f;border-color:#cfc6ff}
 .sch.big{font-size:15px;padding:3px 12px}
@@ -252,7 +256,7 @@ u.kmark,.psg u,.qt u{text-decoration:underline;text-decoration-thickness:3px;tex
 </head>
 <body>
 <header>
-  <div class="top"><span id="hm"></span><h1>まなびの土台づくり</h1><div class="hr"><span class="who save" id="saveSt">読みこみ中…</span><span class="ver">ver 2.5.3（2026/12/20）</span></div></div>
+  <div class="top"><span id="hm"></span><h1>まなびの土台づくり</h1><div class="hr"><span class="who save" id="saveSt">読みこみ中…</span><span class="ver">ver 2.6.0（2026/12/21）</span></div></div>
   <nav id="nav">
     <a href="#home">きょう</a><a href="#practice">練習</a><a href="#suken">テスト</a><a href="#goal">目標</a><a href="#map">お花畑</a><a href="#stickers">シール帳</a><a href="#library">しくみ辞典</a><a href="#notes">まちがいノート</a><a href="#settings">せってい</a><a href="#parent">おうちの人</a>
   </nav>
@@ -261,30 +265,31 @@ u.kmark,.psg u,.qt u{text-decoration:underline;text-decoration-thickness:3px;tex
 <main id="app"><p>読みこみ中…</p><noscript><section class="card"><h2>JavaScript がオフになっています</h2><p>iPad の「設定」→「アプリ」→「Safari」→「詳細」で「JavaScript」をオンにしてから、もう一度開いてください。</p></section></noscript></main>
 <dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
 
-<script src="core.js?v=mxvbw3rb"></script>
-<script src="skills/keisan.js?v=mxvbw3rb"></script>
-<script src="skills/zukei.js?v=mxvbw3rb"></script>
-<script src="skills/rittai-data.js?v=mxvbw3rb"></script>
-<script src="skills/hirei.js?v=mxvbw3rb"></script>
-<script src="skills/hayasa-kisoku.js?v=mxvbw3rb"></script>
-<script src="skills/tokushu.js?v=mxvbw3rb"></script>
-<script src="skills/kiso.js?v=mxvbw3rb"></script>
-<script src="skills/kanji12.js?v=mxvbw3rb"></script>
-<script src="skills/kanji34.js?v=mxvbw3rb"></script>
-<script src="skills/kanji56.js?v=mxvbw3rb"></script>
-<script src="skills/kotoba.js?v=mxvbw3rb"></script>
-<script src="skills/bunpo.js?v=mxvbw3rb"></script>
-<script src="skills/setsumei.js?v=mxvbw3rb"></script>
-<script src="skills/monogatari.js?v=mxvbw3rb"></script>
-<script src="skills/oyo.js?v=mxvbw3rb"></script>
-<script src="skills/taimon-zukei.js?v=mxvbw3rb"></script>
-<script src="skills/taimon-bunsho.js?v=mxvbw3rb"></script>
-<script src="skills/taimon-hayasa.js?v=mxvbw3rb"></script>
-<script src="skills/taimon-rittai.js?v=mxvbw3rb"></script>
-<script src="skills/shiryo.js?v=mxvbw3rb"></script>
-<script src="skills/joho.js?v=mxvbw3rb"></script>
-<script src="skills/choubun-setsumei.js?v=mxvbw3rb"></script>
-<script src="skills/choubun-monogatari.js?v=mxvbw3rb"></script>
+<script src="core.js?v=mxxe4r56"></script>
+<script src="skills/keisan.js?v=mxxe4r56"></script>
+<script src="skills/zukei.js?v=mxxe4r56"></script>
+<script src="skills/rittai-data.js?v=mxxe4r56"></script>
+<script src="skills/hirei.js?v=mxxe4r56"></script>
+<script src="skills/hayasa-kisoku.js?v=mxxe4r56"></script>
+<script src="skills/tokushu.js?v=mxxe4r56"></script>
+<script src="skills/kiso.js?v=mxxe4r56"></script>
+<script src="skills/kanji12.js?v=mxxe4r56"></script>
+<script src="skills/kanji34.js?v=mxxe4r56"></script>
+<script src="skills/kanji56.js?v=mxxe4r56"></script>
+<script src="skills/kotoba.js?v=mxxe4r56"></script>
+<script src="skills/bunpo.js?v=mxxe4r56"></script>
+<script src="skills/setsumei.js?v=mxxe4r56"></script>
+<script src="skills/monogatari.js?v=mxxe4r56"></script>
+<script src="skills/oyo.js?v=mxxe4r56"></script>
+<script src="skills/taimon-zukei.js?v=mxxe4r56"></script>
+<script src="skills/taimon-bunsho.js?v=mxxe4r56"></script>
+<script src="skills/taimon-hayasa.js?v=mxxe4r56"></script>
+<script src="skills/taimon-rittai.js?v=mxxe4r56"></script>
+<script src="skills/shiryo.js?v=mxxe4r56"></script>
+<script src="skills/joho.js?v=mxxe4r56"></script>
+<script src="skills/zatsugaku.js?v=mxxe4r56"></script>
+<script src="skills/choubun-setsumei.js?v=mxxe4r56"></script>
+<script src="skills/choubun-monogatari.js?v=mxxe4r56"></script>
 <script>
 (function(){'use strict';
 SK.forEach(k=>{SKM[k.id]=k});
@@ -501,6 +506,7 @@ function vHome(){const t=today();const weak=['math','kokugo'].flatMap(x=>SK.filt
     <div class="duo" style="margin-top:8px">${['math','kokugo'].map(x=>`<div class="row"><b style="min-width:3em">${SUBI[x]} ${SUBN[x]}</b><button class="btn" data-act="auto" data-n="${x}">おまかせ練習</button><button class="btn sub" data-act="upick" data-n="${x}">単元をえらぶ</button></div>`).join('')}</div>
     ${weak.length?`<h3>お水をあげよう（復習）</h3><div class="row">${weak.map(k=>`<button class="btn sub" data-act="unit" data-id="${k.id}">${k.name}</button>`).join('')}</div>`:''}
     <div class="kpis" style="margin-top:18px"><div class="kpi sun"><span>つづけた日</span><b>${streak()}日</b></div><div class="kpi"><span>きょうの目標</span><b>${ST.days[t]?.n||0} / ${planCalc().per}問</b><span><a href="#goal">目標と計画を見る</a></span></div><div class="kpi"><span>全体の達成度</span><b>${overall()}％</b></div></div>
+    ${window.ZATSU?`<div style="margin-top:14px">${zCard(zToday(),'ひと休み・きょうのまめちしき')}<p><button class="btn sub" data-act="zmore">ほかのまめちしきも読む</button></p></div>`:''}
     <p class="note">習ったはんい・読み上げ・きせかえは、上の「せってい」で変えられます。</p></section>
    <section class="card" style="margin-top:22px"><h2 style="margin-top:0">わたしのお花畑</h2>${gardenBlock()}</section>`;afterGarden()}
 function vSettings(){app.innerHTML=`<h2>せってい</h2><section class="card" style="max-width:900px">
@@ -584,11 +590,41 @@ function renderQ(){
   const f=$('#af');if(f){f.addEventListener('submit',e=>{e.preventDefault();submitAns(p)});if(!c.done&&!p.passage)setTimeout(()=>$('#ans0')?.focus(),0)}
   const ta=p.type==='self'?document.querySelector('textarea.kijutsu'):null;if(ta){const up=()=>{c.a=ta.value;const n=$('#cnt');if(n)n.textContent=ta.value.replace(/\s/g,'').length+'字'+(p.self.chars?' / '+p.self.chars+'字以内':'')};ta.addEventListener('input',up);up()}
 }
+/* ========== くわしい解説（1ステップずつ）・動くしくみ・まめちしき ========== */
+let stepP=null,stepI=0,stepTimer=0,stepAuto=false;
+function stepsOf(p){const a=[];if(p.choices)a.push(`まず、式を考えよう。正しい式は <b>${p.choices[p.ci]}</b> だよ。`);p.ex.filter(Boolean).forEach(e=>a.push(e));a.push(`だから、答えは <b>${p.ansText}</b>。できたね！`);return a}
+function stepHTML(){const p=stepP,S=stepsOf(p);const i=Math.min(stepI,S.length-1);
+  return`<h2 style="margin-top:0">📖 くわしい解説</h2>${p.fig?`<div class="stepfig">${p.fig}</div>`:''}
+   <div class="stepbox"><span class="stepn">ステップ ${i+1} / ${S.length}</span><p>${S[i]}</p></div>
+   <div class="dots" style="margin:8px 0">${S.map((_,j)=>`<i class="${j<=i?'h':''}"></i>`).join('')}</div>
+   <div class="row"><button class="btn sub" data-act="stepprev" ${i?'':'disabled'}>◀ まえ</button><button class="btn" data-act="stepnext" ${i<S.length-1?'':'disabled'}>つぎ ▶</button>
+   <button class="btn sun" data-act="stepauto">${stepAuto?'⏸ とめる':'▶ 自動で見る（読み上げつき）'}</button><button class="btn sub" data-act="stepclose">とじる</button></div>`}
+function stepDraw(){const d=$('#dlgIn');if(d)d.innerHTML=stepHTML()}
+function stepGo(i,fromAuto){const S=stepsOf(stepP);stepI=Math.max(0,Math.min(S.length-1,i));stepDraw();clearTimeout(stepTimer);
+  if(stepAuto){const t=String(S[stepI]).replace(/<[^>]+>/g,'');try{speak(t)}catch(e){}if(stepI<S.length-1)stepTimer=setTimeout(()=>{if(stepAuto&&dlg.open!==false)stepGo(stepI+1,true)},Math.max(3500,t.length*190));else{stepAuto=false;setTimeout(stepDraw,Math.max(3500,t.length*190))}}}
+function openSteps(p){stepP=p;stepI=0;stepAuto=false;openDlg(stepHTML())}
+function stopSteps(){stepAuto=false;clearTimeout(stepTimer);try{SS&&SS.cancel()}catch(e){}}
+/* 動くしくみ */
+const hasAnime=id=>!!(window.ANIME&&window.ANIME[id]);
+let animeTimer=0;
+function openAnime(id){const A=window.ANIME[id];if(!A)return;clearInterval(animeTimer);
+  openDlg(`<h2 style="margin-top:0">🎬 動くしくみ：${A.title}</h2><div class="animebox" id="animeBox">${A.svg}</div><p class="animecap" id="animeCap">${A.steps[0]||''}</p>
+   <div class="row"><button class="btn sun" data-act="animeplay" data-id="${id}">▶ もう一度見る</button><button class="btn sub" data-act="stepclose">とじる</button></div>`);
+  animeRun(id)}
+function animeRun(id){const A=window.ANIME[id];const box=document.getElementById('animeBox');if(!box)return;box.innerHTML=A.svg;let k=0;const cap=document.getElementById('animeCap');if(cap)cap.innerHTML=A.steps[0]||'';
+  clearInterval(animeTimer);const per=Math.max(2500,(A.dur||12000)/Math.max(1,A.steps.length));animeTimer=setInterval(()=>{k++;if(k>=A.steps.length){clearInterval(animeTimer);return}const c=document.getElementById('animeCap');if(c)c.innerHTML=A.steps[k]},per)}
+/* まめちしき */
+function zPool(uid){return(window.ZATSU&&window.ZATSU[uid])||[]}
+function zPick(uid,seed){const a=zPool(uid);return a.length?a[Math.abs(seed|0)%a.length]:null}
+function zCard(z,lab){return z?`<div class="zcard"><b>🐰 ${lab||'ミミのまめちしき'}：${z.t}</b><p style="margin:6px 0 0">${z.b}</p></div>`:''}
+function zToday(){if(!window.ZATSU)return null;const all=Object.entries(window.ZATSU).flatMap(([u,a])=>a.map(z=>Object.assign({u},z)));if(!all.length)return null;return all[(hashStr('z'+today())+zShift)%all.length]}
+let zShift=0;
 function fbHTML(p,c){const ok=c.ok,half=!c.m&&c.c&&p.type!=='none';const cheer=ok?['やったね！','すごい、正解！','ばっちり！','その調子！'][(p.seed>>>3)%4]:half?'おしい！ 答えは合ってるよ。':'だいじょうぶ。解説の図を見てみよう。';return`<div class="fb">${say(ok?(c.ev==='up'?'cheer':'happy'):half?'think':'sad',cheer)}<div class="row"><span class="mark ${ok?'pill-ok':'pill-ng'}">${ok?'○':half?'△':'×'}</span><div><b>${ok?(c.hint?'正解！（ヒントあり）':'正解！'):half?'答えは正解。でも式を1回まちがえたので、にた問題でもう一度ためそう':'ざんねん'}</b><br>答え　<b>${p.ansText}</b>${p.type==='none'||!p.choices?'':`　／　${p.kind||'式'}　<b>${p.choices[p.ci]}</b>`}</div></div>
   ${c.ev==='up'?`<p class="msg ok">レベルアップ！ この単元は ${stars(sk(p.sid).lv)} になりました。</p>`:c.ev==='down'?'<p class="msg">少しやさしい問題にもどって、しっかり固めよう。</p>':''}
   ${c.unred?'<p class="msg ng">大きさは合っているけど、<b>約分</b>していないよ。分母と分子を同じ数でわれるだけわろう（入試では約分しないと×になります）。</p>':''}
   ${!ok&&!c.unred&&p.choices&&c.mFirst===p.ci&&p.type!=='none'?`<p class="msg">${p.kind||'式'}は合っていました。${p.type==='pick'?'答えをもう一度考えよう。':'計算をもう一度見直そう。'}</p>`:''}
-  <h3>解説</h3><ol>${p.ex.filter(Boolean).map(e=>`<li>${e}</li>`).join('')}</ol>${spkBtn(exSpeech(p),'ミミが解説を読むよ')}
+  ${ok&&ST.log.length%3===0?zCard(zPick(unitOf(p.sid).id,p.seed)):''}
+  <h3>解説</h3><div class="row" style="margin-bottom:8px"><button class="btn" data-act="steps">📖 1ステップずつ見る</button>${hasAnime(p.sid)?`<button class="btn sun" data-act="anime" data-id="${p.sid}">🎬 動くしくみを見る</button>`:''}</div><ol>${p.ex.filter(Boolean).map(e=>`<li>${e}</li>`).join('')}</ol>${spkBtn(exSpeech(p),'ミミが解説を読むよ')}
   <p class="note"><a href="#library" data-act="lib" data-id="${p.sid}">しくみ辞典で「${SKM[p.sid].name}」を読む</a></p></div>`}
 function gradeP(p,c){const m=c.mFirst===p.ci;let cc=true;
   if(p.type==='num'){cc=near(parseNum(c.a),p.ans);
@@ -638,6 +674,7 @@ function vHwRes(){const hw=ST.hws[hwCur];if(!hw){location.hash='#home';return}co
    <div class="kpis"><div class="kpi sun"><span>正解</span><b>${ok} / ${rows.length}</b></div><div class="kpi"><span>式のえらび方のミス</span><b>${mErr}問</b></div><div class="kpi"><span>計算のミス</span><b>${cErr}問</b></div><div class="kpi"><span>かかった時間</span><b>${Math.round(ms/60000)}分</b></div></div>
    ${ng.length?`<p style="margin-top:14px">${mErr>=cErr?'<b>式のえらび方</b>のミスが多めです。解説の図をよく見て、「何を1とみるか」「ふえる？へる？」を考えよう。':'<b>計算</b>のミスが多めです。式は分かっているので、ていねいに計算しよう。'}</p>
    <p><button class="btn sun big" data-act="redo">まちがえた${ng.length}問の「にた問題」でやり直す</button></p>`:'<p style="margin-top:14px"><b>全問正解！</b> すばらしい。</p>'}
+   ${window.ZATSU?zCard(zToday(),'がんばったごほうび・まめちしき'):''}
    <h3>1問ずつの解説</h3>${resList(rows)}</section>`}
 
 /* 分析 */
@@ -809,7 +846,7 @@ function vLibrary(){const focus=libFocus;libFocus=null;if(focus&&SKM[focus]&&sub
 function libCard(k){const ex=[1,2,3].map(l=>make(k.id,l,1000+l*7));
   return`<article class="card" id="lib-${k.id}"><h3>${k.name} <span class="tag">${gLabel(k)}</span> ${schBadge(k.id)}</h3><p class="motto">${k.motto}</p>${k.lib.map(t=>`<p>${t}</p>`).join('')}${spkBtn(k.name+'。'+k.motto+'。'+k.lib.join('。'),'しくみを読む')}${ex[0].fig||''}
    ${ex.map((p,i)=>`<details><summary>例題 ${stars(i+1)}</summary><p class="qt" style="font-size:18px">${p.q}</p>${spkBtn(exSpeech(p),'解説を読む')}<p>${p.choices?`式　<b>${p.choices[p.ci]}</b>　`:''}答え　<b>${p.ansText}</b></p><ol>${p.ex.filter(Boolean).map(e=>`<li>${e}</li>`).join('')}</ol>${i?p.fig||'':''}</details>`).join('')}
-   <p style="margin-top:10px"><button class="btn" data-act="unit" data-id="${k.id}">この単元を練習</button></p></article>`}
+   ${zPool(k.u).filter(z=>z.k===k.id).map(z=>zCard(z)).join('')}<p style="margin-top:10px"><button class="btn" data-act="unit" data-id="${k.id}">この単元を練習</button>${hasAnime(k.id)?` <button class="btn sun" data-act="anime" data-id="${k.id}">🎬 動くしくみを見る</button>`:''}</p></article>`}
 let libHits=null;
 function fillUnit(d){const box=d.querySelector('.lib');if(!box||box.dataset.done)return;box.dataset.done=1;box.innerHTML=SK.filter(k=>k.u===d.dataset.u&&(!libHits||libHits.has(k.id))).map(libCard).join('')}
 function drawLib(openU){const q=libQ.trim();const hit=t=>!q||t.includes(q);
@@ -1157,6 +1194,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
    case'kclear':{if(!c)break;c.kaki=[];renderQ();break}
    case'resume':{const o=pendSes;pendSes=null;if(!o)break;const el=(o.ts||Date.now())-(o.start||Date.now());ses=Object.assign({},o,{cur:null});delete ses.ts;delete ses.hwCur;if(o.hwCur)hwCur=o.hwCur;if(ses.mode!=='hw'&&ses.res){let j=0;while(j<ses.q.length&&ses.res[j])j++;ses.i=j}if(ses.mode==='sk')ses.start=Date.now()-el;location.hash='#practice';route();if(ses.mode==='sk')skTick();break}
    case'resumeno':pendSes=null;try{localStorage.removeItem(LSS)}catch(e){}route();break;
+   case'steps':{const p=curProb();if(p)openSteps(p);break}
+   case'stepprev':stepAuto=false;stepGo(stepI-1);break;
+   case'stepnext':stepAuto=false;stepGo(stepI+1);break;
+   case'stepauto':stepAuto=!stepAuto;if(stepAuto){if(stepI>=stepsOf(stepP).length-1)stepI=0;stepGo(stepI)}else{stopSteps();stepDraw()}break;
+   case'stepclose':stopSteps();clearInterval(animeTimer);closeDlg();break;
+   case'anime':openAnime(id);break;
+   case'animeplay':animeRun(id);break;
+   case'zmore':zShift++;vHome();break;
    case'giveup':{if(!c||c.done)break;const p=curProb();if(!p)break;c.mFirst=-1;c.m=-1;c.a='';c.pk=-1;c.sv=0;c.giveup=1;finishQ(p);if(ses&&ses.mode==='hw'&&ses.i<ST.hws[hwCur].items.length-1){ses.i++;ses.cur=null;renderQ()}break}
    case'selfok':{if(!c||c.done)break;c.sv=+b.dataset.n;finishQ(curProb());break}
    case'speak':speakKey(b.dataset.k);break;
@@ -1185,7 +1230,7 @@ function route(){saveSes();const h=(location.hash||'#home').slice(1);const v=VIE
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!=='parent')parentOK=false;if(h!=='practice'&&ses&&ses.mode==='pr')ses=null;route()});
 
 /* ===== 新しい版があるか確かめる（ホーム画面のアプリは古いページを持ち続けるため） ===== */
-const BID='mxvbw3rb';let updShown=false;
+const BID='mxxe4r56';let updShown=false;
 function goNew(b){try{location.replace(location.pathname+'?u='+encodeURIComponent(b)+location.hash)}catch(e){location.reload()}}
 function checkUpdate(manual){if(BID.indexOf('__')===0||!window.fetch){if(manual)alert('この画面では確かめられません。');return}
   fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
