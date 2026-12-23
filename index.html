@@ -103,6 +103,9 @@ span.kaki.ans{font:min(84px,18vw)/1 "YuKyokasho","Hiragino Mincho ProN","Yu Minc
 .item.pitem{grid-template-columns:minmax(0,1fr) auto!important;display:grid;gap:10px;align-items:center}.pitem .pstars{font-size:15px;white-space:nowrap}
 .pstack{display:flex;height:14px;border-radius:999px;overflow:hidden;margin:10px 0 4px}
 .nhk{display:inline-flex;flex-direction:column;align-items:flex-start;text-decoration:none;line-height:1.3}.nhk small{font-size:12px;font-weight:500;opacity:.8;max-width:16em;white-space:normal}
+.myg{border:3px solid var(--line);border-radius:18px;padding:10px 14px;margin:8px 0;background:var(--card)}.myg.done{border-color:#2e9d5b;background:#effaf3}
+.mygbar{position:relative;height:14px}.mygbar i{background:var(--main)}.myg.done .mygbar i{background:#2e9d5b}.mygbar s{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink);border-radius:2px;text-decoration:none}
+.mygwiz{border:3px dashed var(--line);border-radius:18px;padding:12px 14px;margin-top:10px}
 .sch{display:inline-block;background:#fff1c2;color:#6b4a00;border:2px solid #ffd34d;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:900}
 .sch.lo{background:#f3f0ff;color:#4b3c8f;border-color:#cfc6ff}
 .sch.big{font-size:15px;padding:3px 12px}
@@ -261,7 +264,7 @@ u.kmark,.psg u,.qt u{text-decoration:underline;text-decoration-thickness:3px;tex
 </head>
 <body>
 <header>
-  <div class="top"><span id="hm"></span><h1>まなびの土台づくり</h1><div class="hr"><span class="who save" id="saveSt">読みこみ中…</span><span class="ver">ver 2.12.0（2026/12/22）</span></div></div>
+  <div class="top"><span id="hm"></span><h1>まなびの土台づくり</h1><div class="hr"><span class="who save" id="saveSt">読みこみ中…</span><span class="ver">ver 2.13.0（2026/12/23）</span></div></div>
   <nav id="nav">
     <a href="#home">きょう</a><a href="#practice">練習</a><a href="#suken">テスト</a><a href="#goal">目標</a><a href="#map">お花畑</a><a href="#stickers">シール帳</a><a href="#library">しくみ辞典</a><a href="#notes">まちがいノート</a><a href="#settings">せってい</a><a href="#parent">おうちの人</a>
   </nav>
@@ -270,33 +273,33 @@ u.kmark,.psg u,.qt u{text-decoration:underline;text-decoration-thickness:3px;tex
 <main id="app"><p>読みこみ中…</p><noscript><section class="card"><h2>JavaScript がオフになっています</h2><p>iPad の「設定」→「アプリ」→「Safari」→「詳細」で「JavaScript」をオンにしてから、もう一度開いてください。</p></section></noscript></main>
 <dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
 
-<script src="core.js?v=mxxgjedf"></script>
-<script src="skills/keisan.js?v=mxxgjedf"></script>
-<script src="skills/zukei.js?v=mxxgjedf"></script>
-<script src="skills/rittai-data.js?v=mxxgjedf"></script>
-<script src="skills/hirei.js?v=mxxgjedf"></script>
-<script src="skills/hayasa-kisoku.js?v=mxxgjedf"></script>
-<script src="skills/tokushu.js?v=mxxgjedf"></script>
-<script src="skills/kiso.js?v=mxxgjedf"></script>
-<script src="skills/kanji12.js?v=mxxgjedf"></script>
-<script src="skills/kanji34.js?v=mxxgjedf"></script>
-<script src="skills/kanji56.js?v=mxxgjedf"></script>
-<script src="skills/kotoba.js?v=mxxgjedf"></script>
-<script src="skills/bunpo.js?v=mxxgjedf"></script>
-<script src="skills/setsumei.js?v=mxxgjedf"></script>
-<script src="skills/monogatari.js?v=mxxgjedf"></script>
-<script src="skills/oyo.js?v=mxxgjedf"></script>
-<script src="skills/taimon-zukei.js?v=mxxgjedf"></script>
-<script src="skills/taimon-bunsho.js?v=mxxgjedf"></script>
-<script src="skills/taimon-hayasa.js?v=mxxgjedf"></script>
-<script src="skills/taimon-rittai.js?v=mxxgjedf"></script>
-<script src="skills/shiryo.js?v=mxxgjedf"></script>
-<script src="skills/joho.js?v=mxxgjedf"></script>
-<script src="skills/zatsugaku.js?v=mxxgjedf"></script>
-<script src="skills/anime.js?v=mxxgjedf"></script>
-<script src="skills/nhk.js?v=mxxgjedf"></script>
-<script src="skills/choubun-setsumei.js?v=mxxgjedf"></script>
-<script src="skills/choubun-monogatari.js?v=mxxgjedf"></script>
+<script src="core.js?v=my0760r2"></script>
+<script src="skills/keisan.js?v=my0760r2"></script>
+<script src="skills/zukei.js?v=my0760r2"></script>
+<script src="skills/rittai-data.js?v=my0760r2"></script>
+<script src="skills/hirei.js?v=my0760r2"></script>
+<script src="skills/hayasa-kisoku.js?v=my0760r2"></script>
+<script src="skills/tokushu.js?v=my0760r2"></script>
+<script src="skills/kiso.js?v=my0760r2"></script>
+<script src="skills/kanji12.js?v=my0760r2"></script>
+<script src="skills/kanji34.js?v=my0760r2"></script>
+<script src="skills/kanji56.js?v=my0760r2"></script>
+<script src="skills/kotoba.js?v=my0760r2"></script>
+<script src="skills/bunpo.js?v=my0760r2"></script>
+<script src="skills/setsumei.js?v=my0760r2"></script>
+<script src="skills/monogatari.js?v=my0760r2"></script>
+<script src="skills/oyo.js?v=my0760r2"></script>
+<script src="skills/taimon-zukei.js?v=my0760r2"></script>
+<script src="skills/taimon-bunsho.js?v=my0760r2"></script>
+<script src="skills/taimon-hayasa.js?v=my0760r2"></script>
+<script src="skills/taimon-rittai.js?v=my0760r2"></script>
+<script src="skills/shiryo.js?v=my0760r2"></script>
+<script src="skills/joho.js?v=my0760r2"></script>
+<script src="skills/zatsugaku.js?v=my0760r2"></script>
+<script src="skills/anime.js?v=my0760r2"></script>
+<script src="skills/nhk.js?v=my0760r2"></script>
+<script src="skills/choubun-setsumei.js?v=my0760r2"></script>
+<script src="skills/choubun-monogatari.js?v=my0760r2"></script>
 <script>
 (function(){'use strict';
 SK.forEach(k=>{SKM[k.id]=k});
@@ -367,7 +370,7 @@ function record(p,r,mode,it){
   const ok=r.ok,hint=r.hint,t=today();let ev='';
   s.n++;if(ok&&!hint)s.c++;
   if(p.choices){s.mn=(s.mn||0)+1;s.mc=(s.mc||0)+(r.m?1:0)}if(p.type!=='none'){s.cn=(s.cn||0)+1;s.cc=(s.cc||0)+(r.c?1:0)}
-  if(mode==='kc'){/* 漢字コーナー：★は動かさない。まちがえた字は、1日後と4日後にもう一度 */ST.kmiss=ST.kmiss||[];const key=p.sid+':'+(it?it.sd:p.seed)+':'+p.lv;ST.kmiss=ST.kmiss.filter(x=>x.k!==key);if(!ok)ST.kmiss.push({k:key,s:p.sid,sd:it?it.sd:p.seed,l:p.lv,due:addDays(t,1),n:0});else{const m=(it&&it.retry)?ST.kmiss:null;if(it&&it.retry&&it.n<1)ST.kmiss.push({k:key,s:p.sid,sd:it.sd,l:p.lv,due:addDays(t,4),n:1})}if(ST.kmiss.length>200)ST.kmiss=ST.kmiss.slice(-200)}
+  if(mode==='kc'){if(ok){ST.kok=ST.kok||{};ST.kok[t]=(ST.kok[t]||0)+1}/* 漢字コーナー：★は動かさない。まちがえた字は、1日後と4日後にもう一度 */ST.kmiss=ST.kmiss||[];const key=p.sid+':'+(it?it.sd:p.seed)+':'+p.lv;ST.kmiss=ST.kmiss.filter(x=>x.k!==key);if(!ok)ST.kmiss.push({k:key,s:p.sid,sd:it?it.sd:p.seed,l:p.lv,due:addDays(t,1),n:0});else{const m=(it&&it.retry)?ST.kmiss:null;if(it&&it.retry&&it.n<1)ST.kmiss.push({k:key,s:p.sid,sd:it.sd,l:p.lv,due:addDays(t,4),n:1})}if(ST.kmiss.length>200)ST.kmiss=ST.kmiss.slice(-200)}
   else if(p.lv===4){const ch=s.ch||(s.ch={n:0,ok:0});ch.n++;if(ok&&!hint){ch.ok++;if(ch.ok===1)award(`「${SKM[p.sid].short}」の腕だめしをクリア！`);ev=ok?'ch':''}}
   else if(mode==='dx'){if(ok){s.lv=Math.max(s.lv,2);s.h=[1];s.box=1;s.due=addDays(t,2)}else{s.lv=1;s.h=[0];s.box=0;s.due=t}}
   else{
@@ -519,8 +522,8 @@ function dxCard(sub){const nm=SUBN[sub];const started=SK.some(k=>subOf(k)===sub&
   else{if(nw.length)h+=`<p>まだといていない単元が ${nw.length}こ あるよ。</p><p><button class="btn sun" data-act="dx2" data-n="${sub}">新しい単元だけチェック（${nw.length}問）</button></p>`;
     h+=`<p class="muted">1〜2か月に1回や学期の終わり、新しい単元を習ったあとにやると、のびたところが分かるよ。</p><p><button class="btn ${nw.length?'sub':'sun'}" data-act="dx" data-n="${sub}">もう一度ぜんぶチェック（${all.length}問）</button></p>`}
   return h+'</div>'}
-function vHome(){const t=today();const weak=['math','kokugo'].flatMap(x=>SK.filter(k=>subOf(k)===x&&status(k.id)==='weak').slice(0,2));const happy=['math','kokugo'].some(x=>hwOf(x)?.graded);
-  app.innerHTML=`${say(happy?'happy':'normal',msgsNow().some(m=>!m.read)?`${esc(fromName())}から<b>お手紙</b>がとどいてるよ！ ひらいてみよう。`:greet())}${letterCard()}${resumeCard()}
+function vHome(){mygFinish();const t=today();const weak=['math','kokugo'].flatMap(x=>SK.filter(k=>subOf(k)===x&&status(k.id)==='weak').slice(0,2));const happy=['math','kokugo'].some(x=>hwOf(x)?.graded);
+  app.innerHTML=`${say(happy?'happy':'normal',msgsNow().some(m=>!m.read)?`${esc(fromName())}から<b>お手紙</b>がとどいてるよ！ ひらいてみよう。`:greet())}${letterCard()}${resumeCard()}${mygHome()}
   <h2 class="sec-h">きょうの宿題</h2><div class="duo">${hwCard('math')}${hwCard('kokugo')}</div>
   <h2 class="sec-h">実力チェック</h2><div class="duo">${dxCard('math')}${dxCard('kokugo')}</div>
   <section class="card" style="margin-top:22px"><h2 style="margin-top:0">自分で練習する</h2>
@@ -835,7 +838,85 @@ function fcHTML(){const G=goalSet();const gl=`${+G.date.slice(5,7)}月${+G.date.
    <p>${rec?`👉 <b>算数${rec.perM}問・国語${rec.perK}問</b>（1日 約${Math.round((rec.perM+rec.perK)*MPP)}分）で、${gl}までに目標に届く見通しです。`:'今の量では目標の日に届かない見通しです。問題数をふやすか、目標の日を見直しましょう。'}</p>
    <p class="no-print">${rec?`<button class="btn sun" data-act="fcapply" data-m="${rec.perM}" data-k="${rec.perK}">宿題をこの量にする</button> `:''}<button class="btn sub" data-act="fcrun">もう一度計算する</button></p>
    <p class="note">「${gl}まで」は目標の日までにクリアできる単元の数、「ほぼ全部」は97%の単元をクリアできるころです。今の単元ごとの正答率を出発点に、毎日の宿題をアプリの出題のしくみどおりに解いた場合をコンピュータで試したものです（日曜は休み。6年の単元は学校で習う月に力がつく前提）。実際の伸び方で変わるので、ときどき計算し直してください。</p>`}
-function vGoal(){const P=planCalc();const rows=planMonths(P);const wk=weekDone(),wkGoal=P.per*P.G.dpw;const onTrack=wk>=wkGoal*.9;
+/* ========== わたしの目標（本人が立てる。期間：今月・学期・長期休み） ========== */
+const MYG_START='2027-01-01';
+function schoolPeriods(){const out=[];for(let Y=2026;Y<=2028;Y++){const p=(n,a,b,rest)=>out.push({kind:n,label:n,start:a,end:b,rest});
+  p('1学期',`${Y}-04-06`,`${Y}-07-19`,0);p('夏休み',`${Y}-07-20`,`${Y}-08-31`,1);p('2学期',`${Y}-09-01`,`${Y}-12-24`,0);p('冬休み',`${Y}-12-25`,`${Y+1}-01-07`,1);p('3学期',`${Y+1}-01-08`,`${Y+1}-03-24`,0);p('春休み',`${Y+1}-03-25`,`${Y+1}-04-05`,1)}
+  return out.sort((a,b)=>a.start.localeCompare(b.start))}
+function periodChoices(){const t=today();const d=new Date();const y=d.getFullYear(),m=d.getMonth()+1;const last=new Date(y,m,0).getDate();
+  const P=schoolPeriods();const cur=P.find(x=>x.start<=t&&t<=x.end);const nextRest=P.find(x=>x.rest&&x.start>t);
+  const a=[{kind:'month',label:`${m}月`,start:t,end:`${y}-${String(m).padStart(2,'0')}-${String(last).padStart(2,'0')}`,rest:0}];
+  if(cur)a.push(Object.assign({},cur,{label:cur.label+(cur.rest?'':'（いまの学期）'),start:t}));
+  const nextTerm=P.find(x=>!x.rest&&x.start>t);if(nextTerm&&(!cur||cur.rest))a.push(Object.assign({},nextTerm,{label:'つぎの'+nextTerm.label}));
+  if(nextRest&&(!cur||nextRest.start!==cur.start))a.push(Object.assign({},nextRest,{label:'つぎの'+nextRest.label}));
+  return a}
+const pLabel=p=>`${p.label}（${+p.start.slice(5,7)}/${+p.start.slice(8)}〜${+p.end.slice(5,7)}/${+p.end.slice(8)}）`;
+function studyDays(a,b){const G=goalSet();return Math.max(1,Math.round((daysBetween(a,b)+1)*G.dpw/7))}
+/* 期間にやるべき単元：まだマスターしていない単元を、根っこと学年の順に目標の日まで割りふる（6年の単元は学校で習う月より前にしない） */
+function allPlan(){const G=goalSet();const ms=monthsTo(today(),G.date);if(!ms.length)return{};const left=SK.filter(k=>(k.g!=='J'||ST.set.juken!==false)&&status(k.id)!=='master').sort((a,b)=>gOrd(a.id)-gOrd(b.id));
+  const tot=left.reduce((s,k)=>s+needOf(k.id),0);const q=tot/ms.length;const map={};ms.forEach(m=>map[m]=[]);let acc=0;
+  left.forEach(k=>{let i=Math.min(ms.length-1,Math.floor(acc/q));acc+=needOf(k.id);if(k.g===6&&SIX_MONTH[k.id]){const om=`${sixYear()+(SIX_MONTH[k.id]<4?1:0)}-${String(SIX_MONTH[k.id]).padStart(2,'0')}`;const j=ms.indexOf(om);if(j>i)i=j}map[ms[i]].push(k.id)});return map}
+function periodUnits(p){const M=allPlan();const t=today();const out=[];Object.entries(M).forEach(([m,ids])=>{const y=+m.slice(0,4),mo=+m.slice(5,7);const ms=m+'-01',me=m+'-'+String(new Date(y,mo,0).getDate()).padStart(2,'0');const from=ms<t?t:ms;const a=p.start>from?p.start:from,b=p.end<me?p.end:me;if(a>b)return;const fr=(daysBetween(a,b)+1)/(daysBetween(from,me)+1);out.push(...ids.slice(0,Math.ceil(ids.length*fr)))});return out}
+const MYG_TYPES={
+ all:{t:'やるべき単元をぜんぶやり切る',ic:'🏁',u:'単元'},
+ clear:{t:'単元をクリアする',ic:'🌸',u:'単元'},
+ days:{t:'宿題をやる日数',ic:'📅',u:'日'},
+ per:{t:'1日にとく問題数',ic:'✏️',u:'問'},
+ weak:{t:'にがてをやっつける',ic:'💪',u:'単元'},
+ mock:{t:'もぎ試験の点数',ic:'📝',u:'点'},
+ kanji:{t:'漢字コーナーで正解する',ic:'🈴',u:'字'}};
+function mygRange(type,p){const P=planCalc();const sd=studyDays(p.start,p.end);const pu=periodUnits(p).length;
+  if(type==='clear'){const base=Math.max(1,pu);return{min:Math.max(1,Math.round(base*.7)),rec:base,max:Math.max(base+2,Math.round(base*1.5))}}
+  if(type==='days')return{min:Math.max(1,Math.round(sd*.6)),rec:sd,max:daysBetween(p.start,p.end)+1};
+  if(type==='per'){const b=P.per;const rec=p.rest?Math.round(b*1.5/5)*5:b;return{min:Math.max(10,Math.round(b*.8)),rec,max:Math.min(80,Math.round(b*2.5))}}
+  if(type==='kanji'){const cap=sd*4;return{min:Math.round(cap*.5),rec:Math.round(cap*.8),max:Math.round(cap*1.5)}}
+  if(type==='mock'){const mb=Math.max(0,...Object.values(mockBest('otm')),0);const rec=Math.min(100,Math.max(40,mb+10));return{min:Math.max(20,mb),rec,max:Math.min(100,Math.max(rec,mb+25))}}
+  return{min:1,rec:1,max:1}}
+function mygProgress(g){const t=today();const end=g.end<t?g.end:t;let cur=0;
+  if(g.type==='all'||g.type==='weak')cur=g.units.filter(id=>status(id)==='master').length;
+  else if(g.type==='clear')cur=SK.filter(k=>status(k.id)==='master').length-g.base;
+  else if(g.type==='days'){for(let d=g.start;d<=end;d=addDays(d,1))if(ST.days[d]?.n)cur++}
+  else if(g.type==='per'){for(let d=g.start;d<=end;d=addDays(d,1))if((ST.days[d]?.n||0)>=g.target)cur++}
+  else if(g.type==='mock'){(ST.suken||[]).forEach(x=>{if(x.d>=g.start&&x.d<=g.end&&x.q===g.exam)cur=Math.max(cur,Math.round(xR(x)*100))})}
+  else if(g.type==='kanji'){for(let d=g.start;d<=end;d=addDays(d,1))cur+=(ST.kok||{})[d]||0}
+  const goal=g.type==='per'?g.days:g.target;const total=daysBetween(g.start,g.end)+1,el=Math.min(total,Math.max(0,daysBetween(g.start,t)+1));
+  const pace=g.type==='mock'?null:goal*el/total;return{cur:Math.max(0,cur),goal,pace,done:cur>=goal,over:t>g.end}}
+let myDraft=null;
+function mygCard(g,small){const r=mygProgress(g);const T=MYG_TYPES[g.type];const pc=Math.min(100,Math.round(r.cur/Math.max(1,r.goal)*100));const pp=r.pace!=null?Math.min(100,Math.round(r.pace/Math.max(1,r.goal)*100)):null;
+  const msg=r.done?'🎉 たっせい！':r.over?'おわり。つぎにいかそう！':r.pace==null?'':r.cur>=r.pace?'予定どおり！':`あと${Math.ceil(r.pace-r.cur)}${T.u}で予定に追いつくよ`;
+  return`<div class="myg${r.done?' done':''}"><div class="row" style="justify-content:space-between;gap:6px"><b>${T.ic} ${T.t}${g.type==='per'?`（1日${g.target}問を${g.days}日）`:g.type==='mock'?`（${esc(g.examName||'')}）`:''}</b><span class="muted">${pLabel(g)}</span></div>
+   <div class="prow"><span class="pbar mygbar"><i style="width:${pc}%"></i>${pp!=null?`<s style="left:${pp}%"></s>`:''}</span><b class="pnum" style="min-width:5em">${r.cur} / ${r.goal}${T.u==='点'?'点':''}</b></div>
+   <div class="muted" style="font-size:14px">${msg}${g.note?` ・ 「${esc(g.note)}」`:''}</div>${!small&&!r.over?`<p style="margin:6px 0 0"><button class="btn sub" style="min-height:36px;padding:2px 12px;font-size:14px" data-act="mygdel" data-id="${esc(g.id)}">この目標をやめる</button></p>`:''}</div>`}
+function mygActive(){const t=today();return(ST.myg||[]).filter(g=>g.end>=t)}
+function mygFinish(){const t=today();(ST.myg||[]).forEach(g=>{if(g.end<t&&!g.fin){g.fin=1;const r=mygProgress(g);g.ok=r.done?1:0;if(r.done)award(`目標「${MYG_TYPES[g.type].t}」をたっせい！`)}})}
+function mygHome(){if(today()<MYG_START){return''}const A=mygActive();
+  if(!A.length)return`<section class="card" style="margin-bottom:16px;border-color:#ffd34d">${say('normal','自分で<b>目標</b>を立ててみよう！ 今月・学期・長い休みの目標が立てられるよ。')}<p><a class="btn sun" href="#goal" style="text-decoration:none;display:inline-flex;align-items:center">目標を立てる</a></p></section>`;
+  return`<section class="card" style="margin-bottom:16px"><h3 style="margin-top:0">🏆 わたしのチャレンジ</h3>${A.map(g=>mygCard(g,1)).join('')}<p style="margin:6px 0 0"><a href="#goal">目標を見る・ふやす</a></p></section>`}
+function mygSection(){const t=today();
+  if(t<MYG_START)return`<section class="card" style="margin-top:18px"><h2 style="margin-top:0">🏆 わたしの目標</h2><p>1月1日から、自分で目標を立てられるようになるよ。今月・学期・長い休みごとに、やりたいことを決めよう！</p></section>`;
+  const A=mygActive(),past=(ST.myg||[]).filter(g=>g.end<t).slice(-8).reverse();
+  let h=`<section class="card" style="margin-top:18px"><h2 style="margin-top:0">🏆 わたしの目標</h2>${A.length?A.map(g=>mygCard(g)).join(''):'<p>まだ目標がないよ。下で立ててみよう！</p>'}`;
+  h+=myDraft?mygWizard():`<p><button class="btn sun" data-act="mygnew">＋ 新しい目標を立てる</button></p>`;
+  if(past.length)h+=`<h3>これまでの目標</h3><div class="list">${past.map(g=>`<div class="item" style="grid-template-columns:auto 1fr"><span style="font-size:22px">${g.ok?'🏅':'🌱'}</span><div>${MYG_TYPES[g.type].ic} ${MYG_TYPES[g.type].t} ・ ${pLabel(g)}<div class="muted">${g.ok?'たっせい！':'あと少しだった'}　${mygProgress(g).cur} / ${mygProgress(g).goal}</div></div></div>`).join('')}</div>`;
+  return h+'</section>'}
+function mygWizard(){const D=myDraft;const PC=periodChoices();const p=PC[D.pi]||PC[0];
+  let h=`<div class="mygwiz"><h3 style="margin-top:0">① いつまでの目標？</h3><div class="seg">${PC.map((x,i)=>`<button data-act="mygp" data-n="${i}" aria-pressed="${D.pi===i}">${pLabel(x)}</button>`).join('')}</div>`;
+  h+=`<h3>② どんな目標？</h3><div class="seg">${Object.entries(MYG_TYPES).map(([k,v])=>`<button data-act="mygt" data-n="${k}" aria-pressed="${D.type===k}">${v.ic} ${v.t}</button>`).join('')}</div>`;
+  if(D.type){const T=MYG_TYPES[D.type];
+    if(D.type==='all'){const u=periodUnits(p);h+=`<h3>③ やり切る単元（${u.length}単元）</h3><p>${u.length?u.map(id=>`<span class="tchip" style="border-color:var(--deep);color:var(--deep)">${SKM[id].short}</span>`).join(' '):'この期間にやる単元はもう全部マスターしているよ！ ほかの目標にしよう。'}</p><p class="note">この期間に計画で決まっている単元を、ぜんぶマスターする目標だよ。11月の目標に向けて、学年と根っこの順にならべてあるよ。</p>`;D.target=u.length;D.units=u}
+    else if(D.type==='weak'){const W=SK.filter(k=>status(k.id)==='weak');D.units=D.units||[];h+=`<h3>③ やっつけるにがて（3つまで）</h3>${W.length?`<div class="seg">${W.slice(0,24).map(k=>`<button data-act="mygw" data-id="${k.id}" aria-pressed="${D.units.includes(k.id)}">${k.short}</button>`).join('')}</div>`:'<p>いま「要復習」の単元はないよ。すごい！</p>'}`;D.target=D.units.length}
+    else{const R=mygRange(D.type,p);if(D.val==null||D.val<R.min||D.val>R.max)D.val=R.rec;
+      if(D.type==='mock'){const ex=SUKEN.filter(G=>G.ot);D.exam=D.exam||'otm';h+=`<h3>③ どの試験？</h3><div class="seg">${ex.map(G=>`<button data-act="mygx" data-n="${G.q}" aria-pressed="${D.exam===G.q}">${G.name.replace('タイプ','')}</button>`).join('')}</div>`}
+      h+=`<h3>${D.type==='mock'?'④':'③'} いくつにする？</h3><div class="seg">${[['よゆう',R.min+Math.round((R.rec-R.min)*.4)],['ちょうどいい',R.rec],['がんばる',Math.round(R.rec+(R.max-R.rec)*.6)]].map(([n,v])=>`<button data-act="mygv" data-n="${v}" aria-pressed="${D.val===v}">${n} ${v}${T.u}</button>`).join('')}</div>
+       <div class="row" style="margin-top:8px"><input type="range" id="mygRange" min="${R.min}" max="${R.max}" value="${D.val}" style="flex:1;min-width:200px"><b style="font-size:22px"><span id="mygVal">${D.val}</span>${T.u}</b></div>
+       <p class="muted" style="font-size:13px">えらべるのは ${R.min}〜${R.max}${T.u}。${D.type==='per'?`ふだんの計画は1日${planCalc().per}問。長い休みは多めがおすすめ。`:''}</p>
+       ${say(D.val>=R.max*.95?'think':'normal',D.val>R.rec*1.25?'ちょっとむずかしめだね。毎日がんばれるかな？ 無理そうなら少しへらそう。':D.val<R.rec?`これだと11月の目標に少しおくれちゃうかも。${R.rec}${T.u}がおすすめだよ。`:'いい目標だね！ その調子でいこう。')}`;D.target=D.val;
+      if(D.type==='per')D.days=Math.max(1,Math.round(studyDays(p.start,p.end)*.8))}
+    h+=`<h3>ひとこと（なぜがんばる？）</h3><input id="mygNote" maxlength="30" value="${esc(D.note||'')}" placeholder="例：夏までに割合をとくいにする！" style="font:inherit;font-size:17px;padding:8px 12px;border:3px solid var(--line);border-radius:12px;width:100%;max-width:30em;background:var(--card);color:var(--ink)">`}
+  h+=`<div class="row" style="margin-top:12px">${D.type&&D.target?`<button class="btn sun" data-act="mygsave">この目標にする</button>`:''}<button class="btn sub" data-act="mygcancel">やめる</button></div></div>`;return h}
+function mygBind(){const r=document.getElementById('mygRange');if(r&&r.addEventListener)r.addEventListener('input',e=>{myDraft.val=+e.target.value;const v=document.getElementById('mygVal');if(v)v.textContent=e.target.value});
+  const n=document.getElementById('mygNote');if(n&&n.addEventListener)n.addEventListener('input',e=>{myDraft.note=e.target.value})}
+function vGoal(){mygFinish();const P=planCalc();const rows=planMonths(P);const wk=weekDone(),wkGoal=P.per*P.G.dpw;const onTrack=wk>=wkGoal*.9;
   const SCH3=[['otm','大妻多摩'],['nd','日大二中'],['ks','恵泉']];const exL=daysBetween(P.t,P.G.exam);
   const chip=id=>{const st=status(id);const c=st==='master'?'#2e9d5b':st==='weak'?'#e08a00':sk(id)?.n?'var(--deep)':'#a0703f';return`<button class="tchip gchip" data-act="unit" data-id="${id}" style="border-color:${c};color:${c}">${st==='master'?'✓ ':''}${SKM[id].short}</button>`};
   const mLab=m=>`${+m.slice(5)}月`;
@@ -844,6 +925,7 @@ function vGoal(){const P=planCalc();const rows=planMonths(P);const wk=weekDone()
    <p style="font-size:19px"><b>${+P.G.date.slice(5,7)}月${+P.G.date.slice(8)}日</b>までに、<b>大妻多摩の合格ライン</b>（よく出る単元とその根っこを、ぜんぶ花（★3）にする＋もぎ試験で70％）。そのあと入試（${+P.G.exam.slice(5,7)}月${+P.G.exam.slice(8)}日・あと${exL}日）までに、日大二中・恵泉で足りないところを強化する。</p>
    <div class="row no-print" style="gap:10px"><label>目標の日 <input type="date" id="gdate" value="${P.G.date}" style="font:inherit;padding:6px 10px;border:3px solid var(--line);border-radius:12px"></label>
     <span class="muted">1週間に</span><div class="seg">${[5,6,7].map(n=>`<button data-act="gdpw" data-n="${n}" aria-pressed="${P.G.dpw===n}">${n}日</button>`).join('')}</div><span class="muted">やる</span></div></section>
+  ${mygSection()}
   <section class="card" style="margin-top:18px"><h2 style="margin-top:0">📅 まいにちの量</h2>
    <div class="kpis"><div class="kpi sun"><span>1日の問題数</span><b>${P.per}問</b><span>算数 ${P.perM}・国語 ${P.perK}</span></div><div class="kpi"><span>1日の時間（めやす）</span><b>約${P.min}分</b></div><div class="kpi"><span>今週（7日間）</span><b>${wk} / ${wkGoal}問</b><span>${onTrack?'予定どおり':'少しおくれぎみ'}</span></div><div class="kpi"><span>仕上がった単元</span><b>${P.done} / ${P.main.length}</b></div></div>
    <p class="muted" style="margin-top:8px">のこりの単元を花（★3）にするのに約${P.need}問、ふり返り（復習）に約${P.review}問。のこり${P.study}日（週${P.G.dpw}日）で割ると、1日<b>最低${P.raw}問</b>。わすれないためのふり返りと、日大二中・恵泉の分もふくめて、<b>1日 算数15問・国語10問以上</b>を目標にしています（1年分の練習をシミュレーションして決めた量です）。といた分だけ毎日計算しなおすので、休んだ日があっても自動で調整されます。まだといていない単元は多めに見積もっているので、実力チェックをすると数字が正確になります。</p>
@@ -863,7 +945,7 @@ function vGoal(){const P=planCalc();const rows=planMonths(P);const wk=weekDone()
    ${[['nd','日大二中',P.nd],['ks','恵泉',P.ks]].map(([k,n,ids])=>`<h3>${n}（${ids.length}単元・約${ids.reduce((s,id)=>s+needOf(id),0)}問）</h3><p>${ids.length?ids.map(chip).join(' '):'大妻多摩の計画で、ほぼカバーできています。'}</p>`).join('')}
    <p class="note">学校ごとの「よく出る単元」は、公開されている過去問（2〜4年分）を調べたもので、目安です。</p></section>
   <p class="no-print" style="margin-top:18px"><button class="btn sub" data-act="gprint">🖨 計画シートを印刷する</button></p>`;
-  const d=document.getElementById('gdate');if(d&&d.addEventListener)d.addEventListener('change',e=>{if(!/^\d{4}-\d\d-\d\d$/.test(e.target.value))return;ST.set.goal=Object.assign({},goalSet(),{date:e.target.value});save();vGoal()})}
+  mygBind();const rg=document.getElementById('mygRange');if(rg&&rg.addEventListener)rg.addEventListener('change',()=>vGoal());const d=document.getElementById('gdate');if(d&&d.addEventListener)d.addEventListener('change',e=>{if(!/^\d{4}-\d\d-\d\d$/.test(e.target.value))return;ST.set.goal=Object.assign({},goalSet(),{date:e.target.value});save();vGoal()})}
 /* つまずきの種類 */
 const KAREA=[['漢字',['kanji','kanjic']],['ことば',['kotoba']],['文法・古典',['bunpo','koten']],['説明文',['setsumei']],['物語文',['monogatari']]];
 function stumble(n){const L=ST.log.slice(-n);const bar=(t,sub,v,cl)=>`<div class="bar"><span>${t}${sub?`<br><span class="muted">${sub}</span>`:''}</span><span class="tr"><i class="${cl||''}" style="width:${v??0}%"></i></span><b>${v??'—'}${v!=null?'％':''}</b></div>`;
@@ -1249,6 +1331,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
    case'sktab':skTab=b.dataset.n;vSuken();break;
    case'skredo':startSes('redo',lastSk.filter(x=>!x.r.ok).map((x,i)=>({s:x.it.s,l:x.it.l,sd:hashStr('k'+x.it.sd+i+Date.now())})));break;
    case'psub':parSub=b.dataset.n;if(draft.s&&SKM[draft.s]&&subOf(SKM[draft.s])!==parSub)draft.s='';vParent();break;
+   case'mygnew':myDraft={pi:0};vGoal();break;
+   case'mygp':myDraft.pi=+b.dataset.n;myDraft.val=null;myDraft.units=null;vGoal();break;
+   case'mygt':myDraft.type=b.dataset.n;myDraft.val=null;myDraft.units=null;vGoal();break;
+   case'mygw':{const u=myDraft.units=myDraft.units||[];const i=u.indexOf(id);if(i>=0)u.splice(i,1);else if(u.length<3)u.push(id);vGoal();break}
+   case'mygx':myDraft.exam=b.dataset.n;vGoal();break;
+   case'mygv':myDraft.val=+b.dataset.n;vGoal();break;
+   case'mygcancel':myDraft=null;vGoal();break;
+   case'mygsave':{const D=myDraft;const p=periodChoices()[D.pi]||periodChoices()[0];const n=document.getElementById('mygNote');if(n)D.note=n.value;const G=SUKEN.find(x=>x.q===D.exam);
+     const g={id:'g'+Date.now(),type:D.type,label:p.label.replace('（いまの学期）','').replace('つぎの',''),kind:p.kind,start:p.start,end:p.end,target:D.type==='per'?D.val:D.target,units:D.units||[],exam:D.exam,examName:G?G.name.replace('タイプ',''):'',days:D.days,note:(D.note||'').slice(0,30),base:SK.filter(k=>status(k.id)==='master').length,created:today()};
+     if(!g.target)break;ST.myg=ST.myg||[];ST.myg.push(g);if(ST.myg.length>60)ST.myg=ST.myg.slice(-60);award('自分で目標を立てた！');save();myDraft=null;vGoal();break}
+   case'mygdel':if(confirm('この目標をやめますか？'))  {ST.myg=(ST.myg||[]).filter(g=>g.id!==id);save();route()}break;
    case'fcrun':fcStart();break;
    case'fcapply':ST.set.hwNs=Object.assign({},ST.set.hwNs,{math:+b.dataset.m,kokugo:+b.dataset.k});dropUnstarted();save();vGoal();break;
    case'gdpw':ST.set.goal=Object.assign({},goalSet(),{dpw:+b.dataset.n});save();vGoal();break;
@@ -1308,7 +1401,7 @@ function route(){saveSes();const h=(location.hash||'#home').slice(1);const v=VIE
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!=='parent')parentOK=false;if(h!=='practice'&&ses&&ses.mode==='pr')ses=null;route()});
 
 /* ===== 新しい版があるか確かめる（ホーム画面のアプリは古いページを持ち続けるため） ===== */
-const BID='mxxgjedf';let updShown=false;
+const BID='my0760r2';let updShown=false;
 function goNew(b){try{location.replace(location.pathname+'?u='+encodeURIComponent(b)+location.hash)}catch(e){location.reload()}}
 function checkUpdate(manual){if(BID.indexOf('__')===0||!window.fetch){if(manual)alert('この画面では確かめられません。');return}
   fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
