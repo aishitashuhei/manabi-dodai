@@ -264,7 +264,7 @@ u.kmark,.psg u,.qt u{text-decoration:underline;text-decoration-thickness:3px;tex
 </head>
 <body>
 <header>
-  <div class="top"><span id="hm"></span><h1>まなびの土台づくり</h1><div class="hr"><span class="who save" id="saveSt">読みこみ中…</span><span class="ver">ver 2.15.1（2026/12/27）</span></div></div>
+  <div class="top"><span id="hm"></span><h1>まなびの土台づくり</h1><div class="hr"><span class="who save" id="saveSt">読みこみ中…</span><span class="ver">ver 2.15.2（2026/12/27）</span></div></div>
   <nav id="nav">
     <a href="#home">きょう</a><a href="#practice">練習</a><a href="#suken">テスト</a><a href="#goal">目標</a><a href="#map">お花畑</a><a href="#stickers">シール帳</a><a href="#library">しくみ辞典</a><a href="#notes">まちがいノート</a><a href="#settings">せってい</a><a href="#parent">おうちの人</a>
   </nav>
@@ -273,33 +273,33 @@ u.kmark,.psg u,.qt u{text-decoration:underline;text-decoration-thickness:3px;tex
 <main id="app"><p>読みこみ中…</p><noscript><section class="card"><h2>JavaScript がオフになっています</h2><p>iPad の「設定」→「アプリ」→「Safari」→「詳細」で「JavaScript」をオンにしてから、もう一度開いてください。</p></section></noscript></main>
 <dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
 
-<script src="core.js?v=my5i7nxf"></script>
-<script src="skills/keisan.js?v=my5i7nxf"></script>
-<script src="skills/zukei.js?v=my5i7nxf"></script>
-<script src="skills/rittai-data.js?v=my5i7nxf"></script>
-<script src="skills/hirei.js?v=my5i7nxf"></script>
-<script src="skills/hayasa-kisoku.js?v=my5i7nxf"></script>
-<script src="skills/tokushu.js?v=my5i7nxf"></script>
-<script src="skills/kiso.js?v=my5i7nxf"></script>
-<script src="skills/kanji12.js?v=my5i7nxf"></script>
-<script src="skills/kanji34.js?v=my5i7nxf"></script>
-<script src="skills/kanji56.js?v=my5i7nxf"></script>
-<script src="skills/kotoba.js?v=my5i7nxf"></script>
-<script src="skills/bunpo.js?v=my5i7nxf"></script>
-<script src="skills/setsumei.js?v=my5i7nxf"></script>
-<script src="skills/monogatari.js?v=my5i7nxf"></script>
-<script src="skills/oyo.js?v=my5i7nxf"></script>
-<script src="skills/taimon-zukei.js?v=my5i7nxf"></script>
-<script src="skills/taimon-bunsho.js?v=my5i7nxf"></script>
-<script src="skills/taimon-hayasa.js?v=my5i7nxf"></script>
-<script src="skills/taimon-rittai.js?v=my5i7nxf"></script>
-<script src="skills/shiryo.js?v=my5i7nxf"></script>
-<script src="skills/joho.js?v=my5i7nxf"></script>
-<script src="skills/zatsugaku.js?v=my5i7nxf"></script>
-<script src="skills/anime.js?v=my5i7nxf"></script>
-<script src="skills/nhk.js?v=my5i7nxf"></script>
-<script src="skills/choubun-setsumei.js?v=my5i7nxf"></script>
-<script src="skills/choubun-monogatari.js?v=my5i7nxf"></script>
+<script src="core.js?v=my5ie44r"></script>
+<script src="skills/keisan.js?v=my5ie44r"></script>
+<script src="skills/zukei.js?v=my5ie44r"></script>
+<script src="skills/rittai-data.js?v=my5ie44r"></script>
+<script src="skills/hirei.js?v=my5ie44r"></script>
+<script src="skills/hayasa-kisoku.js?v=my5ie44r"></script>
+<script src="skills/tokushu.js?v=my5ie44r"></script>
+<script src="skills/kiso.js?v=my5ie44r"></script>
+<script src="skills/kanji12.js?v=my5ie44r"></script>
+<script src="skills/kanji34.js?v=my5ie44r"></script>
+<script src="skills/kanji56.js?v=my5ie44r"></script>
+<script src="skills/kotoba.js?v=my5ie44r"></script>
+<script src="skills/bunpo.js?v=my5ie44r"></script>
+<script src="skills/setsumei.js?v=my5ie44r"></script>
+<script src="skills/monogatari.js?v=my5ie44r"></script>
+<script src="skills/oyo.js?v=my5ie44r"></script>
+<script src="skills/taimon-zukei.js?v=my5ie44r"></script>
+<script src="skills/taimon-bunsho.js?v=my5ie44r"></script>
+<script src="skills/taimon-hayasa.js?v=my5ie44r"></script>
+<script src="skills/taimon-rittai.js?v=my5ie44r"></script>
+<script src="skills/shiryo.js?v=my5ie44r"></script>
+<script src="skills/joho.js?v=my5ie44r"></script>
+<script src="skills/zatsugaku.js?v=my5ie44r"></script>
+<script src="skills/anime.js?v=my5ie44r"></script>
+<script src="skills/nhk.js?v=my5ie44r"></script>
+<script src="skills/choubun-setsumei.js?v=my5ie44r"></script>
+<script src="skills/choubun-monogatari.js?v=my5ie44r"></script>
 <script>
 (function(){'use strict';
 SK.forEach(k=>{SKM[k.id]=k});
@@ -934,14 +934,15 @@ function mygBind(){const r=document.getElementById('mygRange');if(r&&r.addEventL
 let statD=null,statSub='all';
 function statData(){return statD||ST}
 function wkKey(d){const x=new Date(d+'T00:00:00');const day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);return dstr(x)}
-function svgBars(rows,opt){/* rows=[{lab,v,v2}] v=本数（棒）, v2=正答率（折れ線0〜100） */
-  if(!rows.length)return'<p class="muted">まだ記録がありません。</p>';const W=Math.max(320,rows.length*34+60),H=200,mx=Math.max(5,...rows.map(r=>r.v));const bw=Math.min(24,(W-60)/rows.length-6);
-  let s=`<svg viewBox="0 0 ${W} ${H+40}" width="100%" style="max-width:${W}px" class="fig">`;
-  [0,50,100].forEach(p=>{const y=20+H-(p/100)*H;s+=`<line x1="40" x2="${W-10}" y1="${y}" y2="${y}" stroke="#eee"/><text x="34" y="${y+5}" font-size="12" text-anchor="end" fill="#888">${opt?.pct?p+'%':''}</text>`});
-  rows.forEach((r,i)=>{const x=46+i*((W-60)/rows.length);const h=r.v/mx*H;s+=`<rect x="${x}" y="${20+H-h}" width="${bw}" height="${h}" rx="4" fill="#ffc6da"/><text x="${x+bw/2}" y="${20+H-h-4}" font-size="11" text-anchor="middle" fill="#a04070">${r.v}</text>`;
-    if(i%Math.ceil(rows.length/10)===0)s+=`<text x="${x+bw/2}" y="${H+36}" font-size="11" text-anchor="middle" fill="#666">${r.lab}</text>`});
-  const pts=rows.map((r,i)=>r.v2==null?null:[46+i*((W-60)/rows.length)+bw/2,20+H-r.v2/100*H]).filter(Boolean);
-  if(pts.length)s+=`<polyline fill="none" stroke="#c2185b" stroke-width="3" points="${pts.map(p=>p.join(',')).join(' ')}"/>`+rows.map((r,i)=>r.v2==null?'':`<circle cx="${46+i*((W-60)/rows.length)+bw/2}" cy="${20+H-r.v2/100*H}" r="3.5" fill="#c2185b"/><text x="${46+i*((W-60)/rows.length)+bw/2}" y="${20+H-r.v2/100*H+16}" font-size="11" font-weight="700" text-anchor="middle" fill="#c2185b">${r.v2}%</text>`).join('');
+function svgBars(rows,opt){/* rows=[{lab,v,v2}] v=本数（棒）, v2=正答率（折れ線0〜100）。数字はグラフの下に2段でならべる */
+  if(!rows.length)return'<p class="muted">まだ記録がありません。</p>';const cw=46,L=64,W=Math.max(340,rows.length*cw+L+10),H=170,top=14,mx=Math.max(5,...rows.map(r=>r.v));const bw=22;
+  const cx=i=>L+i*cw+cw/2,yb=top+H;let s=`<svg viewBox="0 0 ${W} ${yb+78}" width="100%" style="max-width:${W}px" class="fig">`;
+  [0,50,100].forEach(p=>{const y=top+H-(p/100)*H;s+=`<line x1="${L-4}" x2="${W-6}" y1="${y}" y2="${y}" stroke="#eee"/><text x="${L-8}" y="${y+4}" font-size="11" text-anchor="end" fill="#c2185b">${opt?.pct?p+'%':''}</text>`});
+  rows.forEach((r,i)=>{const h=r.v/mx*H;s+=`<rect x="${cx(i)-bw/2}" y="${yb-h}" width="${bw}" height="${h}" rx="4" fill="#ffc6da"/>`});
+  const pts=rows.map((r,i)=>r.v2==null?null:[cx(i),top+H-r.v2/100*H]).filter(Boolean);
+  if(pts.length)s+=`<polyline fill="none" stroke="#c2185b" stroke-width="3" points="${pts.map(p=>p.join(',')).join(' ')}"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#c2185b"/>`).join('');
+  s+=`<text x="4" y="${yb+20}" font-size="11" fill="#666">週</text><text x="4" y="${yb+44}" font-size="11" fill="#a04070">問題数</text><text x="4" y="${yb+68}" font-size="11" fill="#c2185b">正答率</text>`;
+  rows.forEach((r,i)=>{s+=`<text x="${cx(i)}" y="${yb+20}" font-size="11" text-anchor="middle" fill="#666">${r.lab}</text><text x="${cx(i)}" y="${yb+44}" font-size="13" text-anchor="middle" fill="#a04070">${r.v}</text><text x="${cx(i)}" y="${yb+68}" font-size="13" font-weight="700" text-anchor="middle" fill="#c2185b">${r.v2!=null?r.v2+'%':'—'}</text>`});
   return s+'</svg>'}
 function statLog(D){const L=(D.log||[]).filter(x=>SKM[x.s]&&x.md!=='kc');return statSub==='all'?L:L.filter(x=>subOf(SKM[x.s])===statSub)}
 function vStats(){const D=statData();const L=statLog(D);const pc=a=>a.length?Math.round(a.filter(x=>x.ok).length/a.length*100):null;
@@ -1487,7 +1488,7 @@ function route(){saveSes();const h=(location.hash||'#home').slice(1);const v=VIE
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!=='parent')parentOK=false;if(h!=='practice'&&ses&&ses.mode==='pr')ses=null;route()});
 
 /* ===== 新しい版があるか確かめる（ホーム画面のアプリは古いページを持ち続けるため） ===== */
-const BID='my5i7nxf';let updShown=false;
+const BID='my5ie44r';let updShown=false;
 function goNew(b){try{location.replace(location.pathname+'?u='+encodeURIComponent(b)+location.hash)}catch(e){location.reload()}}
 function checkUpdate(manual){if(BID.indexOf('__')===0||!window.fetch){if(manual)alert('この画面では確かめられません。');return}
   fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
